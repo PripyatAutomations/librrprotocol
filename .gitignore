@@ -44,3 +44,10 @@ debian/files
 debian/*.substvars
 debian/*/DEBIAN/
 debian/tmp/
+
+# Generated Debian binary package staging trees (not packaging sources)
+/debian/librrprotocol1/
+/debian/librrprotocol-dev/
+
+# Versioned shared-library build products
+*.so.*
