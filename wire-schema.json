@@ -626,6 +626,7 @@
       "command_key": "sdr.cmd",
       "operations": {
         "sdr.devices-list": "devices-list",
+        "sdr.devices-rescan": "devices-rescan",
         "sdr.config-list": "config-list",
         "sdr.configure": "configure",
         "sdr.remove": "remove",
