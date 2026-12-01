@@ -1037,6 +1037,30 @@ static const rr_wire_field_t wire_fields_20[] = {
    },
 };
 
+static const rr_wire_field_t wire_fields_21[] = {
+   {
+      "sdr.target", "target"
+   },
+   {
+      "sdr.action", "action"
+   },
+   {
+      "sdr.data", "data"
+   },
+   {
+      "request.id", "request.id"
+   },
+};
+
+static const rr_wire_field_t wire_fields_22[] = {
+   {
+      "bridge.data", "data"
+   },
+   {
+      "request.id", "request.id"
+   },
+};
+
 static const rr_wire_rule_t wire_rules[] = {
    {
       "cap.ls", "cap", "cap.cmd", "ls", wire_fields_0, sizeof(wire_fields_0) / sizeof(wire_fields_0[0])
@@ -1424,5 +1448,32 @@ static const rr_wire_rule_t wire_rules[] = {
    },
    {
       "domain", "domain", NULL, "domain", wire_fields_20, sizeof(wire_fields_20) / sizeof(wire_fields_20[0])
+   },
+   {
+      "sdr.devices-list", "sdr", "sdr.cmd", "devices-list", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+   },
+   {
+      "sdr.config-list", "sdr", "sdr.cmd", "config-list", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+   },
+   {
+      "sdr.configure", "sdr", "sdr.cmd", "configure", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+   },
+   {
+      "sdr.remove", "sdr", "sdr.cmd", "remove", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+   },
+   {
+      "sdr.result", "sdr", "sdr.cmd", "result", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+   },
+   {
+      "bridge.connect", "bridge", "bridge.cmd", "connect", wire_fields_22, sizeof(wire_fields_22) / sizeof(wire_fields_22[0])
+   },
+   {
+      "bridge.add", "bridge", "bridge.cmd", "add", wire_fields_22, sizeof(wire_fields_22) / sizeof(wire_fields_22[0])
+   },
+   {
+      "bridge.disconnect", "bridge", "bridge.cmd", "disconnect", wire_fields_22, sizeof(wire_fields_22) / sizeof(wire_fields_22[0])
+   },
+   {
+      "bridge.result", "bridge", "bridge.cmd", "result", wire_fields_22, sizeof(wire_fields_22) / sizeof(wire_fields_22[0])
    },
 };
