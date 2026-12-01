@@ -620,6 +620,37 @@
         "domain.server": "server",
         "domain.station": "station"
       }
+    },
+    {
+      "type": "sdr",
+      "command_key": "sdr.cmd",
+      "operations": {
+        "sdr.devices-list": "devices-list",
+        "sdr.config-list": "config-list",
+        "sdr.configure": "configure",
+        "sdr.remove": "remove",
+        "sdr.result": "result"
+      },
+      "fields": {
+        "sdr.target": "target",
+        "sdr.action": "action",
+        "sdr.data": "data",
+        "request.id": "request.id"
+      }
+    },
+    {
+      "type": "bridge",
+      "command_key": "bridge.cmd",
+      "operations": {
+        "bridge.connect": "connect",
+        "bridge.add": "add",
+        "bridge.disconnect": "disconnect",
+        "bridge.result": "result"
+      },
+      "fields": {
+        "bridge.data": "data",
+        "request.id": "request.id"
+      }
     }
   ]
 }
