@@ -168,6 +168,40 @@ int main(void) {
    free(file_wire);
    dict_free(file);
 
+   /* Hardware/worker management is not a talk/admin command. Verify both
+    * wire families preserve typed operation and structured payloads. */
+   const struct {
+      const char *type,*key,*command,*data_key,*target_key;
+   } peripheral_ops[] = {
+      {"sdr","sdr.cmd","devices-list","sdr.data","sdr.target"},
+      {"sdr","sdr.cmd","config-list","sdr.data","sdr.target"},
+      {"sdr","sdr.cmd","configure","sdr.data","sdr.target"},
+      {"sdr","sdr.cmd","remove","sdr.data","sdr.target"},
+      {"sdr","sdr.cmd","result","sdr.data","sdr.target"},
+      {"bridge","bridge.cmd","connect","bridge.data",NULL},
+      {"bridge","bridge.cmd","add","bridge.data",NULL},
+      {"bridge","bridge.cmd","disconnect","bridge.data",NULL},
+      {"bridge","bridge.cmd","result","bridge.data",NULL}
+   };
+   for(size_t i=0;i<sizeof(peripheral_ops)/sizeof(peripheral_ops[0]);i++) {
+      dict *command=dict_new();
+      assert(command);
+      dict_add(command,"msg.type",peripheral_ops[i].type);
+      dict_add(command,peripheral_ops[i].key,peripheral_ops[i].command);
+      dict_add(command,peripheral_ops[i].data_key,
+         "{\\"request\\":\\"test\\",\\"driver\\":\\"kiwi\\"}");
+      if(peripheral_ops[i].target_key) {
+         dict_add(command,peripheral_ops[i].target_key,"server-sdr-devices");
+      }
+      char *encoded=rr_wire_encode(command);
+      assert(encoded);
+      dict *decoded=rr_wire_decode(encoded);
+      equivalent(command,decoded);
+      dict_free(decoded);
+      free(encoded);
+      dict_free(command);
+   }
+
    dict *alias = dict_new();
    dict_add(alias, "msg.type", "auth");
    dict_add(alias, "auth.cmd", "error");
