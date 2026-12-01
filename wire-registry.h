@@ -1453,6 +1453,9 @@ static const rr_wire_rule_t wire_rules[] = {
       "sdr.devices-list", "sdr", "sdr.cmd", "devices-list", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
    },
    {
+      "sdr.devices-rescan", "sdr", "sdr.cmd", "devices-rescan", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+   },
+   {
       "sdr.config-list", "sdr", "sdr.cmd", "config-list", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
    },
    {
