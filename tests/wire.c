@@ -188,8 +188,7 @@ int main(void) {
       assert(command);
       dict_add(command,"msg.type",peripheral_ops[i].type);
       dict_add(command,peripheral_ops[i].key,peripheral_ops[i].command);
-      dict_add(command,peripheral_ops[i].data_key,
-         "{\\"request\\":\\"test\\",\\"driver\\":\\"kiwi\\"}");
+      dict_add(command,peripheral_ops[i].data_key,"{}");
       if(peripheral_ops[i].target_key) {
          dict_add(command,peripheral_ops[i].target_key,"server-sdr-devices");
       }
