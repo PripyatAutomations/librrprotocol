@@ -174,6 +174,7 @@ int main(void) {
       const char *type,*key,*command,*data_key,*target_key;
    } peripheral_ops[] = {
       {"sdr","sdr.cmd","devices-list","sdr.data","sdr.target"},
+      {"sdr","sdr.cmd","devices-rescan","sdr.data","sdr.target"},
       {"sdr","sdr.cmd","config-list","sdr.data","sdr.target"},
       {"sdr","sdr.cmd","configure","sdr.data","sdr.target"},
       {"sdr","sdr.cmd","remove","sdr.data","sdr.target"},
