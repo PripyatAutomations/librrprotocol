@@ -1060,6 +1060,12 @@ static const rr_wire_field_t wire_fields_21[] = {
       "sdr.data", "data"
    },
    {
+      "sdr.owner", "owner"
+   },
+   {
+      "sdr.room", "room"
+   },
+   {
       "request.id", "request.id"
    },
 };
@@ -1478,6 +1484,12 @@ static const rr_wire_rule_t wire_rules[] = {
    },
    {
       "sdr.remove", "sdr", "sdr.cmd", "remove", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+   },
+   {
+      "sdr.slices-list", "sdr", "sdr.cmd", "slices-list", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+   },
+   {
+      "sdr.request-slice", "sdr", "sdr.cmd", "request-slice", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
    },
    {
       "sdr.result", "sdr", "sdr.cmd", "result", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
