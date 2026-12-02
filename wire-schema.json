@@ -635,12 +635,16 @@
         "sdr.configure": "configure",
         "sdr.tune": "tune",
         "sdr.remove": "remove",
+        "sdr.slices-list": "slices-list",
+        "sdr.request-slice": "request-slice",
         "sdr.result": "result"
       },
       "fields": {
         "sdr.target": "target",
         "sdr.action": "action",
         "sdr.data": "data",
+        "sdr.owner": "owner",
+        "sdr.room": "room",
         "request.id": "request.id"
       }
     },
