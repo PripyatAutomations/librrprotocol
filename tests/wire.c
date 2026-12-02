@@ -177,6 +177,7 @@ int main(void) {
       {"sdr","sdr.cmd","devices-rescan","sdr.data","sdr.target"},
       {"sdr","sdr.cmd","config-list","sdr.data","sdr.target"},
       {"sdr","sdr.cmd","configure","sdr.data","sdr.target"},
+      {"sdr","sdr.cmd","tune","sdr.data","sdr.target"},
       {"sdr","sdr.cmd","remove","sdr.data","sdr.target"},
       {"sdr","sdr.cmd","result","sdr.data","sdr.target"},
       {"bridge","bridge.cmd","connect","bridge.data",NULL},
