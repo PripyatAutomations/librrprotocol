@@ -179,6 +179,8 @@ int main(void) {
       {"sdr","sdr.cmd","configure","sdr.data","sdr.target"},
       {"sdr","sdr.cmd","tune","sdr.data","sdr.target"},
       {"sdr","sdr.cmd","remove","sdr.data","sdr.target"},
+      {"sdr","sdr.cmd","slices-list","sdr.data","sdr.target"},
+      {"sdr","sdr.cmd","request-slice","sdr.data","sdr.target"},
       {"sdr","sdr.cmd","result","sdr.data","sdr.target"},
       {"bridge","bridge.cmd","connect","bridge.data",NULL},
       {"bridge","bridge.cmd","add","bridge.data",NULL},
@@ -193,6 +195,8 @@ int main(void) {
       dict_add(command,peripheral_ops[i].data_key,"{}");
       if(peripheral_ops[i].target_key) {
          dict_add(command,peripheral_ops[i].target_key,"server-sdr-devices");
+         dict_add(command,"sdr.owner","12345678-1234-1234-1234-123456789abc");
+         dict_add(command,"sdr.room","#sdr-00112233");
       }
       char *encoded=rr_wire_encode(command);
       assert(encoded);
