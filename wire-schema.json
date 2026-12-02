@@ -629,6 +629,7 @@
         "sdr.devices-rescan": "devices-rescan",
         "sdr.config-list": "config-list",
         "sdr.configure": "configure",
+        "sdr.tune": "tune",
         "sdr.remove": "remove",
         "sdr.result": "result"
       },
