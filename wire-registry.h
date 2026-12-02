@@ -433,6 +433,18 @@ static const rr_wire_field_t wire_fields_5[] = {
       "media.source-rate", "source-rate"
    },
    {
+      "media.sdr-center", "sdr-center"
+   },
+   {
+      "media.sdr-frequency", "sdr-frequency"
+   },
+   {
+      "media.sdr-mode", "sdr-mode"
+   },
+   {
+      "media.sdr-name", "sdr-name"
+   },
+   {
       "media.rig", "rig"
    },
    {
