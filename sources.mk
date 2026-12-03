@@ -3,6 +3,7 @@
 librrprotocol_objs += auth.hash.o
 librrprotocol_objs += binframe.o
 librrprotocol_objs += bridge.ipc.o
+librrprotocol_objs += bridge.iq.o
 librrprotocol_objs += bridge.media.o
 librrprotocol_objs += bridge.sdr.o
 librrprotocol_objs += cfg.bridge.o
