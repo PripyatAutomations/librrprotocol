@@ -11,7 +11,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define RRP_SDR_ABI_VERSION 7u
+#define RRP_SDR_ABI_VERSION 8u
 
 typedef struct rrp_sdr_host {
    void (*audio_pcm16)(void *user, const int16_t *samples, size_t count, unsigned sample_rate);
@@ -22,6 +22,10 @@ typedef struct rrp_sdr_host {
    const char *(*setting)(void *user, const char *key);
    void *user;
    void (*metadata)(void *user, const char *key, const char *value);
+   /* Typed RF I/Q; never silently convert full-rate I/Q into PCM.
+    * Payload is interleaved complex samples in bridge.iq.h format. */
+   void (*iq)(void *user, const void *samples, size_t complex_count,
+      uint32_t sample_rate, uint64_t center_hz, unsigned format);
 } rrp_sdr_host_t;
 
 /* Hardware capabilities, not authorization or instantaneous availability. RX/TX must be checked independently. A bridge may report TX even when rrserver policy
