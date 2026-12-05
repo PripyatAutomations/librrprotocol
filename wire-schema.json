@@ -595,6 +595,7 @@
         "receiver-directory.chunk": "chunk"
       },
       "fields": {
+        "directory.provider": "provider",
         "directory.request": "request",
         "directory.page": "page",
         "directory.digest": "digest",
