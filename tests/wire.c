@@ -85,6 +85,7 @@ int main(void) {
    assert(directory);
    dict_add(directory, "msg.type", "receiver-directory");
    dict_add(directory, "directory.cmd", "status");
+   dict_add(directory, "directory.provider", "kiwi");
    dict_add_llong(directory, "directory.fetched", 1795482000);
    dict_add_llong(directory, "directory.published", 1795481000);
    dict_add_llong(directory, "directory.published-age", 1000);
