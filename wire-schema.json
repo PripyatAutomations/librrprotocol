@@ -663,6 +663,31 @@
         "bridge.data": "data",
         "request.id": "request.id"
       }
+    },
+    {
+      "type": "modem",
+      "command_key": "modem.cmd",
+      "operations": {
+        "modem.list": "list",
+        "modem.available": "available",
+        "modem.list-end": "list-end",
+        "modem.subscribe": "subscribe",
+        "modem.unsubscribe": "unsubscribe",
+        "modem.subscribed": "subscribed",
+        "modem.unsubscribed": "unsubscribed",
+        "modem.event": "event",
+        "modem.error": "error"
+      },
+      "fields": {
+        "modem.port": "port",
+        "modem.rig": "rig",
+        "modem.engine": "engine",
+        "modem.error": "error",
+        "modem.line": "line",
+        "modem.seq": "seq",
+        "modem.mode": "mode",
+        "modem.frequency_hz": "frequency_hz"
+      }
     }
   ]
 }
