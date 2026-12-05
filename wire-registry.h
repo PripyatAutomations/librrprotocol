@@ -988,6 +988,9 @@ static const rr_wire_field_t wire_fields_19[] = {
       "directory.provider", "provider"
    },
    {
+      "directory.error", "error"
+   },
+   {
       "directory.request", "request"
    },
    {
