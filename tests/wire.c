@@ -79,6 +79,25 @@ int main(void) {
    fclose(input);
    free(line);
    assert(!rr_wire_encode(NULL) && !rr_wire_decode(NULL));
+   /* Decoders already emit this family from serial.c. A missing registry
+    * operation silently suppresses all remote modem subscriptions/events. */
+   dict *modem = dict_new();
+   assert(modem);
+   dict_add(modem,"msg.type","modem");
+   dict_add(modem,"modem.cmd","event");
+   dict_add(modem,"modem.port","ttyMODEM0");
+   dict_add(modem,"modem.rig","rig0");
+   dict_add(modem,"modem.engine","ft8");
+   dict_add(modem,"modem.line","CQ TEST");
+   dict_add_uint(modem,"modem.seq",42);
+   char *modem_wire=rr_wire_encode(modem);
+   assert(modem_wire);
+   dict *modem_roundtrip=rr_wire_decode(modem_wire);
+   equivalent(modem,modem_roundtrip);
+   dict_free(modem_roundtrip);
+   free(modem_wire);
+   dict_free(modem);
+
    /* The receiver directory's upstream freshness and failure diagnostics are
     * real wire fields, not local-only metadata; reject missing schema entries. */
    dict *directory = dict_new();
