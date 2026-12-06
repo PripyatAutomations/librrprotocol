@@ -23,12 +23,10 @@
 #include <librrprotocol/rrprotocol.h>
 #include <librrprotocol/ws.binframe.h>
 
-const uint8_t rr_binframe_magic[2] = {
-   'R', 'R'
-};
+const uint8_t rr_binframe_magic[2] = {'R', 'R'};
 
 int rr_binframe_pack_hdr(uint8_t *out, size_t outlen, uint8_t subsystem, const char codec[4], uint8_t direction, uint8_t vfo, uint8_t rig, uint8_t stream,
-   uint32_t seq, uint32_t payload_len, uint64_t ts) {
+                         uint32_t seq, uint32_t payload_len, uint64_t ts) {
    if (!out || outlen < RR_BINFRAME_HDR_LEN || !codec) {
       return -1;
    }
@@ -111,15 +109,16 @@ int rr_binframe_parse(const uint8_t *buf, size_t len, struct rr_binframe *f) {
    f->len = payload_len;
 
    Log(LOG_CRAZY, "ws.binframe",
-      "Binary frame: %zu bytes, magic: %02X%02X version: %u subsystem: %02X codec: %.*s direction: %u vfo: %u rig: %u stream: %u seq: %u payload_len: %u ts: %"
-      PRIu64, len, f->hdr.magic[0], f->hdr.magic[1], f->hdr.version, f->hdr.subsystem, (int)sizeof(f->hdr.codec), f->hdr.codec, f->hdr.direction, f->hdr.vfo, f
-      ->hdr.rig, f->hdr.stream, f->hdr.seq, f->hdr.payload_len, f->hdr.ts);
+       "Binary frame: %zu bytes, magic: %02X%02X version: %u subsystem: %02X codec: %.*s direction: %u vfo: %u rig: %u stream: %u seq: %u payload_len: %u ts: "
+       "%" PRIu64,
+       len, f->hdr.magic[0], f->hdr.magic[1], f->hdr.version, f->hdr.subsystem, (int)sizeof(f->hdr.codec), f->hdr.codec, f->hdr.direction, f->hdr.vfo,
+       f->hdr.rig, f->hdr.stream, f->hdr.seq, f->hdr.payload_len, f->hdr.ts);
 
    return 0;
 }
 
-int rr_binframe_frame(uint8_t **out, uint8_t subsystem, const char codec[4], uint8_t direction, uint8_t vfo, uint8_t rig, uint8_t stream, uint32_t seq, uint64_t
-   ts, const void *payload, size_t payload_len) {
+int rr_binframe_frame(uint8_t **out, uint8_t subsystem, const char codec[4], uint8_t direction, uint8_t vfo, uint8_t rig, uint8_t stream, uint32_t seq,
+                      uint64_t ts, const void *payload, size_t payload_len) {
    if (!out || !payload || payload_len > RR_BINFRAME_MAX_PAYLOAD) {
       return -1;
    }
@@ -132,7 +131,7 @@ int rr_binframe_frame(uint8_t **out, uint8_t subsystem, const char codec[4], uin
       return -1;
    }
 
-   int hlen = rr_binframe_pack_hdr(buf, RR_BINFRAME_HDR_LEN, subsystem, codec, direction, vfo, rig, stream, seq, (uint32_t) payload_len, ts);
+   int hlen = rr_binframe_pack_hdr(buf, RR_BINFRAME_HDR_LEN, subsystem, codec, direction, vfo, rig, stream, seq, (uint32_t)payload_len, ts);
 
    if (hlen < 0) {
       free(buf);
@@ -162,7 +161,7 @@ typedef struct rr_log_chunk_pending {
 } rr_log_chunk_pending_t;
 static rr_log_chunk_pending_t *log_pending;
 static uint32_t rr_log_chunk_u32(const uint8_t *p) {
-   return ((uint32_t) p[0] << 24) | ((uint32_t) p[1] << 16) | ((uint32_t) p[2] << 8) | p[3];
+   return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) | ((uint32_t)p[2] << 8) | p[3];
 }
 
 static void rr_log_chunk_remove(rr_log_chunk_pending_t **slot) {
@@ -182,7 +181,7 @@ static bool rr_log_chunk_dispatch(const struct rr_binframe *f, void *ctx) {
    size_t n = f->len - RR_LOGFRAME_HDR_LEN - 12;
    rr_log_chunk_pending_t **slot = &log_pending;
    /* Purge stale or interrupted transfers. The sender sends in order. */
-   uint64_t timestamp = (uint64_t) time(NULL);
+   uint64_t timestamp = (uint64_t)time(NULL);
    while (*slot) {
       rr_log_chunk_pending_t *e = *slot;
 
@@ -233,13 +232,13 @@ static bool rr_log_chunk_dispatch(const struct rr_binframe *f, void *ctx) {
       return false;
    }
    memcpy(e->text + RR_LOGFRAME_HDR_LEN + offset, p + 12, n);
-   e->received += (uint32_t) n;
+   e->received += (uint32_t)n;
    e->last_seen = timestamp;
 
    if (e->received == e->total) {
       memcpy(e->text, e->prefix, RR_LOGFRAME_HDR_LEN);
       e->text[RR_LOGFRAME_HDR_LEN + e->total] = 0;
-      event_emit_binary("media.frame.log", (rrconn_t *) ctx, e->text, RR_LOGFRAME_HDR_LEN + (size_t)e->total + 1);
+      event_emit_binary("media.frame.log", (rrconn_t *)ctx, e->text, RR_LOGFRAME_HDR_LEN + (size_t)e->total + 1);
       rr_log_chunk_remove(slot);
    }
 
@@ -295,7 +294,7 @@ bool rr_binframe_dispatch(struct rr_binframe *f, void *ctx) {
          return false;
       }
    }
-   event_emit_binary(evname, (rrconn_t *) ctx, f->data, f->len);
+   event_emit_binary(evname, (rrconn_t *)ctx, f->data, f->len);
 
    return true;
 }
@@ -327,7 +326,7 @@ int rr_logframe_frame(uint8_t **out, logpriority_t priority, const char *subsys,
       return -1;
    }
    memset(payload, 0, plen);
-   payload[0] = (uint8_t) priority;
+   payload[0] = (uint8_t)priority;
    snprintf((char *)payload + 1, sizeof(struct rr_logframe) - 1, "%s", subsys);
    memcpy(payload + RR_LOGFRAME_HDR_LEN, msg, msg_len);
 
@@ -338,7 +337,7 @@ int rr_logframe_frame(uint8_t **out, logpriority_t priority, const char *subsys,
    // payload was zero-initialized, including the final NUL
 
    int flen = rr_binframe_frame(out, RR_BINFRAME_SUBSYS_LOG, "text", RR_BINFRAME_DIR_RX, RR_BINFRAME_VFO_NA, RR_BINFRAME_RIG_NA, RR_BINFRAME_STREAM_NONE, seq,
-      ts, payload, plen);
+                                ts, payload, plen);
    free(payload);
 
    return flen;

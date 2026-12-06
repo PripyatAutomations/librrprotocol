@@ -59,17 +59,13 @@ static void *ingress_thread(void *user) {
    rr_rtp_socket_t *s = user;
    struct rr_rtp_ingress *q = &s->ingress;
    while (!atomic_load_explicit(&q->stop, memory_order_acquire)) {
-      struct pollfd pfd = {
-         .fd = s->fd, .events = POLLIN
-      };
+      struct pollfd pfd = {.fd = s->fd, .events = POLLIN};
       int ready = poll(&pfd, 1, 20);
 
       if (ready <= 0 || !(pfd.revents & POLLIN)) {
          continue;
       }
-      struct rr_rtp_datagram packet = {
-         0
-      };
+      struct rr_rtp_datagram packet = {0};
       packet.length = sizeof(packet.from);
       packet.size = recvfrom(s->fd, packet.packet, sizeof(packet.packet), MSG_DONTWAIT, (struct sockaddr *)&packet.from, &packet.length);
 
@@ -79,7 +75,7 @@ static void *ingress_thread(void *user) {
       struct timespec ts;
 
       if (!clock_gettime(CLOCK_MONOTONIC, &ts)) {
-         packet.received_us = (uint64_t) ts.tv_sec * 1000000 + ts.tv_nsec / 1000;
+         packet.received_us = (uint64_t)ts.tv_sec * 1000000 + ts.tv_nsec / 1000;
       }
       pthread_mutex_lock(&q->lock);
 
@@ -141,7 +137,7 @@ void rr_rtp_socket_ingress_stats(const rr_rtp_socket_t *s, unsigned *high_water,
    }
 
    if (max_age_us) {
-      *max_age_us = s ? atomic_exchange_explicit((_Atomic uint64_t *) &s->ingress.max_age_us, 0, memory_order_relaxed) : 0;
+      *max_age_us = s ? atomic_exchange_explicit((_Atomic uint64_t *)&s->ingress.max_age_us, 0, memory_order_relaxed) : 0;
    }
 }
 
@@ -159,9 +155,7 @@ void rr_rtp_socket_set_source_filter(rr_rtp_socket_t *s, rr_rtp_source_fn filter
 static bool address(const char *host, unsigned port, struct sockaddr_storage *out, socklen_t *length) {
    char service[16];
    snprintf(service, sizeof(service), "%u", port);
-   struct addrinfo hints = {
-      .ai_family = AF_INET, .ai_socktype = SOCK_DGRAM
-   }, *result = NULL;
+   struct addrinfo hints = {.ai_family = AF_INET, .ai_socktype = SOCK_DGRAM}, *result = NULL;
 
    if (!host || !port || port > 65535 || getaddrinfo(host, service, &hints, &result)) {
       return false;
@@ -180,9 +174,7 @@ rr_rtp_socket_t *rr_rtp_socket_open(const char *host, unsigned port) {
       return NULL;
    }
    s->fd = -1;
-   struct sockaddr_storage addr = {
-      0
-   };
+   struct sockaddr_storage addr = {0};
    socklen_t length = sizeof(struct sockaddr_in);
 
    if (port) {
@@ -231,7 +223,7 @@ void rr_rtp_socket_close(rr_rtp_socket_t *s) {
       free(s->ingress.frames);
    }
 
-   for (unsigned i = 0 ; i < RR_RTP_ATTACHMENTS ; i++) {
+   for (unsigned i = 0; i < RR_RTP_ATTACHMENTS; i++) {
       rr_rtp_socket_detach(&s->peers[i]);
    }
 
@@ -239,19 +231,19 @@ void rr_rtp_socket_close(rr_rtp_socket_t *s) {
    free(s);
 }
 
-rr_rtp_attachment_t *rr_rtp_socket_attach(rr_rtp_socket_t *s, uint32_t ssrc, const uint8_t key[RR_RTP_KEY_LEN], bool encrypted, const char *endpoint, void *user
-   ) {
+rr_rtp_attachment_t *rr_rtp_socket_attach(rr_rtp_socket_t *s, uint32_t ssrc, const uint8_t key[RR_RTP_KEY_LEN], bool encrypted, const char *endpoint,
+                                          void *user) {
    if (!s) {
       return NULL;
    }
 
-   for (unsigned i = 0 ; i < RR_RTP_ATTACHMENTS ; i++) {
+   for (unsigned i = 0; i < RR_RTP_ATTACHMENTS; i++) {
       if (s->peers[i].rtp && s->peers[i].ssrc == ssrc) {
          return NULL;
       }
    }
 
-   for (unsigned i = 0 ; i < RR_RTP_ATTACHMENTS ; i++) {
+   for (unsigned i = 0; i < RR_RTP_ATTACHMENTS; i++) {
       struct rr_rtp_attachment *p = &s->peers[i];
 
       if (p->rtp) {
@@ -291,12 +283,12 @@ static bool send_packet(const uint8_t *packet, size_t length, void *user) {
       char ip[NI_MAXHOST];
 
       if (getnameinfo((struct sockaddr *)&p->address, p->address_length, ip, sizeof(ip), NULL, 0, NI_NUMERICHOST) ||
-         !p->socket->source_filter(p->socket->filter_context, p->user, ip)) {
+          !p->socket->source_filter(p->socket->filter_context, p->user, ip)) {
          return false;
       }
    }
 
-   return p->address_length && sendto(p->socket->fd, packet, length, MSG_DONTWAIT, (struct sockaddr *)&p->address, p->address_length) == (ssize_t) length;
+   return p->address_length && sendto(p->socket->fd, packet, length, MSG_DONTWAIT, (struct sockaddr *)&p->address, p->address_length) == (ssize_t)length;
 }
 
 bool rr_rtp_socket_active(const rr_rtp_attachment_t *p, uint64_t now) {
@@ -307,12 +299,12 @@ bool rr_rtp_socket_send(rr_rtp_attachment_t *p, const void *frame, size_t length
    return rr_rtp_socket_active(p, now) && rr_rtp_send(p->rtp, frame, length, now, send_packet, p);
 }
 
-void rr_rtp_socket_poll(rr_rtp_socket_t *s, uint64_t now, bool (*validate) (void *), rr_rtp_frame_fn frame) {
+void rr_rtp_socket_poll(rr_rtp_socket_t *s, uint64_t now, bool (*validate)(void *), rr_rtp_frame_fn frame) {
    if (!s) {
       return;
    }
 
-   for (unsigned i = 0 ; i < RR_RTP_ATTACHMENTS ; i++) {
+   for (unsigned i = 0; i < RR_RTP_ATTACHMENTS; i++) {
       struct rr_rtp_attachment *p = &s->peers[i];
 
       if (!p->rtp) {
@@ -330,10 +322,8 @@ void rr_rtp_socket_poll(rr_rtp_socket_t *s, uint64_t now, bool (*validate) (void
       }
    }
 
-   for (unsigned budget = 0 ; budget < 128 ; budget++) {
-      struct rr_rtp_datagram queued = {
-         0
-      };
+   for (unsigned budget = 0; budget < 128; budget++) {
+      struct rr_rtp_datagram queued = {0};
 
       if (s->ingress.started) {
          struct rr_rtp_ingress *q = &s->ingress;
@@ -384,9 +374,9 @@ void rr_rtp_socket_poll(rr_rtp_socket_t *s, uint64_t now, bool (*validate) (void
          continue;
       }
       unsigned offset = packet[1] == 201 ? 4 : 8;
-      uint32_t ssrc = (uint32_t) packet[offset] << 24 | (uint32_t) packet[offset + 1] << 16 | (uint32_t) packet[offset + 2] << 8 | packet[offset + 3];
+      uint32_t ssrc = (uint32_t)packet[offset] << 24 | (uint32_t)packet[offset + 1] << 16 | (uint32_t)packet[offset + 2] << 8 | packet[offset + 3];
 
-      for (unsigned i = 0 ; i < RR_RTP_ATTACHMENTS ; i++) {
+      for (unsigned i = 0; i < RR_RTP_ATTACHMENTS; i++) {
          struct rr_rtp_attachment *p = &s->peers[i];
 
          if (!p->rtp || ssrc != (p->client ? p->ssrc : p->ssrc ^ UINT32_C(0x80000000))) {
@@ -473,8 +463,8 @@ void rr_rtp_socket_close(rr_rtp_socket_t *s) {
    (void)s;
 }
 
-rr_rtp_attachment_t *rr_rtp_socket_attach(rr_rtp_socket_t *s, uint32_t ssrc, const uint8_t key[RR_RTP_KEY_LEN], bool encrypted, const char *endpoint, void *user
-   ) {
+rr_rtp_attachment_t *rr_rtp_socket_attach(rr_rtp_socket_t *s, uint32_t ssrc, const uint8_t key[RR_RTP_KEY_LEN], bool encrypted, const char *endpoint,
+                                          void *user) {
    (void)s;
    (void)ssrc;
    (void)key;
@@ -505,7 +495,7 @@ bool rr_rtp_socket_send(rr_rtp_attachment_t *p, const void *frame, size_t length
    return false;
 }
 
-void rr_rtp_socket_poll(rr_rtp_socket_t *s, uint64_t now, bool (*validate) (void *), rr_rtp_frame_fn frame) {
+void rr_rtp_socket_poll(rr_rtp_socket_t *s, uint64_t now, bool (*validate)(void *), rr_rtp_frame_fn frame) {
    (void)s;
    (void)now;
    (void)validate;

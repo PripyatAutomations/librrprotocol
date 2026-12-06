@@ -38,9 +38,7 @@ int main(void) {
    }
    int fd = socket(AF_INET, SOCK_DGRAM, 0);
    assert(fd >= 0);
-   struct sockaddr_in address = {
-      .sin_family = AF_INET, .sin_addr.s_addr = htonl(INADDR_LOOPBACK)
-   };
+   struct sockaddr_in address = {.sin_family = AF_INET, .sin_addr.s_addr = htonl(INADDR_LOOPBACK)};
    assert(!bind(fd, (struct sockaddr *)&address, sizeof(address)));
    socklen_t length = sizeof(address);
    assert(!getsockname(fd, (struct sockaddr *)&address, &length));
@@ -58,11 +56,11 @@ int main(void) {
    rr_rtp_socket_set_source_filter(server, filter, &marker);
    uint64_t now = mono_us();
 
-   for (unsigned phase = 0 ; phase < 3 ; phase++) {
+   for (unsigned phase = 0; phase < 3; phase++) {
       network = phase > 0;
       identity = phase > 1;
 
-      for (unsigned i = 0 ; i < 4 ; i++) {
+      for (unsigned i = 0; i < 4; i++) {
          now += UINT64_C(1000001);
          rr_rtp_socket_poll(client, now, NULL, NULL);
          rr_rtp_socket_poll(server, now, NULL, frame);

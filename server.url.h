@@ -10,12 +10,7 @@
 #include <stdint.h>
 #include <librustyaxe/struct.h>
 
-typedef enum {
-   RR_TRANSPORT_WS,
-   RR_TRANSPORT_WSS,
-   RR_TRANSPORT_IRC,
-   RR_TRANSPORT_IRCS
-} rr_url_transport_t;
+typedef enum { RR_TRANSPORT_WS, RR_TRANSPORT_WSS, RR_TRANSPORT_IRC, RR_TRANSPORT_IRCS } rr_url_transport_t;
 typedef struct {
    rr_url_transport_t transport;
    char host[HOSTLEN + 1];
@@ -26,7 +21,7 @@ typedef struct {
    bool tls;
    bool irc;
    bool ipv6;
-   const char *path;            /* Borrowed from the input URL. */
+   const char *path; /* Borrowed from the input URL. */
 } rr_server_url_t;
 
 /* Require a supported scheme, host; omitted ports use transport defaults. False means invalid. */

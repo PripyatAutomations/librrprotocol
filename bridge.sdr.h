@@ -24,8 +24,7 @@ typedef struct rrp_sdr_host {
    void (*metadata)(void *user, const char *key, const char *value);
    /* Typed RF I/Q; never silently convert full-rate I/Q into PCM.
     * Payload is interleaved complex samples in bridge.iq.h format. */
-   void (*iq)(void *user, const void *samples, size_t complex_count,
-      uint32_t sample_rate, uint64_t center_hz, unsigned format);
+   void (*iq)(void *user, const void *samples, size_t complex_count, uint32_t sample_rate, uint64_t center_hz, unsigned format);
 } rrp_sdr_host_t;
 
 /* Hardware capabilities, not authorization or instantaneous availability. RX/TX must be checked independently. A bridge may report TX even when rrserver policy

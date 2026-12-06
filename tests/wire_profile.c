@@ -39,14 +39,14 @@ void Log(logpriority_t priority, const char *subsys, const char *format, ...) {
    if (strstr(text, "media.list:")) {
       snprintf(media_row, sizeof(media_row), "%s", text);
    }
-   rr_wire_profile_dump();      /* Logging can forward messages or re-enter profiling. */
+   rr_wire_profile_dump(); /* Logging can forward messages or re-enter profiling. */
 }
 
 int main(void) {
    alarm(5);
    const char *list = "{\"op\":\"media.list\"}";
 
-   for (unsigned i = 0 ; i < 2 ; i++) {
+   for (unsigned i = 0; i < 2; i++) {
       dict *message = rr_wire_decode(list);
       assert(message);
       dict_free(message);

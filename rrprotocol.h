@@ -5,7 +5,7 @@
 // The software is not for sale. It is freely available, always.
 //
 // Licensed under MIT license, if built without mongoose or GPL if built with.
-#if     !defined(__rrprotocol_h)
+#if !defined(__rrprotocol_h)
 #define __rrprotocol_h
 
 #include "build_config.h"
@@ -38,8 +38,8 @@ bool ws_room_control_allowed(rrconn_t *client, const char *room, bool frequency)
 /* First currently joined member controls a temporary SDR receiver. */
 bool ws_room_sdr_tuning_owner(rrconn_t *client, const char *room);
 /* Optional destination-side resource authorization for authenticated relay CAT. */
-void ws_rigctl_set_resource_authorizer(bool (*authorize) (rrconn_t *, const char *, const char *));
-void ws_chat_set_resource_authorizer(bool (*authorize) (rrconn_t *, const char *, const char *));
+void ws_rigctl_set_resource_authorizer(bool (*authorize)(rrconn_t *, const char *, const char *));
+void ws_chat_set_resource_authorizer(bool (*authorize)(rrconn_t *, const char *, const char *));
 bool ws_send_ptt_cmd_in_room(rrconn_t *, const char *vfo, bool ptt, const char *room);
 bool ws_send_freq_cmd_in_room(rrconn_t *, const char *vfo, long freq, const char *room);
 bool ws_send_mode_cmd_in_room(rrconn_t *, const char *vfo, const char *mode, const char *room);

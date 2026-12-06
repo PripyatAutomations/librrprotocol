@@ -18,14 +18,10 @@ static bool capture(const uint8_t *packet, size_t length, void *user) {
 
 int main(int argc, char **argv) {
    bool encrypted = argc > 1 && atoi(argv[1]);
-   uint8_t key[RR_RTP_KEY_LEN] = {
-      1, 2, 3
-   };
+   uint8_t key[RR_RTP_KEY_LEN] = {1, 2, 3};
    rr_rtp_t *server = rr_rtp_new(key, 42, true, encrypted), *client = rr_rtp_new(key, 42, false, encrypted);
    assert(server && client);
-   struct capture c = {
-      0
-   };
+   struct capture c = {0};
    assert(rr_rtp_probe(client, capture, &c));
    const uint8_t *frame = NULL;
    size_t length = 0;
@@ -36,14 +32,14 @@ int main(int argc, char **argv) {
    c.count = 0;
    uint8_t source[RR_RTP_MAX_FRAME];
 
-   for (size_t i = 0 ; i < sizeof(source) ; i++) {
+   for (size_t i = 0; i < sizeof(source); i++) {
       source[i] = i;
    }
 
    assert(rr_rtp_send(server, source, sizeof(source), 12345, capture, &c));
 
    /* Reordering within one frame is allowed; complete frames remain ordered. */
-   for (size_t i = c.count ; i-- > 0 ; ) {
+   for (size_t i = c.count; i-- > 0;) {
       assert(rr_rtp_receive(client, c.data[i], c.sizes[i], 100 + c.count - i, &frame, &length) == (i == 0 ? 1 : 0));
    }
 
@@ -61,16 +57,14 @@ int main(int argc, char **argv) {
    assert(length == 640 && !memcmp(source, frame, length));
 
    /* RTP sequence rollover must not interrupt authenticated microphone audio. */
-   for (unsigned i = 0 ; i < 66000 ; i++) {
+   for (unsigned i = 0; i < 66000; i++) {
       c.count = 0;
       assert(rr_rtp_send(client, source, 16, 1000 + i, capture, &c));
       assert(rr_rtp_receive(server, c.data[0], c.sizes[0], 1000 + i, &frame, &length) == 1);
       assert(length == 16 && !memcmp(source, frame, length));
    }
 
-   uint8_t other_key[RR_RTP_KEY_LEN] = {
-      9
-   };
+   uint8_t other_key[RR_RTP_KEY_LEN] = {9};
    rr_rtp_t *intruder = rr_rtp_new(other_key, 42, false, encrypted);
    c.count = 0;
    assert(rr_rtp_probe(intruder, capture, &c));

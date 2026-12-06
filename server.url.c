@@ -26,7 +26,7 @@ static bool decode_userinfo(const char *begin, const char *end, char *out, size_
          }
          value = 0;
 
-         for (int i = 0 ; i < 2 ; i++) {
+         for (int i = 0; i < 2; i++) {
             unsigned char digit = (unsigned char)*begin++;
             value = value * 16 + (isdigit(digit) ? digit - '0' : tolower(digit) - 'a' + 10);
          }
@@ -46,9 +46,7 @@ bool rr_server_url_parse(const char *url, rr_server_url_t *out) {
    if (!url || !out || !*url) {
       return false;
    }
-   rr_server_url_t parsed = {
-      0
-   };
+   rr_server_url_t parsed = {0};
    const char *host;
 
    if (!strncasecmp(url, "ws://", 5)) {
@@ -74,7 +72,7 @@ bool rr_server_url_parse(const char *url, rr_server_url_t *out) {
       return false;
    }
 
-   for (const unsigned char *p = (const unsigned char *)url ; *p ; p++) {
+   for (const unsigned char *p = (const unsigned char *)url; *p; p++) {
       if (*p <= ' ' || *p == 127 || *p == '#' || *p == '\\') {
          return false;
       }
@@ -86,8 +84,8 @@ bool rr_server_url_parse(const char *url, rr_server_url_t *out) {
    if (at) {
       const char *colon = memchr(host, ':', (size_t)(at - host));
 
-      if (parsed.irc || !colon || colon == host ||
-         !decode_userinfo(host, colon, parsed.user, sizeof(parsed.user)) || !decode_userinfo(colon + 1, at, parsed.pass, sizeof(parsed.pass))) {
+      if (parsed.irc || !colon || colon == host || !decode_userinfo(host, colon, parsed.user, sizeof(parsed.user)) ||
+          !decode_userinfo(colon + 1, at, parsed.pass, sizeof(parsed.pass))) {
          return false;
       }
       parsed.credentials = true;
@@ -107,7 +105,7 @@ bool rr_server_url_parse(const char *url, rr_server_url_t *out) {
    } else {
       end = host + strcspn(host, " :/");
 
-      for (const unsigned char *p = (const unsigned char *)host ; p < (const unsigned char *)end ; p++) {
+      for (const unsigned char *p = (const unsigned char *)host; p < (const unsigned char *)end; p++) {
          if (!isalnum(*p) && *p != '-' && *p != '.') {
             return false;
          }
@@ -156,7 +154,7 @@ bool rr_server_url_parse(const char *url, rr_server_url_t *out) {
    if (!value || (*port && *port != '/') || (parsed.irc && *port && strcmp(port, "/"))) {
       return false;
    }
-   parsed.port = (uint16_t) value;
+   parsed.port = (uint16_t)value;
    parsed.path = *port ? port : (parsed.irc ? "" : "/");
    *out = parsed;
 

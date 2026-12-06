@@ -20,7 +20,7 @@ struct rr_rtp {
    bool have_incoming, complete;
 };
 static uint32_t read32(const uint8_t *p) {
-   return (uint32_t) p[0] << 24 | (uint32_t) p[1] << 16 | (uint32_t) p[2] << 8 | p[3];
+   return (uint32_t)p[0] << 24 | (uint32_t)p[1] << 16 | (uint32_t)p[2] << 8 | p[3];
 }
 
 static void write32(uint8_t *p, uint32_t n) {
@@ -61,10 +61,8 @@ rr_rtp_t *rr_rtp_new(const uint8_t key[RR_RTP_KEY_LEN], uint32_t ssrc, bool serv
    }
    peer->ssrc = server ? ssrc : ssrc ^ UINT32_C(0x80000000);
 
-   for (unsigned direction = 0 ; direction < 2 ; direction++) {
-      srtp_policy_t policy = {
-         0
-      };
+   for (unsigned direction = 0; direction < 2; direction++) {
+      srtp_policy_t policy = {0};
 #ifdef RR_RTP_ENCRYPTION
 
       if (encrypted) {
@@ -78,7 +76,7 @@ rr_rtp_t *rr_rtp_new(const uint8_t key[RR_RTP_KEY_LEN], uint32_t ssrc, bool serv
       }
       policy.ssrc.type = ssrc_specific;
       policy.ssrc.value = direction ? peer->ssrc ^ UINT32_C(0x80000000) : peer->ssrc;
-      policy.key = (uint8_t *) key;
+      policy.key = (uint8_t *)key;
       policy.window_size = 128;
 
       if (srtp_create(direction ? &peer->rx : &peer->tx, &policy) != srtp_err_status_ok) {
@@ -112,9 +110,7 @@ bool rr_rtp_probe(rr_rtp_t *peer, rr_rtp_send_fn send, void *user) {
    if (!peer || !send) {
       return false;
    }
-   uint8_t packet[64] = {
-      0x80, 201, 0, 1
-   };                           /* RTCP receiver report, no report blocks. */
+   uint8_t packet[64] = {0x80, 201, 0, 1}; /* RTCP receiver report, no report blocks. */
    write32(packet + 4, peer->ssrc);
    int length = 8;
 
@@ -128,13 +124,11 @@ bool rr_rtp_send(rr_rtp_t *peer, const void *frame, size_t length, uint64_t time
    unsigned count = (length + RR_RTP_CHUNK - 1) / RR_RTP_CHUNK;
 
    if (++peer->frame_seq == 0) {
-      return false;             /* Rotate attachment before counter reuse. */
+      return false; /* Rotate attachment before counter reuse. */
    }
 
-   for (unsigned i = 0 ; i < count ; i++) {
-      uint8_t packet[RR_RTP_MTU] = {
-         0x90, 96
-      };
+   for (unsigned i = 0; i < count; i++) {
+      uint8_t packet[RR_RTP_MTU] = {0x90, 96};
       packet[1] |= i + 1 == count ? 0x80 : 0;
       uint16_t sequence = peer->sequence++;
       packet[2] = sequence >> 8;
@@ -175,8 +169,8 @@ int rr_rtp_receive(rr_rtp_t *peer, uint8_t *packet, size_t length, uint64_t now_
       return srtp_unprotect_rtcp(peer->rx, packet, &size) == srtp_err_status_ok && size == 8 && packet[0] == 0x80 && packet[2] == 0 && packet[3] == 1 ? 2 : -1;
    }
 
-   if (srtp_unprotect(peer->rx, packet, &size) != srtp_err_status_ok || size <= 24 ||
-      packet[0] != 0x90 || (packet[1] & 0x7f) != 96 || packet[12] != 'R' || packet[13] != 'R' || packet[14] != 0 || packet[15] != 2) {
+   if (srtp_unprotect(peer->rx, packet, &size) != srtp_err_status_ok || size <= 24 || packet[0] != 0x90 || (packet[1] & 0x7f) != 96 || packet[12] != 'R' ||
+       packet[13] != 'R' || packet[14] != 0 || packet[15] != 2) {
       return -1;
    }
    uint32_t sequence = read32(packet + 16), timestamp = read32(packet + 4);
@@ -196,7 +190,7 @@ int rr_rtp_receive(rr_rtp_t *peer, uint8_t *packet, size_t length, uint64_t now_
       return -1;
    }
 
-   if (peer->have_incoming && sequence != peer->incoming && (int32_t) (sequence - peer->incoming) <= 0) {
+   if (peer->have_incoming && sequence != peer->incoming && (int32_t)(sequence - peer->incoming) <= 0) {
       return -1;
    }
 
@@ -217,8 +211,8 @@ int rr_rtp_receive(rr_rtp_t *peer, uint8_t *packet, size_t length, uint64_t now_
       peer->have_incoming = true;
    }
 
-   if (peer->complete || now_us - peer->started > 100000 || peer->timestamp != timestamp ||
-      peer->length != total || peer->count != count || (peer->pieces & (UINT64_C(1) << index))) {
+   if (peer->complete || now_us - peer->started > 100000 || peer->timestamp != timestamp || peer->length != total || peer->count != count ||
+       (peer->pieces & (UINT64_C(1) << index))) {
       return -1;
    }
    memcpy(peer->frame + index * RR_RTP_CHUNK, packet + 24, part);

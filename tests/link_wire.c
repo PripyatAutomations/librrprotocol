@@ -73,11 +73,9 @@ int main(void) {
    free(encoded);
    dict_free(copy);
    /* Sync control messages must round-trip through the strict wire codec. */
-   const char *sync_kinds[] = {
-      "catalog-begin", "catalog", "catalog-end", "catalog-ack"
-   };
+   const char *sync_kinds[] = {"catalog-begin", "catalog", "catalog-end", "catalog-ack"};
 
-   for (size_t i = 0 ; i < sizeof(sync_kinds) / sizeof(sync_kinds[0]) ; i++) {
+   for (size_t i = 0; i < sizeof(sync_kinds) / sizeof(sync_kinds[0]); i++) {
       dict_add(app, "kind", sync_kinds[i]);
       dict_add(app, "session", "0c930d3c-3f88-4cf9-bc6c-a89ccc25f762");
       dict_add(app, "username", "");
@@ -99,19 +97,19 @@ int main(void) {
    dict_add(app, "payload", oversized);
    assert(!rr_link_wire_encode(app));
    dict_free(app);
-   const char *invalid[] = {
-      "{}", "[]", "{\"op\":\"link.ready\",\"op\":\"link.ready\"}",
-      "{\"op\":\"link.ready\",\"admin\":true}",
-      "{\"op\":\"link.snapshot\",\"nodes\":[]}",
-      "{\"op\":\"link.ready\"} garbage",
-      "{\"op\":\"link.ready\"}{\"op\":\"link.ready\"}",
-      "{\"op\":\"link.withdraw\",\"node\":\"a\\u0000b\"}",
-      "{\"op\":\"link.hello\",\"node\":\"uuid\"}",
-      "{\"op\":\"link.hello\",\"node\":\"uuid\",\"site\":\"site\",\"username\":\"peer\",\"password\":\"private\"}",
-      "{\"op\":\"talk.msg\"}"
-   };
+   const char *invalid[] = {"{}",
+                            "[]",
+                            "{\"op\":\"link.ready\",\"op\":\"link.ready\"}",
+                            "{\"op\":\"link.ready\",\"admin\":true}",
+                            "{\"op\":\"link.snapshot\",\"nodes\":[]}",
+                            "{\"op\":\"link.ready\"} garbage",
+                            "{\"op\":\"link.ready\"}{\"op\":\"link.ready\"}",
+                            "{\"op\":\"link.withdraw\",\"node\":\"a\\u0000b\"}",
+                            "{\"op\":\"link.hello\",\"node\":\"uuid\"}",
+                            "{\"op\":\"link.hello\",\"node\":\"uuid\",\"site\":\"site\",\"username\":\"peer\",\"password\":\"private\"}",
+                            "{\"op\":\"talk.msg\"}"};
 
-   for (size_t i = 0 ; i < sizeof(invalid) / sizeof(invalid[0]) ; i++) {
+   for (size_t i = 0; i < sizeof(invalid) / sizeof(invalid[0]); i++) {
       assert(!rr_link_wire_decode(invalid[i], strlen(invalid[i])));
    }
 

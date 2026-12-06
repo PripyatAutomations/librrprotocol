@@ -18,7 +18,7 @@ bool rr_object_uuid_valid(const char *uuid) {
       return false;
    }
 
-   for (int i = 0 ; i < 36 ; i++) {
+   for (int i = 0; i < 36; i++) {
       if (i == 8 || i == 13 || i == 18 || i == 23) {
          if (uuid[i] != '-') {
             return false;
@@ -36,7 +36,7 @@ bool rr_object_name_valid(const char *name) {
       return false;
    }
 
-   for (const unsigned char *p = (const unsigned char *)name ; *p ; p++) {
+   for (const unsigned char *p = (const unsigned char *)name; *p; p++) {
       if (!isalnum(*p) && *p != '.' && *p != '_' && *p != '-') {
          return false;
       }
@@ -88,7 +88,7 @@ bool rr_object_seq_get(dict *d, const char *key, uint64_t *seq) {
       return false;
    }
 
-   for (const char *p = s ; *p ; p++) {
+   for (const char *p = s; *p; p++) {
       if (*p < '0' || *p > '9') {
          return false;
       }

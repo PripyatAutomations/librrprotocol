@@ -103,7 +103,7 @@ char *codec_filter_common(const char *preferred, const char *available) {
             res_sz += len;
             result[res_sz++] = ' ';
             result[res_sz] = '\0';
-            break;              // break out of 'available' loop, continue with next
+            break; // break out of 'available' loop, continue with next
             // preferred
          }
       }
@@ -170,37 +170,13 @@ char *codec_filter_test_mode(const char *codecs, bool test_mode) {
    /* Test mode is deliberately additive for the built-in audio formats. This lets an older user config that lists the original tone variants pick up the newer
     * pink variants without silently changing production codec lists when test mode is disabled. */
    if (test_mode) {
-      static const char *const variants[][3] = {
-         {
-            "pc16", "pc1T", "pc1P"
-         },
-         {
-            "g722", "g72T", "g72P"
-         },
-         {
-            "mu16", "mu1T", "mu1P"
-         },
-         {
-            "mu08", "mu0T", "mu0P"
-         },
-         {
-            "opus", "opuT", "opuP"
-         },
-         {
-            "oggv", "oggT", "oggP"
-         },
-         {
-            "aacv", "aacT", "aacP"
-         },
-         {
-            "flac", "flaT", "flaP"
-         }
-      };
+      static const char *const variants[][3] = {{"pc16", "pc1T", "pc1P"}, {"g722", "g72T", "g72P"}, {"mu16", "mu1T", "mu1P"}, {"mu08", "mu0T", "mu0P"},
+                                                {"opus", "opuT", "opuP"}, {"oggv", "oggT", "oggP"}, {"aacv", "aacT", "aacP"}, {"flac", "flaT", "flaP"}};
 
-      for (size_t i = 0 ; i < sizeof(variants) / sizeof(variants[0]) ; i++) {
+      for (size_t i = 0; i < sizeof(variants) / sizeof(variants[0]); i++) {
          bool enabled = false;
 
-         for (size_t j = 0 ; j < 3 ; j++) {
+         for (size_t j = 0; j < 3; j++) {
             const char *q = codecs;
             while (*q) {
                while (*q == ' ') {
@@ -231,7 +207,7 @@ char *codec_filter_test_mode(const char *codecs, bool test_mode) {
             continue;
          }
 
-         for (size_t j = 1 ; j < 3 ; j++) {
+         for (size_t j = 1; j < 3; j++) {
             bool present = false;
             const char *q = result;
             while (*q) {

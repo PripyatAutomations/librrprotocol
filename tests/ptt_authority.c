@@ -33,12 +33,8 @@ int main(void) {
    dict_add(cfg, "station.name", "authority");
    assert(ws_room_set_vfo_mask("#authority-rig0", 3));
    ws_set_authoritative_room("#authority-rig0");
-   rrconn_t actor = {
-      .authenticated = true, .is_ws = true, .user = &http_users[1]
-   };
-   rrconn_t holder = {
-      .authenticated = true, .is_ws = true, .user = &http_users[2]
-   };
+   rrconn_t actor = {.authenticated = true, .is_ws = true, .user = &http_users[1]};
+   rrconn_t holder = {.authenticated = true, .is_ws = true, .user = &http_users[2]};
    actor.user->uid = 1;
    holder.user->uid = 2;
    actor.user->enabled = holder.user->enabled = true;
@@ -56,45 +52,11 @@ int main(void) {
    const struct {
       const char *actor, *holder;
       bool allowed;
-   } cases[] = {
-      {
-         "owner", "tx", true
-      }, {
-         "admin", "owner", false
-      },
-      {
-         "owner", "admin", true
-      }, {
-         "owner", "owner", false
-      }, {
-         "admin", "admin", false
-      },
-      {
-         "admin", "tx", true
-      },
-      {
-         "tx", "noob", true
-      }, {
-         "elmer", "noob", true
-      },
-      {
-         "tx", "tx", false
-      }, {
-         "elmer", "elmer", false
-      },
-      {
-         "elmer", "tx", false
-      }, {
-         "tx", "admin", false
-      },
-      {
-         "rx,chat", "noob", false
-      }, {
-         "noob", "noob", false
-      }
-   };
+   } cases[] = {{"owner", "tx", true},  {"admin", "owner", false}, {"owner", "admin", true},   {"owner", "owner", false}, {"admin", "admin", false},
+                {"admin", "tx", true},  {"tx", "noob", true},      {"elmer", "noob", true},    {"tx", "tx", false},       {"elmer", "elmer", false},
+                {"elmer", "tx", false}, {"tx", "admin", false},    {"rx,chat", "noob", false}, {"noob", "noob", false}};
 
-   for (unsigned i = 0 ; i < sizeof(cases) / sizeof(cases[0]) ; i++) {
+   for (unsigned i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
       strcpy(actor.user->privs, cases[i].actor);
       strcpy(holder.user->privs, cases[i].holder);
       holder.is_ptt = true;
@@ -122,7 +84,7 @@ int main(void) {
    dict_add_bool(d, "cat.ptt", true);
    dict_add(d, "cat.room", "#authority-rig0");
 
-   for (unsigned i = 0 ; i < sizeof(cases) / sizeof(cases[0]) ; i++) {
+   for (unsigned i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
       strcpy(actor.user->privs, cases[i].actor);
       strcpy(holder.user->privs, cases[i].holder);
       requests = 0;

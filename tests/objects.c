@@ -14,9 +14,7 @@ int main(void) {
    dict *parsed = json2dict(json);
    uint64_t version;
    assert(rr_object_seq_get(parsed, "version", &version) && version == UINT64_MAX);
-   dict_value_t value = {
-      .l = 145000000
-   }, decoded;
+   dict_value_t value = {.l = 145000000}, decoded;
    assert(rr_object_value_put(d, "value", VAL_LONG, &value));
    assert(rr_object_value_get(d, "value", VAL_LONG, &decoded) && decoded.l == value.l);
    dict_add(d, "value", "145000000");
@@ -31,9 +29,7 @@ int main(void) {
    assert(!rr_object_value_put(d, "value", VAL_ULLONG, &value));
    dict_add(d, "version", "18446744073709551616");
    assert(!rr_object_seq_get(d, "version", &version));
-   rrconn_t client = {
-      0
-   };
+   rrconn_t client = {0};
    assert(!rr_object_server_request(&client, d));
    free(json);
    dict_free(parsed);

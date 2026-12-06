@@ -25,7 +25,7 @@ static bool safe_name(const char *s) {
       return false;
    }
 
-   for (const char *p = s ; *p ; p++) {
+   for (const char *p = s; *p; p++) {
       if (!((*p >= 'a' && *p <= 'z') || (*p >= 'A' && *p <= 'Z') || (*p >= '0' && *p <= '9') || *p == '.' || *p == '-')) {
          return false;
       }
@@ -63,7 +63,7 @@ static bool read_pair(const char *certpath, const char *keypath, const char *dns
       fclose(f);
    }
    bool ok = cert && key && X509_check_private_key(cert, key) == 1 &&
-      (!dns || X509_check_host(cert, dns, 0, X509_CHECK_FLAG_NO_PARTIAL_WILDCARDS | X509_CHECK_FLAG_NEVER_CHECK_SUBJECT, NULL) == 1);
+             (!dns || X509_check_host(cert, dns, 0, X509_CHECK_FLAG_NO_PARTIAL_WILDCARDS | X509_CHECK_FLAG_NEVER_CHECK_SUBJECT, NULL) == 1);
    EVP_PKEY_free(key);
    X509_free(cert);
 
@@ -144,8 +144,8 @@ bool rr_crypto_tls_identity_ensure(const char *certpath, const char *keypath, co
    }
 
    if (ok) {
-      ok = X509_gmtime_adj(X509_getm_notBefore(cert), -60) != NULL &&
-         X509_gmtime_adj(X509_getm_notAfter(cert), 365L * 24 * 3600) != NULL && X509_set_pubkey(cert, key) == 1;
+      ok = X509_gmtime_adj(X509_getm_notBefore(cert), -60) != NULL && X509_gmtime_adj(X509_getm_notAfter(cert), 365L * 24 * 3600) != NULL &&
+           X509_set_pubkey(cert, key) == 1;
    }
    X509_NAME *name = cert ? X509_get_subject_name(cert) : NULL;
 
@@ -156,10 +156,9 @@ bool rr_crypto_tls_identity_ensure(const char *certpath, const char *keypath, co
    int len = snprintf(san, sizeof(san), "DNS:%s", dns);
 
    if (ok) {
-      ok = len > 0 && (size_t)len < sizeof(san) &&
-         add_ext(cert, NID_basic_constraints, "critical,CA:FALSE") &&
-         add_ext(cert, NID_key_usage, "critical,digitalSignature") &&
-         add_ext(cert, NID_ext_key_usage, "serverAuth") && add_ext(cert, NID_subject_alt_name, san) && X509_sign(cert, key, EVP_sha256()) > 0;
+      ok = len > 0 && (size_t)len < sizeof(san) && add_ext(cert, NID_basic_constraints, "critical,CA:FALSE") &&
+           add_ext(cert, NID_key_usage, "critical,digitalSignature") && add_ext(cert, NID_ext_key_usage, "serverAuth") &&
+           add_ext(cert, NID_subject_alt_name, san) && X509_sign(cert, key, EVP_sha256()) > 0;
    }
 
    /* Persist key before cert. Any orphaned key is an actionable failure;

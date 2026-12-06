@@ -18,7 +18,7 @@ static bool token(const char *s) {
       return false;
    }
 
-   for ( ; *s ; s++) {
+   for (; *s; s++) {
       if (!isalnum((unsigned char)*s) && *s != '_' && *s != '-') {
          return false;
       }
@@ -28,7 +28,7 @@ static bool token(const char *s) {
 }
 
 static bool modes_valid(const char *s) {
-   for ( ; *s ; s++) {
+   for (; *s; s++) {
       if (!isalnum((unsigned char)*s) && *s != ' ' && *s != '-') {
          return false;
       }
@@ -43,7 +43,7 @@ bool rrp_bridge_mode_valid(const char *modes, const char *mode) {
    }
    size_t len = strlen(mode);
 
-   for (const char *p = modes ; *p ; ) {
+   for (const char *p = modes; *p;) {
       while (*p == ' ') {
          p++;
       }
@@ -59,23 +59,21 @@ bool rrp_bridge_mode_valid(const char *modes, const char *mode) {
 }
 
 bool rrp_bridge_ipc_valid(const rrp_bridge_ipc_message_t *m) {
-   if (!m || m->magic != RRP_BRIDGE_IPC_MAGIC || m->version != RRP_BRIDGE_IPC_VERSION ||
-      m->reserved || m->type < RRP_BRIDGE_IPC_HELLO || m->type > RRP_BRIDGE_IPC_CONTROL ||
-      !memchr(m->name, 0, sizeof(m->name)) || !memchr(m->driver, 0, sizeof(m->driver)) ||
-      !memchr(m->rx_modes, 0, sizeof(m->rx_modes)) || !memchr(m->tx_modes, 0, sizeof(m->tx_modes)) ||
-      !memchr(m->mode, 0, sizeof(m->mode)) || !token(m->name) || !token(m->driver) || m->available > 1 || m->success > 1) {
+   if (!m || m->magic != RRP_BRIDGE_IPC_MAGIC || m->version != RRP_BRIDGE_IPC_VERSION || m->reserved || m->type < RRP_BRIDGE_IPC_HELLO ||
+       m->type > RRP_BRIDGE_IPC_CONTROL || !memchr(m->name, 0, sizeof(m->name)) || !memchr(m->driver, 0, sizeof(m->driver)) ||
+       !memchr(m->rx_modes, 0, sizeof(m->rx_modes)) || !memchr(m->tx_modes, 0, sizeof(m->tx_modes)) || !memchr(m->mode, 0, sizeof(m->mode)) ||
+       !token(m->name) || !token(m->driver) || m->available > 1 || m->success > 1) {
       return false;
    }
 
    if ((m->type == RRP_BRIDGE_IPC_METADATA || m->type == RRP_BRIDGE_IPC_LOG) &&
-      (!memchr(m->metadata_key, 0, sizeof(m->metadata_key)) || !memchr(m->metadata_value, 0, sizeof(m->metadata_value)) ||
-      (m->type == RRP_BRIDGE_IPC_METADATA && !token(m->metadata_key)) || !m->metadata_value[0])) {
+       (!memchr(m->metadata_key, 0, sizeof(m->metadata_key)) || !memchr(m->metadata_value, 0, sizeof(m->metadata_value)) ||
+        (m->type == RRP_BRIDGE_IPC_METADATA && !token(m->metadata_key)) || !m->metadata_value[0])) {
       return false;
    }
 
-   if (m->type == RRP_BRIDGE_IPC_CONTROL &&
-      (!memchr(m->metadata_key, 0, sizeof(m->metadata_key)) ||
-      !memchr(m->metadata_value, 0, sizeof(m->metadata_value)) || !token(m->metadata_key) || !m->metadata_value[0])) {
+   if (m->type == RRP_BRIDGE_IPC_CONTROL && (!memchr(m->metadata_key, 0, sizeof(m->metadata_key)) || !memchr(m->metadata_value, 0, sizeof(m->metadata_value)) ||
+                                             !token(m->metadata_key) || !m->metadata_value[0])) {
       return false;
    }
 
@@ -84,16 +82,16 @@ bool rrp_bridge_ipc_valid(const rrp_bridge_ipc_message_t *m) {
    }
 
    if (m->type == RRP_BRIDGE_IPC_CAPABILITIES) {
-      if (m->waterfall_zoom_min > m->waterfall_zoom_max ||
-         m->waterfall_zoom_max > 14 || (!(m->flags & RRP_BRIDGE_WATERFALL) && (m->waterfall_zoom_min || m->waterfall_zoom_max))) {
+      if (m->waterfall_zoom_min > m->waterfall_zoom_max || m->waterfall_zoom_max > 14 ||
+          (!(m->flags & RRP_BRIDGE_WATERFALL) && (m->waterfall_zoom_min || m->waterfall_zoom_max))) {
          return false;
       }
 
       if ((m->flags & ~63u) || !modes_valid(m->rx_modes) || !modes_valid(m->tx_modes) ||
-         ((m->flags & RRP_BRIDGE_RX) && (m->rx_min_hz > m->rx_max_hz || !m->rx_modes[0])) ||
-         ((m->flags & RRP_BRIDGE_TX) && (m->tx_min_hz > m->tx_max_hz || !m->tx_modes[0])) ||
-         (!(m->flags & RRP_BRIDGE_RX) && (m->flags & (RRP_BRIDGE_RX_AUDIO | RRP_BRIDGE_RX_IQ | RRP_BRIDGE_WATERFALL))) ||
-         (!(m->flags & RRP_BRIDGE_TX) && (m->flags & RRP_BRIDGE_TX_AUDIO))) {
+          ((m->flags & RRP_BRIDGE_RX) && (m->rx_min_hz > m->rx_max_hz || !m->rx_modes[0])) ||
+          ((m->flags & RRP_BRIDGE_TX) && (m->tx_min_hz > m->tx_max_hz || !m->tx_modes[0])) ||
+          (!(m->flags & RRP_BRIDGE_RX) && (m->flags & (RRP_BRIDGE_RX_AUDIO | RRP_BRIDGE_RX_IQ | RRP_BRIDGE_WATERFALL))) ||
+          (!(m->flags & RRP_BRIDGE_TX) && (m->flags & RRP_BRIDGE_TX_AUDIO))) {
          return false;
       }
    }
@@ -128,7 +126,7 @@ bool rrp_bridge_ipc_send(int fd, const rrp_bridge_ipc_message_t *m) {
    do {
       n = send(fd, m, sizeof(*m), MSG_NOSIGNAL | MSG_DONTWAIT);
    } while (n < 0 && errno == EINTR);
-   return n == (ssize_t) sizeof(*m);
+   return n == (ssize_t)sizeof(*m);
 }
 
 int rrp_bridge_ipc_recv(int fd, rrp_bridge_ipc_message_t *m) {
@@ -141,5 +139,5 @@ int rrp_bridge_ipc_recv(int fd, rrp_bridge_ipc_message_t *m) {
       return 0;
    }
 
-   return n == (ssize_t) sizeof(*m) && rrp_bridge_ipc_valid(m) ? 1 : -1;
+   return n == (ssize_t)sizeof(*m) && rrp_bridge_ipc_valid(m) ? 1 : -1;
 }

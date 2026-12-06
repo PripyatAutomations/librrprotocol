@@ -24,7 +24,6 @@ size_t rrp_bridge_iq_sample_size(unsigned format);
 /* send: 1=sent, 0=dropped under backpressure, -1=invalid/closed.
  * recv: 1=complete validated record, 0=would block, -1=invalid/closed.
  * Only one fixed-size SOCK_SEQPACKET record at a time. */
-int rrp_bridge_iq_send(int fd, const void *samples, size_t complex_count,
-   uint32_t rate, uint64_t center_hz, unsigned format, uint32_t sequence);
+int rrp_bridge_iq_send(int fd, const void *samples, size_t complex_count, uint32_t rate, uint64_t center_hz, unsigned format, uint32_t sequence);
 int rrp_bridge_iq_recv(int fd, rrp_bridge_iq_frame_t *frame);
 #endif

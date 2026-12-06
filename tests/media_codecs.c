@@ -23,25 +23,23 @@ static int discard_message(void *context, const uint8_t *data, size_t length) {
    return RR_TRANSPORT_OK;
 }
 
-static const rr_transport_driver_t test_transport_driver = {
-   .abi_version = RR_TRANSPORT_ABI_VERSION,
-   .capabilities = RR_TRANSPORT_RELIABLE_MESSAGES | RR_TRANSPORT_BINARY_MESSAGES,
-   .send_message = discard_message,
-   .send_binary_message = discard_message
-};
+static const rr_transport_driver_t test_transport_driver = {.abi_version = RR_TRANSPORT_ABI_VERSION,
+                                                            .capabilities = RR_TRANSPORT_RELIABLE_MESSAGES | RR_TRANSPORT_BINARY_MESSAGES,
+                                                            .send_message = discard_message,
+                                                            .send_binary_message = discard_message};
 static void count_access(const char *event, const void *data, size_t len, rrconn_t *client, void *user) {
    assert(len == sizeof(rr_media_access_t));
    access_checks++;
 
    if (deny_access) {
-      ((rr_media_access_t *) data)->allowed = false;
+      ((rr_media_access_t *)data)->allowed = false;
    }
 }
 
 static void count_demand(const char *event, const void *data, size_t len, rrconn_t *client, void *user) {
    assert(len == sizeof(rr_media_demand_t));
    demand_queries++;
-   ((rr_media_demand_t *) data)->interested = relay_interested;
+   ((rr_media_demand_t *)data)->interested = relay_interested;
 }
 
 int main(void) {
@@ -52,22 +50,18 @@ int main(void) {
    http_user_t *account = &http_users[1];
    account->uid = 1;
    snprintf(account->privs, sizeof(account->privs), "admin,rx,tx");
-   rrconn_t client = {
-      .authenticated = true, .user = account
-   };
+   rrconn_t client = {.authenticated = true, .user = account};
    client.native_transport = rr_transport_new(&test_transport_driver, NULL, NULL, NULL);
    assert(client.native_transport);
    rr_transport_emit(client.native_transport, RR_TRANSPORT_EVENT_OPEN, NULL, NULL, 0);
    snprintf(client.media_codecs, sizeof(client.media_codecs), "pc16 opuT ---- none");
    dict *request = dict_new();
    dict_add(request, "media.cmd", "subscribe");
-   const char *invalid[] = {
-      "----", "none", "NONE", "", "pcm16", "xxxx", "mu08"
-   };
+   const char *invalid[] = {"----", "none", "NONE", "", "pcm16", "xxxx", "mu08"};
    struct rr_mediachan snapshot[MAX_MEDIA_CHANNELS];
    memcpy(snapshot, media_channels, sizeof(snapshot));
 
-   for (size_t i = 0 ; i < sizeof(invalid) / sizeof(invalid[0]) ; i++) {
+   for (size_t i = 0; i < sizeof(invalid) / sizeof(invalid[0]); i++) {
       dict_add(request, "media.codec", invalid[i]);
       assert(!ws_handle_mediachan_msg(&client, request));
       assert(!memcmp(snapshot, media_channels, sizeof(snapshot)));
@@ -79,7 +73,7 @@ int main(void) {
    assert(!ws_handle_mediachan_msg(&client, request));
    assert(!memcmp(snapshot, media_channels, sizeof(snapshot)));
    dict_add_int(request, "media.dir", RR_BINFRAME_DIR_RX);
-   dict_add_int(request, "media.subsys", 257);  // cannot bypass audio checks by truncation
+   dict_add_int(request, "media.subsys", 257); // cannot bypass audio checks by truncation
    assert(!ws_handle_mediachan_msg(&client, request));
    dict_add_int(request, "media.subsys", RR_BINFRAME_SUBSYS_AUDIO);
    dict_add(cfg, "audio.test-mode", "false");
@@ -93,7 +87,7 @@ int main(void) {
    dict_add(request, "media.cmd", "codec");
    dict_add(request, "media.chan-uuid", channel->uuid);
 
-   for (size_t i = 0 ; i < sizeof(invalid) / sizeof(invalid[0]) ; i++) {
+   for (size_t i = 0; i < sizeof(invalid) / sizeof(invalid[0]); i++) {
       dict_add(request, "media.codec", invalid[i]);
       assert(!ws_handle_mediachan_msg(&client, request));
       assert(!memcmp(snapshot, media_channels, sizeof(snapshot)));
@@ -126,11 +120,9 @@ int main(void) {
    snprintf(client.codec_tx, sizeof(client.codec_tx), "pc16");
    client.is_ptt = true;
    client.ptt_vfo = 'A';
-   client.tx_channels[0] = (uint32_t) (tx - media_channels) + 1;
+   client.tx_channels[0] = (uint32_t)(tx - media_channels) + 1;
    uint8_t *packet = NULL;
-   const uint8_t pcm[2] = {
-      0, 0
-   };
+   const uint8_t pcm[2] = {0, 0};
    int length = rr_binframe_frame(&packet, RR_BINFRAME_SUBSYS_AUDIO, "pc16", RR_BINFRAME_DIR_TX, 0, 0, 1, 1, 0, pcm, sizeof(pcm));
    assert(length > 0);
    assert(ws_binframe_process_mg(&client, (const char *)packet, length));
@@ -143,7 +135,7 @@ int main(void) {
    assert(ws_client_join_room(&client, shared->room));
    snprintf(client.ptt_room, sizeof(client.ptt_room), "%s", shared->room);
    client.ptt_vfo = 'B';
-   client.tx_channels[1] = (uint32_t) (shared - media_channels) + 1;
+   client.tx_channels[1] = (uint32_t)(shared - media_channels) + 1;
    uint8_t *shared_packet = NULL;
    int shared_length =
       rr_binframe_frame(&shared_packet, RR_BINFRAME_SUBSYS_AUDIO, "pc16", RR_BINFRAME_DIR_TX, RR_BINFRAME_VFO_NA, 2, 1, 1, 0, pcm, sizeof(pcm));
@@ -205,12 +197,8 @@ int main(void) {
    // Testing only ws_handle_mediachan_msg missed its missing dispatch entry.
    char feedback_wire[256];
    snprintf(feedback_wire, sizeof(feedback_wire),
-      "{\"op\":\"media.feedback\",\"stream\":%u,\"dir\":0,\"codec\":\"pc16\",\"quality\":75,\"late-us\":0,\"gaps\":0}", stream);
-   struct mg_ws_message feedback_frame = {
-      .flags = WEBSOCKET_OP_TEXT,
-      .data = {
-         .buf = feedback_wire, .len = strlen(feedback_wire)
-      }
+            "{\"op\":\"media.feedback\",\"stream\":%u,\"dir\":0,\"codec\":\"pc16\",\"quality\":75,\"late-us\":0,\"gaps\":0}", stream);
+   struct mg_ws_message feedback_frame = {.flags = WEBSOCKET_OP_TEXT, .data = {.buf = feedback_wire, .len = strlen(feedback_wire)}
 
    };
    assert(ws_handle(&client, &feedback_frame));
@@ -239,12 +227,8 @@ int main(void) {
    event_init();
    event_on_binary(RR_MEDIA_ACCESS_EVENT, count_access, NULL);
    event_on_binary(RR_MEDIA_DEMAND_EVENT, count_demand, NULL);
-   struct mg_connection socket = {
-      0
-   };
-   rrconn_t bystander = {
-      .is_ws = true, .authenticated = true, .conn = &socket, .next = &client
-   };
+   struct mg_connection socket = {0};
+   rrconn_t bystander = {.is_ws = true, .authenticated = true, .conn = &socket, .next = &client};
    client.is_ws = true;
    client.conn = &socket;
    client.next = NULL;
@@ -252,7 +236,7 @@ int main(void) {
    strcpy(channel->room, "#feedback");
    client.rx_channels[0] = stream;
 
-   for (unsigned i = 0 ; i < 1000 ; i++) {
+   for (unsigned i = 0; i < 1000; i++) {
       assert(ws_media_channel_has_subscribers(channel));
    }
 
@@ -261,9 +245,7 @@ int main(void) {
    strcpy(bystander.rooms, client.rooms);
    deny_access = true;
    access_checks = 0;
-   const uint8_t payload[2] = {
-      0
-   };
+   const uint8_t payload[2] = {0};
    assert(!ws_media_broadcast_subscribed(channel, payload, sizeof(payload), "pc16"));
    assert(access_checks == 1);
    assert(!ws_media_channel_has_subscribers(channel));

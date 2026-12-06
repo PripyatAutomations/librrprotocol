@@ -8,11 +8,10 @@
 // The software is not for sale. It is freely available, always.
 //
 // Licensed under MIT license, if built without mongoose or GPL if built with.
-#if     !defined(__rr_auth_h)
+#if !defined(__rr_auth_h)
 #define __rr_auth_h
 #include <librrprotocol/http.h>
 #include <librrprotocol/codecneg.h>
-
 
 extern http_user_t http_users[HTTP_MAX_USERS];
 extern int http_getuid(const char *user);
@@ -31,7 +30,7 @@ extern bool is_elmer_online(void);
 //// Authentication Core ////
 extern char session_token[HTTP_TOKEN_LEN + 1];
 extern char *compute_wire_password(const char *password, const char *nonce);
-extern char *hash_passwd(const char *passwd);   /* legacy SHA-1; migration only */
+extern char *hash_passwd(const char *passwd); /* legacy SHA-1; migration only */
 extern char *auth_password_hash_argon2id(const char *password);
 extern bool auth_password_verify_argon2id(const char *encoded, const char *password);
 extern bool auth_password_is_argon2id(const char *encoded);

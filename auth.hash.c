@@ -20,7 +20,7 @@ int auth_generate_nonce(char *buffer, size_t length) {
    /* length is the complete buffer size, including its terminator. */
    size_t generated = length - 1;
 
-   for (size_t i = 0 ; i < generated ; i++) {
+   for (size_t i = 0; i < generated; i++) {
       buffer[i] = base64_chars[arc4random_uniform(64)];
    }
 
@@ -47,7 +47,7 @@ char *hash_passwd(const char *passwd) {
    }
    static const char hex[] = "0123456789abcdef";
 
-   for (size_t i = 0 ; i < sizeof(digest) ; i++) {
+   for (size_t i = 0; i < sizeof(digest); i++) {
       hex_output[i * 2] = hex[digest[i] >> 4];
       hex_output[i * 2 + 1] = hex[digest[i] & 0x0f];
    }
@@ -74,7 +74,7 @@ char *compute_wire_password(const char *password, const char *nonce) {
 
       return NULL;
    }
-   char *hex_output = (char *)malloc(HTTP_HASH_LEN * 2 + 1);   // Allocate space
+   char *hex_output = (char *)malloc(HTTP_HASH_LEN * 2 + 1); // Allocate space
 
    // for hex string
    if (hex_output == NULL) {
@@ -82,16 +82,15 @@ char *compute_wire_password(const char *password, const char *nonce) {
 
       return NULL;
    }
-   unsigned char hash[20];      // Store the raw SHA1 hash
+   unsigned char hash[20]; // Store the raw SHA1 hash
    memset(hash, 0, sizeof(hash));
 
-/* PARITY: rustyrig-www/js/webui.auth.js authenticate(). */
+   /* PARITY: rustyrig-www/js/webui.auth.js authenticate(). */
    EVP_MD_CTX *ctx = EVP_MD_CTX_new();
    unsigned int hash_len = 0;
-   bool ok = ctx && EVP_DigestInit_ex(ctx, EVP_sha1(), NULL) == 1 &&
-      EVP_DigestUpdate(ctx, password, strlen(password)) == 1 &&
-      EVP_DigestUpdate(ctx, "+", 1) == 1 &&
-      EVP_DigestUpdate(ctx, nonce, strlen(nonce)) == 1 && EVP_DigestFinal_ex(ctx, hash, &hash_len) == 1 && hash_len == sizeof(hash);
+   bool ok = ctx && EVP_DigestInit_ex(ctx, EVP_sha1(), NULL) == 1 && EVP_DigestUpdate(ctx, password, strlen(password)) == 1 &&
+             EVP_DigestUpdate(ctx, "+", 1) == 1 && EVP_DigestUpdate(ctx, nonce, strlen(nonce)) == 1 && EVP_DigestFinal_ex(ctx, hash, &hash_len) == 1 &&
+             hash_len == sizeof(hash);
    EVP_MD_CTX_free(ctx);
 
    if (!ok) {
@@ -102,11 +101,11 @@ char *compute_wire_password(const char *password, const char *nonce) {
    }
 
    // Convert the raw hash to a hexadecimal string
-   for (int i = 0 ; i < 20 ; i++) {
+   for (int i = 0; i < 20; i++) {
       sprintf(hex_output + (i * 2), "%02x", hash[i]);
    }
 
-   hex_output[HTTP_HASH_LEN * 2] = '\0';  // Null-terminate the string
+   hex_output[HTTP_HASH_LEN * 2] = '\0'; // Null-terminate the string
 
    return hex_output;
 }

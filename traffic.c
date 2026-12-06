@@ -46,16 +46,12 @@ void rr_traffic_count(rrconn_t *peer, bool tx, bool binary, size_t bytes) {
 }
 
 void rr_traffic_to_dict(dict *out, const char *prefix, const struct rr_traffic *traffic) {
-   const char *names[] = {
-      "tx-text-bytes", "tx-text-frames", "tx-binary-bytes", "tx-binary-frames",
-      "rx-text-bytes", "rx-text-frames", "rx-binary-bytes", "rx-binary-frames"
-   };
-   const uint64_t values[] = {
-      traffic->tx_text_bytes, traffic->tx_text_frames, traffic->tx_binary_bytes, traffic->tx_binary_frames,
-      traffic->rx_text_bytes, traffic->rx_text_frames, traffic->rx_binary_bytes, traffic->rx_binary_frames
-   };
+   const char *names[] = {"tx-text-bytes", "tx-text-frames", "tx-binary-bytes", "tx-binary-frames",
+                          "rx-text-bytes", "rx-text-frames", "rx-binary-bytes", "rx-binary-frames"};
+   const uint64_t values[] = {traffic->tx_text_bytes, traffic->tx_text_frames, traffic->tx_binary_bytes, traffic->tx_binary_frames,
+                              traffic->rx_text_bytes, traffic->rx_text_frames, traffic->rx_binary_bytes, traffic->rx_binary_frames};
 
-   for (unsigned i = 0 ; i < 8 ; i++) {
+   for (unsigned i = 0; i < 8; i++) {
       char key[128], value[32];
       snprintf(key, sizeof(key), "%s.%s", prefix, names[i]);
       snprintf(value, sizeof(value), "%llu", (unsigned long long)values[i]);

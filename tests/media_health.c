@@ -4,14 +4,8 @@
 #include <librrprotocol/wire.h>
 #include <librrprotocol/traffic.h>
 int main(void) {
-   rrconn_t peer = {
-      0
-   }, other = {
-      0
-   };
-   struct rr_binframe_hdr frame = {
-      .stream = 1, .direction = 0, .ts = 100000000, .seq = UINT32_MAX
-   };
+   rrconn_t peer = {0}, other = {0};
+   struct rr_binframe_hdr frame = {.stream = 1, .direction = 0, .ts = 100000000, .seq = UINT32_MAX};
    memcpy(frame.codec, "opus", 4);
    bool notify, discontinuity;
    dict *feedback;
@@ -22,7 +16,7 @@ int main(void) {
    assert(rr_media_quality(&peer, &frame, 0, 8192, 8000000, &notify) == 75);
    assert(rr_media_quality(&peer, &frame, 0, 8192, 13000000, &notify) == 100);
 
-   for (unsigned i = 0 ; i < 16 ; i++) {
+   for (unsigned i = 0; i < 16; i++) {
       rr_media_rtt_sample(&peer, 900000);
    }
 
@@ -42,10 +36,10 @@ int main(void) {
    frame.ts += 20000;
    assert(rr_media_observe(&other, &frame, 1020000, &discontinuity, &feedback) && !discontinuity); // wrap
    assert(!feedback);
-   assert(!rr_media_observe(&other, &frame, 1020001, &discontinuity, &feedback));   // duplicate
+   assert(!rr_media_observe(&other, &frame, 1020001, &discontinuity, &feedback)); // duplicate
    frame.seq = 2;
    frame.ts += 20000;
-   assert(rr_media_observe(&other, &frame, 1060000, &discontinuity, &feedback) && discontinuity);  // one skipped frame
+   assert(rr_media_observe(&other, &frame, 1060000, &discontinuity, &feedback) && discontinuity); // one skipped frame
    frame.seq = 1;
    frame.ts -= 20000;
    assert(!rr_media_observe(&other, &frame, 1060001, &discontinuity, &feedback));
@@ -65,13 +59,13 @@ int main(void) {
    frame.stream = 1;
    assert(rr_media_next_sequence(&peer, &frame) == 0);
 
-   for (unsigned i = 2 ; i < 20 ; i++) {
+   for (unsigned i = 2; i < 20; i++) {
       frame.stream = i;
       rr_media_quality(&peer, &frame, 0, 8192, 5000000, &notify);
    }
 
    frame.stream = 1;
-   assert(rr_media_next_sequence(&peer, &frame) == 1);   // health-cache eviction must not restart sequence
+   assert(rr_media_next_sequence(&peer, &frame) == 1); // health-cache eviction must not restart sequence
    rr_traffic_count(&peer, true, false, 10);
    rr_traffic_count(&peer, true, true, 20);
    rr_traffic_count(&peer, false, false, 30);

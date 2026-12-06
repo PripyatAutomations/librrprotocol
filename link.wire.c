@@ -10,10 +10,25 @@
 #include <stdarg.h>
 #include <librrprotocol/link.wire.h>
 
-static const char *fields[] = {
-   "op", "node", "site", "username", "password", "nodes", "parent", "dest", "kind", "session", "payload", "clock.unix", "version", "features", "domain",
-   "identity.public-key", "identity.tls-spki", "identity.signature", "ttl"
-};
+static const char *fields[] = {"op",
+                               "node",
+                               "site",
+                               "username",
+                               "password",
+                               "nodes",
+                               "parent",
+                               "dest",
+                               "kind",
+                               "session",
+                               "payload",
+                               "clock.unix",
+                               "version",
+                               "features",
+                               "domain",
+                               "identity.public-key",
+                               "identity.tls-spki",
+                               "identity.signature",
+                               "ttl"};
 static void wire_reason(char *out, size_t cap, const char *fmt, ...) {
    if (!out || !cap) {
       return;
@@ -44,13 +59,11 @@ static bool valid_ex(dict *d, char *reason, size_t cap) {
       required = 1 | (1 << 1);
    } else if (!strcmp(op, "link.application")) {
       const char *kind = dict_get(d, "kind", "");
-      const char *kinds[] = {
-         "catalog", "catalog-remove", "catalog-begin", "catalog-end", "catalog-ack", "identity-revocation", "identity-revocation-ack", "users", "request",
-         "reply", "state", "subscribe", "unsubscribe", "close"
-      };
+      const char *kinds[] = {"catalog", "catalog-remove", "catalog-begin", "catalog-end", "catalog-ack", "identity-revocation", "identity-revocation-ack",
+                             "users",   "request",        "reply",         "state",       "subscribe",   "unsubscribe",         "close"};
       bool known = false;
 
-      for (size_t i = 0 ; i < sizeof(kinds) / sizeof(kinds[0]) ; i++) {
+      for (size_t i = 0; i < sizeof(kinds) / sizeof(kinds[0]); i++) {
          if (!strcmp(kind, kinds[i])) {
             known = true;
          }
@@ -74,7 +87,7 @@ static bool valid_ex(dict *d, char *reason, size_t cap) {
    while ((rank = dict_enumerate(d, rank, &key, &value)) >= 0) {
       unsigned i;
 
-      for (i = 0 ; i < sizeof(fields) / sizeof(fields[0]) ; i++) {
+      for (i = 0; i < sizeof(fields) / sizeof(fields[0]); i++) {
          if (!strcmp(key, fields[i])) {
             break;
          }
@@ -107,7 +120,7 @@ static bool valid_ex(dict *d, char *reason, size_t cap) {
          }
          unsigned ttl = 0;
 
-         for (const unsigned char *p = (const unsigned char *)value ; *p ; ++p) {
+         for (const unsigned char *p = (const unsigned char *)value; *p; ++p) {
             if (*p < '0' || *p > '9') {
                wire_reason(reason, cap, "non-numeric mesh ttl");
 
@@ -130,7 +143,7 @@ static bool valid_ex(dict *d, char *reason, size_t cap) {
             return false;
          }
 
-         for (const char *p = value ; *p ; p++) {
+         for (const char *p = value; *p; p++) {
             if (*p < '0' || *p > '9') {
                wire_reason(reason, cap, "invalid clock.unix digits");
 
@@ -144,7 +157,7 @@ static bool valid_ex(dict *d, char *reason, size_t cap) {
    unsigned optional = (!strcmp(op, "link.hello") ? (1U << 11) : 0) | (1U << 18);
 
    if ((seen & ~optional) != required) {
-      for (unsigned i = 0 ; i < sizeof(fields) / sizeof(fields[0]) ; i++) {
+      for (unsigned i = 0; i < sizeof(fields) / sizeof(fields[0]); i++) {
          if ((required & (1U << i)) && !(seen & (1U << i))) {
             wire_reason(reason, cap, "missing required field %s", fields[i]);
 

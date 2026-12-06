@@ -9,9 +9,7 @@
 static void media_frames(void) {
    int fd[2];
    assert(!socketpair(AF_UNIX, SOCK_SEQPACKET, 0, fd));
-   int16_t pcm[RRP_BRIDGE_MEDIA_SAMPLES] = {
-      -32768, 32767, -1, 0
-   };
+   int16_t pcm[RRP_BRIDGE_MEDIA_SAMPLES] = {-32768, 32767, -1, 0};
    struct rrp_bridge_pcm decoded;
    assert(rrp_bridge_media_send(fd[0], pcm, 4, 12000) == 1);
    assert(rrp_bridge_media_recv(fd[1], &decoded) == 1);
@@ -25,7 +23,7 @@ static void media_frames(void) {
    while (sent < 512 && rrp_bridge_media_send(fd[0], pcm, RRP_BRIDGE_MEDIA_SAMPLES, 12000) == 1) {
       sent++;
    }
-   assert(sent && sent < 512);  // Full audio queues drop complete records without blocking.
+   assert(sent && sent < 512); // Full audio queues drop complete records without blocking.
    close(fd[0]);
    close(fd[1]);
 }
@@ -71,9 +69,7 @@ int main(void) {
    assert(send(fd[0], &m, sizeof(m), 0) == sizeof(m));
    assert(rrp_bridge_ipc_recv(fd[1], &got) == -1);
    m.version--;
-   char oversize[RRP_BRIDGE_IPC_MAX + 1] = {
-      0
-   };
+   char oversize[RRP_BRIDGE_IPC_MAX + 1] = {0};
    memcpy(oversize, &m, sizeof(m));
    assert(send(fd[0], oversize, sizeof(oversize), 0) == sizeof(oversize));
    assert(rrp_bridge_ipc_recv(fd[1], &got) == -1);

@@ -17,7 +17,7 @@ bool ws_auth_refresh(rrconn_t *client);
 #define RR_SERVER_ADMISSION_EVENT "protocol.server.admission"
 typedef struct {
    const char *listener, *ip;
-   const http_user_t *account;  /* NULL until credentials have been verified. */
+   const http_user_t *account; /* NULL until credentials have been verified. */
    bool allowed;
 } rr_server_admission_t;
 #define RR_SERVER_HTTP_EVENT "protocol.server.http"

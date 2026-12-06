@@ -74,13 +74,11 @@ static size_t transport_queued(void *context) {
    return ((struct mg_connection *)context)->send.len;
 }
 
-static const rr_transport_driver_t test_transport_driver = {
-   .abi_version = RR_TRANSPORT_ABI_VERSION,
-   .capabilities = RR_TRANSPORT_RELIABLE_MESSAGES | RR_TRANSPORT_BINARY_MESSAGES,
-   .send_message = transport_send_text,
-   .send_binary_message = transport_send_binary,
-   .queued_bytes = transport_queued
-};
+static const rr_transport_driver_t test_transport_driver = {.abi_version = RR_TRANSPORT_ABI_VERSION,
+                                                            .capabilities = RR_TRANSPORT_RELIABLE_MESSAGES | RR_TRANSPORT_BINARY_MESSAGES,
+                                                            .send_message = transport_send_text,
+                                                            .send_binary_message = transport_send_binary,
+                                                            .queued_bytes = transport_queued};
 
 int main(void) {
    assert(parse_freq("7200") == 7200000);
@@ -88,16 +86,8 @@ int main(void) {
    assert(parse_freq("nan") == -1 && parse_freq("1e999") == -1);
    assert(parse_freq(NULL) == -1 && parse_freq("7200junk") == -1);
    assert(parse_freq("9999999999999999999999MHz") == -1);
-   struct mg_connection c = {
-      0
-   }, other_conn = {
-      0
-   };
-   rrconn_t client = {
-      .conn = &c
-   }, other = {
-      .conn = &other_conn
-   };
+   struct mg_connection c = {0}, other_conn = {0};
+   rrconn_t client = {.conn = &c}, other = {.conn = &other_conn};
    client.native_transport = rr_transport_new(&test_transport_driver, &c, NULL, NULL);
    assert(client.native_transport);
    rr_transport_emit(client.native_transport, RR_TRANSPORT_EVENT_OPEN, NULL, NULL, 0);
@@ -112,20 +102,14 @@ int main(void) {
    http_handler(&c, MG_EV_WS_OPEN, NULL);
    assert(c.is_closing && protocol_errors == 1 && !sends);
    c.is_closing = false;
-   struct mg_http_message incompatible = {
-      0
-   };
+   struct mg_http_message incompatible = {0};
    incompatible.headers[0].name = mg_str("Sec-WebSocket-Protocol");
    incompatible.headers[0].value = mg_str("rustyrig.old");
    http_handler(&c, MG_EV_WS_OPEN, &incompatible);
    assert(c.is_closing && protocol_errors == 2 && !sends);
    c.is_closing = false;
    char valid[] = "{\"op\":\"hello\",\"swver\":\"test\"}";
-   struct mg_ws_message message = {
-      .data = {
-         .buf = valid, .len = strlen(valid)
-      }, .flags = WEBSOCKET_OP_TEXT
-   };
+   struct mg_ws_message message = {.data = {.buf = valid, .len = strlen(valid)}, .flags = WEBSOCKET_OP_TEXT};
    assert(ws_handle(&client, &message));
    assert(hello_events == 1);
    message.flags = WEBSOCKET_OP_PING;
@@ -164,9 +148,7 @@ int main(void) {
    strcpy(other.chatname, "OTHER");
    client.next = &other;
    http_client_list = &client;
-   struct mg_str data = {
-      .buf = "private", .len = 7
-   };
+   struct mg_str data = {.buf = "private", .len = 7};
    sends = 0;
    ws_send_to_name(NULL, "target", &data, WEBSOCKET_OP_TEXT);
    assert(sends == 1 && last_dest == &c);
@@ -193,9 +175,7 @@ int main(void) {
    assert(ws_send_dict(NULL, &client, notice, WEBSOCKET_OP_TEXT));
    uint8_t *audio = NULL;
    int audio_len = rr_binframe_frame(&audio, RR_BINFRAME_SUBSYS_AUDIO, "opus", RR_BINFRAME_DIR_RX, 0, 0, 1, 1, 0, "frame", 5);
-   struct mg_str audio_frame = {
-      (char *)audio, (size_t)audio_len
-   };
+   struct mg_str audio_frame = {(char *)audio, (size_t)audio_len};
    c.send.len = 8192;
    now = 10;
    sends = 0;

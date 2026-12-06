@@ -35,14 +35,12 @@ static void event(rr_transport_t *t, enum rr_transport_event e, rr_transport_cha
 }
 
 int main(void) {
-   struct fixture f = {
-      0
-   };
-   rr_transport_driver_t driver = {
-      .abi_version = RR_TRANSPORT_ABI_VERSION,
-      .capabilities = RR_TRANSPORT_RELIABLE_MESSAGES | RR_TRANSPORT_TLS_AUTHENTICATED | RR_TRANSPORT_PEER_SPKI,
-      .send_message = send_message, .peer_spki_sha256 = pin, .close = close_driver
-   };
+   struct fixture f = {0};
+   rr_transport_driver_t driver = {.abi_version = RR_TRANSPORT_ABI_VERSION,
+                                   .capabilities = RR_TRANSPORT_RELIABLE_MESSAGES | RR_TRANSPORT_TLS_AUTHENTICATED | RR_TRANSPORT_PEER_SPKI,
+                                   .send_message = send_message,
+                                   .peer_spki_sha256 = pin,
+                                   .close = close_driver};
    rr_transport_t *t = rr_transport_new(&driver, &f, event, &f);
    uint8_t hash[32];
    assert(!rr_transport_peer_spki_sha256(t, hash));
@@ -54,7 +52,7 @@ int main(void) {
    rr_transport_close(t);
    rr_transport_close(t);
    assert(f.closes == 1 && rr_transport_state(t) == RR_TRANSPORT_CLOSING);
-   rr_transport_free(t);        /* Must retain the handle for deferred driver CLOSE. */
+   rr_transport_free(t); /* Must retain the handle for deferred driver CLOSE. */
    assert(f.closes == 1);
    rr_transport_emit(t, RR_TRANSPORT_EVENT_OPEN, NULL, NULL, 0);
    rr_transport_emit(t, RR_TRANSPORT_EVENT_MESSAGE, NULL, "test", 4);

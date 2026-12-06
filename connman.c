@@ -20,13 +20,11 @@
 #include <librrprotocol/connman.h>
 
 #if defined(USE_MONGOOSE)
-extern struct mg_mgr mgr;       // provided by the application that uses mongoose
+extern struct mg_mgr mgr; // provided by the application that uses mongoose
 #endif
 
 // Shared state
-char active_server[SERVERLEN] = {
-   0
-};
+char active_server[SERVERLEN] = {0};
 
 rr_connection_t *active_connections = NULL;
 int ws_connected = 0;

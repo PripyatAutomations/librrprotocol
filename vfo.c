@@ -24,9 +24,7 @@
 #include <librustyaxe/core.h>
 #include <librrprotocol/rrprotocol.h>
 
-rr_vfo_data_t vfos[MAX_VFOS] = {
-   0
-};
+rr_vfo_data_t vfos[MAX_VFOS] = {0};
 
 rr_vfo_t active_vfo = VFO_A;
 
@@ -58,11 +56,11 @@ bool set_vfo_frequency(rr_vfo_type_t vfo_type, uint32_t input, long freq) {
 rr_vfo_t vfo_lookup(const char vfo) {
    // VFOs are simply named A-Z; anything else is VFO_NONE
    if (vfo >= 'A' && vfo <= 'Z') {
-      return (rr_vfo_t) (vfo - 'A');
+      return (rr_vfo_t)(vfo - 'A');
    }
 
    if (vfo >= 'a' && vfo <= 'z') {
-      return (rr_vfo_t) (vfo - 'a');
+      return (rr_vfo_t)(vfo - 'a');
    }
 
    return VFO_NONE;
@@ -82,7 +80,7 @@ const char *vfo_name(rr_vfo_t vfo) {
 }
 
 rr_mode_t vfo_parse_mode(const char *mode) {
-//   Log(LOG_CRAZY, "vfo", "vfo_parse_mode: %s", mode);
+   //   Log(LOG_CRAZY, "vfo", "vfo_parse_mode: %s", mode);
 
    if (strcasecmp(mode, vfo_mode_cw) == 0) {
       return MODE_CW;

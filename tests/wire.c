@@ -83,17 +83,17 @@ int main(void) {
     * operation silently suppresses all remote modem subscriptions/events. */
    dict *modem = dict_new();
    assert(modem);
-   dict_add(modem,"msg.type","modem");
-   dict_add(modem,"modem.cmd","event");
-   dict_add(modem,"modem.port","ttyMODEM0");
-   dict_add(modem,"modem.rig","rig0");
-   dict_add(modem,"modem.engine","ft8");
-   dict_add(modem,"modem.line","CQ TEST");
-   dict_add_uint(modem,"modem.seq",42);
-   char *modem_wire=rr_wire_encode(modem);
+   dict_add(modem, "msg.type", "modem");
+   dict_add(modem, "modem.cmd", "event");
+   dict_add(modem, "modem.port", "ttyMODEM0");
+   dict_add(modem, "modem.rig", "rig0");
+   dict_add(modem, "modem.engine", "ft8");
+   dict_add(modem, "modem.line", "CQ TEST");
+   dict_add_uint(modem, "modem.seq", 42);
+   char *modem_wire = rr_wire_encode(modem);
    assert(modem_wire);
-   dict *modem_roundtrip=rr_wire_decode(modem_wire);
-   equivalent(modem,modem_roundtrip);
+   dict *modem_roundtrip = rr_wire_decode(modem_wire);
+   equivalent(modem, modem_roundtrip);
    dict_free(modem_roundtrip);
    free(modem_wire);
    dict_free(modem);
@@ -115,7 +115,7 @@ int main(void) {
    char *directory_wire = rr_wire_encode(directory);
    assert(directory_wire);
    dict *directory_roundtrip = rr_wire_decode(directory_wire);
-   equivalent(directory,directory_roundtrip);
+   equivalent(directory, directory_roundtrip);
    dict_free(directory_roundtrip);
    free(directory_wire);
    dict_free(directory);
@@ -139,31 +139,28 @@ int main(void) {
 
    /* Graceful client disconnect is a top-level quit operation.
     * auth.cmd=quit is intentionally absent from the strict registry. */
-   dict *goodbye=dict_new();
+   dict *goodbye = dict_new();
    assert(goodbye);
-   dict_add(goodbye,"msg.type","quit");
-   dict_add(goodbye,"quit.reason","Client exiting");
-   char *bye_wire=rr_wire_encode(goodbye);
+   dict_add(goodbye, "msg.type", "quit");
+   dict_add(goodbye, "quit.reason", "Client exiting");
+   char *bye_wire = rr_wire_encode(goodbye);
    assert(bye_wire);
-   dict *bye_roundtrip=rr_wire_decode(bye_wire);
-   equivalent(goodbye,bye_roundtrip);
+   dict *bye_roundtrip = rr_wire_decode(bye_wire);
+   equivalent(goodbye, bye_roundtrip);
    dict_free(bye_roundtrip);
    free(bye_wire);
    dict_free(goodbye);
-   dict *invalid_bye=dict_new();
+   dict *invalid_bye = dict_new();
    assert(invalid_bye);
-   dict_add(invalid_bye,"msg.type","auth");
-   dict_add(invalid_bye,"auth.cmd","quit");
+   dict_add(invalid_bye, "msg.type", "auth");
+   dict_add(invalid_bye, "auth.cmd", "quit");
    assert(!rr_wire_encode(invalid_bye));
    dict_free(invalid_bye);
 
    /* TLS-only password login and browser password changes must round-trip through the strict compact-wire field/operation registry. */
-   const char *auth_operations[] = {
-      "pass", "challenge", "change-password", "password-changed",
-      "password-change-failed"
-   };
+   const char *auth_operations[] = {"pass", "challenge", "change-password", "password-changed", "password-change-failed"};
 
-   for (size_t i = 0 ; i < sizeof(auth_operations) / sizeof(auth_operations[0]) ; ++i) {
+   for (size_t i = 0; i < sizeof(auth_operations) / sizeof(auth_operations[0]); ++i) {
       dict *auth = dict_new();
       assert(auth);
       dict_add(auth, "msg.type", "auth");
@@ -212,37 +209,29 @@ int main(void) {
    /* Hardware/worker management is not a talk/admin command. Verify both
     * wire families preserve typed operation and structured payloads. */
    const struct {
-      const char *type,*key,*command,*data_key,*target_key;
-   } peripheral_ops[] = {
-      {"sdr","sdr.cmd","devices-list","sdr.data","sdr.target"},
-      {"sdr","sdr.cmd","devices-rescan","sdr.data","sdr.target"},
-      {"sdr","sdr.cmd","config-list","sdr.data","sdr.target"},
-      {"sdr","sdr.cmd","configure","sdr.data","sdr.target"},
-      {"sdr","sdr.cmd","tune","sdr.data","sdr.target"},
-      {"sdr","sdr.cmd","remove","sdr.data","sdr.target"},
-      {"sdr","sdr.cmd","slices-list","sdr.data","sdr.target"},
-      {"sdr","sdr.cmd","request-slice","sdr.data","sdr.target"},
-      {"sdr","sdr.cmd","result","sdr.data","sdr.target"},
-      {"bridge","bridge.cmd","connect","bridge.data",NULL},
-      {"bridge","bridge.cmd","add","bridge.data",NULL},
-      {"bridge","bridge.cmd","disconnect","bridge.data",NULL},
-      {"bridge","bridge.cmd","result","bridge.data",NULL}
-   };
-   for(size_t i=0;i<sizeof(peripheral_ops)/sizeof(peripheral_ops[0]);i++) {
-      dict *command=dict_new();
+      const char *type, *key, *command, *data_key, *target_key;
+   } peripheral_ops[] = {{"sdr", "sdr.cmd", "devices-list", "sdr.data", "sdr.target"}, {"sdr", "sdr.cmd", "devices-rescan", "sdr.data", "sdr.target"},
+                         {"sdr", "sdr.cmd", "config-list", "sdr.data", "sdr.target"},  {"sdr", "sdr.cmd", "configure", "sdr.data", "sdr.target"},
+                         {"sdr", "sdr.cmd", "tune", "sdr.data", "sdr.target"},         {"sdr", "sdr.cmd", "remove", "sdr.data", "sdr.target"},
+                         {"sdr", "sdr.cmd", "slices-list", "sdr.data", "sdr.target"},  {"sdr", "sdr.cmd", "request-slice", "sdr.data", "sdr.target"},
+                         {"sdr", "sdr.cmd", "result", "sdr.data", "sdr.target"},       {"bridge", "bridge.cmd", "connect", "bridge.data", NULL},
+                         {"bridge", "bridge.cmd", "add", "bridge.data", NULL},         {"bridge", "bridge.cmd", "disconnect", "bridge.data", NULL},
+                         {"bridge", "bridge.cmd", "result", "bridge.data", NULL}};
+   for (size_t i = 0; i < sizeof(peripheral_ops) / sizeof(peripheral_ops[0]); i++) {
+      dict *command = dict_new();
       assert(command);
-      dict_add(command,"msg.type",peripheral_ops[i].type);
-      dict_add(command,peripheral_ops[i].key,peripheral_ops[i].command);
-      dict_add(command,peripheral_ops[i].data_key,"{}");
-      if(peripheral_ops[i].target_key) {
-         dict_add(command,peripheral_ops[i].target_key,"server-sdr-devices");
-         dict_add(command,"sdr.owner","12345678-1234-1234-1234-123456789abc");
-         dict_add(command,"sdr.room","#sdr-00112233");
+      dict_add(command, "msg.type", peripheral_ops[i].type);
+      dict_add(command, peripheral_ops[i].key, peripheral_ops[i].command);
+      dict_add(command, peripheral_ops[i].data_key, "{}");
+      if (peripheral_ops[i].target_key) {
+         dict_add(command, peripheral_ops[i].target_key, "server-sdr-devices");
+         dict_add(command, "sdr.owner", "12345678-1234-1234-1234-123456789abc");
+         dict_add(command, "sdr.room", "#sdr-00112233");
       }
-      char *encoded=rr_wire_encode(command);
+      char *encoded = rr_wire_encode(command);
       assert(encoded);
-      dict *decoded=rr_wire_decode(encoded);
-      equivalent(command,decoded);
+      dict *decoded = rr_wire_decode(encoded);
+      equivalent(command, decoded);
       dict_free(decoded);
       free(encoded);
       dict_free(command);

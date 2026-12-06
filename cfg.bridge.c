@@ -17,7 +17,7 @@ static bool valid_name(const char *s) {
       return false;
    }
 
-   for ( ; *s ; s++) {
+   for (; *s; s++) {
       if (!isalnum((unsigned char)*s) && *s != '_' && *s != '-') {
          return false;
       }
@@ -71,34 +71,31 @@ static bool section_cb(const char *path, int line, const char *section, const ch
     */
    bool key_valid = *key && strlen(key) <= 63;
 
-   for (const char *c = key ; *c ; c++) {
+   for (const char *c = key; *c; c++) {
       if (!isalnum((unsigned char)*c) && *c != '_' && *c != '-' && *c != '.') {
          key_valid = false;
       }
    }
 
-   const char *hint_keys[] = {
-      "rx-min-hz", "rx-max-hz", "rx-modes", "rx-audio", "rx-iq", "rx-waterfall",
-      "tx-supported", "tx-min-hz", "tx-max-hz", "tx-modes", "tx-audio"
-   };
+   const char *hint_keys[] = {"rx-min-hz",    "rx-max-hz", "rx-modes",  "rx-audio", "rx-iq",   "rx-waterfall",
+                              "tx-supported", "tx-min-hz", "tx-max-hz", "tx-modes", "tx-audio"};
    bool hint = false;
 
-   for (unsigned i = 0 ; i < sizeof(hint_keys) / sizeof(hint_keys[0]) ; i++) {
+   for (unsigned i = 0; i < sizeof(hint_keys) / sizeof(hint_keys[0]); i++) {
       if (!strcmp(key, hint_keys[i])) {
          hint = true;
       }
    }
 
-   if (!key_valid || (!name && !hint && strcmp(key, "instances") && strcmp(key, "path") && strcmp(key, "modules") && strcmp(key, "frequency")
-      && strcmp(key, "mode") && strcmp(key, "host") && strcmp(key, "port") && strcmp(key, "password") && strcmp(key, "user-agent"))) {
+   if (!key_valid || (!name && !hint && strcmp(key, "instances") && strcmp(key, "path") && strcmp(key, "modules") && strcmp(key, "frequency") &&
+                      strcmp(key, "mode") && strcmp(key, "host") && strcmp(key, "port") && strcmp(key, "password") && strcmp(key, "user-agent"))) {
       Log(LOG_CRIT, "cfg.bridge", "Invalid key in [%s] at %s:%d", section, path, line);
       free(copy);
 
       return false;
    }
    char fullkey[256];
-   int n = name ? snprintf(fullkey, sizeof(fullkey), "bridge:%s.%s", name, key)
-      : snprintf(fullkey, sizeof(fullkey), "bridge.%s", key);
+   int n = name ? snprintf(fullkey, sizeof(fullkey), "bridge:%s.%s", name, key) : snprintf(fullkey, sizeof(fullkey), "bridge.%s", key);
    bool ok = n > 0 && (size_t)n < sizeof(fullkey) && dict_add(cfg, fullkey, value) == 0;
    free(copy);
 

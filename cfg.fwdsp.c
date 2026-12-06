@@ -60,7 +60,7 @@ bool config_fwdsp_section_cb(const char *path, int line, const char *section, co
 
       return false;
    }
-   *val++ = '\0';               // split at '='
+   *val++ = '\0'; // split at '='
 
    while (*val == ' ' || *val == '\t') {
       val++;

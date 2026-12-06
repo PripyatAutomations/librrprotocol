@@ -32,7 +32,7 @@ static const rr_wire_rule_t *rule_for(dict *in, bool encode) {
       return NULL;
    }
 
-   for (unsigned i = 0 ; i < sizeof(wire_rules) / sizeof(wire_rules[0]) ; i++) {
+   for (unsigned i = 0; i < sizeof(wire_rules) / sizeof(wire_rules[0]); i++) {
       const rr_wire_rule_t *rule = &wire_rules[i];
 
       if (strcmp(identity, encode ? rule->type : rule->operation)) {
@@ -58,7 +58,7 @@ static const rr_wire_rule_t *rule_for(dict *in, bool encode) {
 }
 
 static bool field_path(const rr_wire_rule_t *rule, const char *key, bool encode, char *path, size_t capacity) {
-   for (unsigned i = 0 ; i < rule->field_count ; i++) {
+   for (unsigned i = 0; i < rule->field_count; i++) {
       const char *from = encode ? rule->fields[i].internal : rule->fields[i].wire;
       const char *to = encode ? rule->fields[i].wire : rule->fields[i].internal;
       size_t length = strlen(from);
@@ -162,7 +162,7 @@ static const char *wire_safe_label(const char *src, char *dst, size_t size) {
    }
    size_t i = 0;
 
-   for ( ; src[i] && i + 1 < size ; i++) {
+   for (; src[i] && i + 1 < size; i++) {
       unsigned char c = (unsigned char)src[i];
 
       if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_')) {
@@ -202,8 +202,8 @@ static dict *transform(dict *in, bool encode, const rr_wire_rule_t **selected) {
       return NULL;
    }
 
-   if (encode ? dict_add(out, "op", rule->operation) :
-      (dict_add(out, "msg.type", rule->type) || (rule->command_key && rule->command && dict_add(out, rule->command_key, rule->command)))) {
+   if (encode ? dict_add(out, "op", rule->operation)
+              : (dict_add(out, "msg.type", rule->type) || (rule->command_key && rule->command && dict_add(out, rule->command_key, rule->command)))) {
       goto invalid;
    }
    int rank = 0;
@@ -221,8 +221,8 @@ static dict *transform(dict *in, bool encode, const rr_wire_rule_t **selected) {
             Log(LOG_WARN, "wire", "Invalid outgoing field %s for %s", key, rule->operation);
          } else {
             char field[72];
-            Log(LOG_WARN, "wire", "Rejected incoming %s: unmapped or invalid field=%s (type/schema mismatch)", rule->operation, wire_safe_label(key, field,
-               sizeof(field)));
+            Log(LOG_WARN, "wire", "Rejected incoming %s: unmapped or invalid field=%s (type/schema mismatch)", rule->operation,
+                wire_safe_label(key, field, sizeof(field)));
          }
          goto invalid;
       }
@@ -256,7 +256,7 @@ char *rr_wire_encode(dict *message) {
 /* Field names are literal ASCII identifiers, never dotted/escaped aliases. Empty containers and arrays have no meaning in this scalar initial schema. JSON
  * syntax/duplicate checks remain owned by json2dict(). */
 static bool literal_keys(const char *json) {
-   for (const char *p = json ; *p ; p++) {
+   for (const char *p = json; *p; p++) {
       if (*p == '[') {
          return false;
       }
@@ -299,15 +299,14 @@ static bool literal_keys(const char *json) {
             return false;
          }
 
-         for (const char *q = start ; q < p ; q++) {
+         for (const char *q = start; q < p; q++) {
             if (!(*q >= 'a' && *q <= 'z') && !(*q >= '0' && *q <= '9') && *q != '_' && *q != '-') {
                return false;
             }
          }
 
-         if ((p - start == 3 && !memcmp(start, "msg", 3)) ||
-            (p - start == 3 && !memcmp(start, "cmd", 3)) ||
-            (p - start == 6 && !memcmp(start, "object", 6)) || (p - start == 8 && !memcmp(start, "property", 8))) {
+         if ((p - start == 3 && !memcmp(start, "msg", 3)) || (p - start == 3 && !memcmp(start, "cmd", 3)) || (p - start == 6 && !memcmp(start, "object", 6)) ||
+             (p - start == 8 && !memcmp(start, "property", 8))) {
             return false;
          }
       }
@@ -318,8 +317,8 @@ static bool literal_keys(const char *json) {
 
 static dict *wire_decode(const char *json, size_t length, const rr_wire_rule_t **selected) {
    if (!json || length > HTTP_WS_MAX_MSG) {
-      Log(LOG_WARN, "wire", "Rejected incoming message: %s (bytes=%zu, maximum=%u)", !json ? "null frame" : "frame too large", length, (unsigned)HTTP_WS_MAX_MSG
-         );
+      Log(LOG_WARN, "wire", "Rejected incoming message: %s (bytes=%zu, maximum=%u)", !json ? "null frame" : "frame too large", length,
+          (unsigned)HTTP_WS_MAX_MSG);
 
       return NULL;
    }
@@ -355,10 +354,8 @@ static dict *wire_decode(const char *json, size_t length, const rr_wire_rule_t *
 #define WIRE_PROFILE_INVALID (sizeof(wire_rules) / sizeof(wire_rules[0]))
 #define WIRE_PROFILE_JSON_ROWS (WIRE_PROFILE_INVALID + 1)
 #define WIRE_PROFILE_ROWS (WIRE_PROFILE_JSON_ROWS + 9)
-static const char *binary_labels[] = {
-   "binary/unknown", "binary/audio", "binary/video", "binary/waterfall", "binary/modem",
-   "binary/file", "binary/control", "binary/log", "binary/keepalive"
-};
+static const char *binary_labels[] = {"binary/unknown", "binary/audio",   "binary/video", "binary/waterfall", "binary/modem",
+                                      "binary/file",    "binary/control", "binary/log",   "binary/keepalive"};
 
 typedef struct {
    uint64_t count, rejected, bytes, parse_us;
@@ -443,10 +440,11 @@ void rr_wire_profile_dump(void) {
    wire_profile_has_dumped = true;
    uint64_t elapsed = current - wire_profile_started;
 
-   for (size_t i = 0 ; i < WIRE_PROFILE_ROWS ; i++) {
+   for (size_t i = 0; i < WIRE_PROFILE_ROWS; i++) {
       if (wire_profile_counts[i].count) {
-         rows[used].operation = i >= WIRE_PROFILE_JSON_ROWS ? binary_labels[i - WIRE_PROFILE_JSON_ROWS] :
-            i == WIRE_PROFILE_INVALID ? "<invalid/unknown>" : wire_rules[i].operation;
+         rows[used].operation = i >= WIRE_PROFILE_JSON_ROWS ? binary_labels[i - WIRE_PROFILE_JSON_ROWS]
+                                : i == WIRE_PROFILE_INVALID ? "<invalid/unknown>"
+                                                            : wire_rules[i].operation;
          rows[used++].counts = wire_profile_counts[i];
       }
    }
@@ -456,20 +454,20 @@ void rr_wire_profile_dump(void) {
    char *duration = time_t2dhms(elapsed / 1000000);
    char *report = NULL;
    size_t report_len = 0, report_capacity = 0;
-   bool report_ok = profile_report_append(&report, &report_len, &report_capacity, "WebSocket JSON parser / binary dispatch counts (cumulative, sampling=%s):",
-      duration ? duration : "unknown");
+   bool report_ok = profile_report_append(&report, &report_len, &report_capacity,
+                                          "WebSocket JSON parser / binary dispatch counts (cumulative, sampling=%s):", duration ? duration : "unknown");
    free(duration);
    size_t json_rows = 0;
 
-   for (size_t i = 0 ; i < used ; i++) {
+   for (size_t i = 0; i < used; i++) {
       if (strncmp(rows[i].operation, "binary/", 7) && json_rows++ >= 32) {
          continue;
       }
       const wire_profile_count_t *c = &rows[i].counts;
-      report_ok = report_ok
-         && profile_report_append(&report, &report_len, &report_capacity, "\n  %s: %llu messages, %llu bytes, %llu rejected, %llu processing us (%llu avg us)",
-         rows[i].operation, (unsigned long long)c->count, (unsigned long long)c->bytes, (unsigned long long)c->rejected, (unsigned long long)c->parse_us, (
-            unsigned long long)(c->parse_us / c->count));
+      report_ok = report_ok && profile_report_append(&report, &report_len, &report_capacity,
+                                                     "\n  %s: %llu messages, %llu bytes, %llu rejected, %llu processing us (%llu avg us)", rows[i].operation,
+                                                     (unsigned long long)c->count, (unsigned long long)c->bytes, (unsigned long long)c->rejected,
+                                                     (unsigned long long)c->parse_us, (unsigned long long)(c->parse_us / c->count));
    }
 
    if (report_ok) {
@@ -488,7 +486,7 @@ bool rr_wire_profile_summary(rr_wire_profile_summary_t *out) {
 #ifdef USE_PROFILING
    pthread_mutex_lock(&wire_profile_lock);
 
-   for (size_t i = 0 ; i < WIRE_PROFILE_ROWS ; i++) {
+   for (size_t i = 0; i < WIRE_PROFILE_ROWS; i++) {
       const wire_profile_count_t *p = &wire_profile_counts[i];
       out->messages += p->count;
       out->bytes += p->bytes;

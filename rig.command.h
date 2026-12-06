@@ -16,9 +16,7 @@
 #include <stdlib.h>
 #include <errno.h>
 #include <math.h>
-typedef enum {
-   RR_RIG_VFO, RR_RIG_FREQ, RR_RIG_MODE, RR_RIG_WIDTH, RR_RIG_STATUS
-} rr_rig_cmd_kind_t;
+typedef enum { RR_RIG_VFO, RR_RIG_FREQ, RR_RIG_MODE, RR_RIG_WIDTH, RR_RIG_STATUS } rr_rig_cmd_kind_t;
 typedef struct {
    rr_rig_cmd_kind_t kind;
    char value[64];
@@ -85,7 +83,7 @@ static inline bool rr_rig_parse_frequency(const char *s, uint64_t *hz) {
    if (!isfinite(f) || f < 1. || f >= 18446744073709551616.) {
       return false;
    }
-   *hz = (uint64_t) (f + .5);
+   *hz = (uint64_t)(f + .5);
 
    return *hz != 0;
 }
@@ -118,9 +116,7 @@ static inline bool rr_rig_parse_commands(const char *line, rr_rig_cmd_fn fn, voi
       if (kind < 0) {
          return false;
       }
-      rr_rig_cmd_t cmd = {
-         .kind = kind, .value = ""
-      };
+      rr_rig_cmd_t cmd = {.kind = kind, .value = ""};
       while (isspace((unsigned char)*p)) {
          ++p;
       }

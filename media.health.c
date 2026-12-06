@@ -11,7 +11,7 @@
 static struct rr_media_flow *flow_for(rrconn_t *peer, uint8_t stream, uint8_t direction, const char codec[4]) {
    struct rr_media_flow *oldest = &peer->media_flows[0];
 
-   for (unsigned i = 0 ; i < RR_MEDIA_FLOW_SLOTS ; i++) {
+   for (unsigned i = 0; i < RR_MEDIA_FLOW_SLOTS; i++) {
       struct rr_media_flow *flow = &peer->media_flows[i];
 
       if (flow->stream == stream && flow->direction == direction && !memcmp(flow->codec, codec, 4)) {
@@ -124,10 +124,10 @@ unsigned rr_media_quality(rrconn_t *peer, const struct rr_binframe_hdr *frame, s
 }
 
 bool rr_media_feedback(rrconn_t *peer, dict *message, uint8_t stream, uint8_t direction, const char codec[4], uint64_t at) {
-   if (!peer || !message || dict_get_type(message, "media.quality") != VAL_INT ||
-      dict_get_type(message, "media.stream") != VAL_INT || dict_get_type(message, "media.dir") != VAL_INT ||
-      dict_get_long(message, "media.stream", -1) != stream || dict_get_long(message, "media.dir", -1) != direction ||
-      strcmp(dict_get(message, "media.codec", ""), (char[5]) { codec[0], codec[1], codec[2], codec[3], 0 })) {
+   if (!peer || !message || dict_get_type(message, "media.quality") != VAL_INT || dict_get_type(message, "media.stream") != VAL_INT ||
+       dict_get_type(message, "media.dir") != VAL_INT || dict_get_long(message, "media.stream", -1) != stream ||
+       dict_get_long(message, "media.dir", -1) != direction ||
+       strcmp(dict_get(message, "media.codec", ""), (char[5]){codec[0], codec[1], codec[2], codec[3], 0})) {
       return false;
    }
    long quality = dict_get_long(message, "media.quality", 0);

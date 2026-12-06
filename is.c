@@ -27,7 +27,7 @@ bool is_admin_online(void) {
       return false;
    }
 
-   for (rrconn_t *curr = http_client_list ; curr ; curr = curr->next) {
+   for (rrconn_t *curr = http_client_list; curr; curr = curr->next) {
       if (!curr->is_ws || !curr->authenticated || curr->user == NULL) {
          continue;
       }
@@ -46,7 +46,7 @@ bool is_elmer_online(void) {
       return false;
    }
 
-   for (rrconn_t *curr = http_client_list ; curr ; curr = curr->next) {
+   for (rrconn_t *curr = http_client_list; curr; curr = curr->next) {
       if (!curr->is_ws || !curr->authenticated || !curr->user) {
          continue;
       }
