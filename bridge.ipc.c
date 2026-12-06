@@ -27,6 +27,29 @@ static bool token(const char *s) {
    return true;
 }
 
+/* Bridge metadata is namespaced (connection.progress, traffic.rx).
+ * Keep strict component syntax rather than allowing arbitrary punctuation.
+ * Receiver modes and the bridge's name/driver remain plain tokens. */
+static bool metadata_key_valid(const char *s) {
+   if (!s || !*s || *s == '.') {
+      return false;
+   }
+   bool last_dot = false;
+   for (; *s; s++) {
+      if (*s == '.') {
+         if (last_dot || !s[1]) {
+            return false;
+         }
+         last_dot = true;
+      } else if (isalnum((unsigned char)*s) || *s == '_' || *s == '-') {
+         last_dot = false;
+      } else {
+         return false;
+      }
+   }
+   return true;
+}
+
 static bool modes_valid(const char *s) {
    for (; *s; s++) {
       if (!isalnum((unsigned char)*s) && *s != ' ' && *s != '-') {
@@ -68,7 +91,7 @@ bool rrp_bridge_ipc_valid(const rrp_bridge_ipc_message_t *m) {
 
    if ((m->type == RRP_BRIDGE_IPC_METADATA || m->type == RRP_BRIDGE_IPC_LOG) &&
        (!memchr(m->metadata_key, 0, sizeof(m->metadata_key)) || !memchr(m->metadata_value, 0, sizeof(m->metadata_value)) ||
-        (m->type == RRP_BRIDGE_IPC_METADATA && !token(m->metadata_key)) || !m->metadata_value[0])) {
+        (m->type == RRP_BRIDGE_IPC_METADATA && !metadata_key_valid(m->metadata_key)) || !m->metadata_value[0])) {
       return false;
    }
 
