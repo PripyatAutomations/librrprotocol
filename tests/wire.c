@@ -137,6 +137,26 @@ int main(void) {
    free(domain_wire);
    dict_free(domain);
 
+   /* Graceful client disconnect is a top-level quit operation.
+    * auth.cmd=quit is intentionally absent from the strict registry. */
+   dict *goodbye=dict_new();
+   assert(goodbye);
+   dict_add(goodbye,"msg.type","quit");
+   dict_add(goodbye,"quit.reason","Client exiting");
+   char *bye_wire=rr_wire_encode(goodbye);
+   assert(bye_wire);
+   dict *bye_roundtrip=rr_wire_decode(bye_wire);
+   equivalent(goodbye,bye_roundtrip);
+   dict_free(bye_roundtrip);
+   free(bye_wire);
+   dict_free(goodbye);
+   dict *invalid_bye=dict_new();
+   assert(invalid_bye);
+   dict_add(invalid_bye,"msg.type","auth");
+   dict_add(invalid_bye,"auth.cmd","quit");
+   assert(!rr_wire_encode(invalid_bye));
+   dict_free(invalid_bye);
+
    /* TLS-only password login and browser password changes must round-trip through the strict compact-wire field/operation registry. */
    const char *auth_operations[] = {
       "pass", "challenge", "change-password", "password-changed",
