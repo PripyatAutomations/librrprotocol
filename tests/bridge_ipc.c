@@ -60,7 +60,32 @@ int main(void) {
    memset(m.name, 'x', sizeof(m.name));
    assert(!rrp_bridge_ipc_valid(&m));
    strcpy(m.name, "east");
-   m.type = RRP_BRIDGE_IPC_SET;
+   /* Kiwi startup sends namespaced metadata before becoming online.
+    * Rejecting its connection.progress key made send_message fail and
+    * immediately shut down the otherwise healthy bridge subprocess. */
+   rrp_bridge_ipc_init(&m, RRP_BRIDGE_IPC_METADATA);
+   strcpy(m.name, "east");
+   strcpy(m.driver, "kiwi");
+   strcpy(m.metadata_key, "connection.progress");
+   strcpy(m.metadata_value, "Connecting to Kiwi receiver (attempt 1 of 3)");
+   assert(rrp_bridge_ipc_send(fd[0], &m));
+   assert(rrp_bridge_ipc_recv(fd[1], &got) == 1);
+   assert(!strcmp(got.metadata_key, "connection.progress"));
+   strcpy(m.metadata_key, "traffic.rx");
+   assert(rrp_bridge_ipc_valid(&m));
+   strcpy(m.metadata_key, "_rr_stats");
+   assert(rrp_bridge_ipc_valid(&m));
+   for (const char *const *bad = (const char *const[]){".progress", "connection.", "connection..progress", "connection/progress", NULL};
+        *bad; bad++) {
+      strcpy(m.metadata_key, *bad);
+      assert(!rrp_bridge_ipc_valid(&m));
+   }
+   strcpy(m.metadata_key, "connection.progress");
+   m.type = RRP_BRIDGE_IPC_CONTROL;
+   assert(!rrp_bridge_ipc_valid(&m)); /* Control names remain plain tokens. */
+   rrp_bridge_ipc_init(&m, RRP_BRIDGE_IPC_SET);
+   strcpy(m.name, "east");
+   strcpy(m.driver, "mock");
    assert(!rrp_bridge_ipc_valid(&m));
    m.request = 1;
    strcpy(m.mode, "USB");
