@@ -4,7 +4,7 @@
 
 #include "../srv.chat.c"
 
-static const char *configured_station_name = "rplywv00";
+static const char *configured_station_name = "testsite";
 
 const char *cfg_get_exp(const char *key) {
    if (strcmp(key, "station.name") != 0) {
@@ -21,24 +21,24 @@ int cfg_get_int(const char *key, int def) {
 }
 
 int main(void) {
-   assert(!strcmp(ws_site_room(), "#rplywv00"));
+   assert(!strcmp(ws_site_room(), "#testsite"));
    assert(ws_room_name_valid("#rig-room"));
    assert(ws_room_rig_base("#anything-rig123"));
    assert(!ws_room_rig_base("#anything-rig123.rx"));
-   assert(ws_room_rig_namespace("#rplywv00-rig1"));
-   assert(ws_room_rig_namespace("#rplywv00-rig1.rx"));
+   assert(ws_room_rig_namespace("#testsite-rig1"));
+   assert(ws_room_rig_namespace("#testsite-rig1.rx"));
    assert(!ws_room_rig_namespace("#other-rig1.rx"));
-   assert(!ws_room_rig_namespace("#rplywv00-rig1."));
-   assert(!ws_room_rig_namespace("#rplywv00-rig1junk"));
+   assert(!ws_room_rig_namespace("#testsite-rig1."));
+   assert(!ws_room_rig_namespace("#testsite-rig1junk"));
    assert(!ws_room_set_vfo_mask("#chat", 3));
    assert(!ws_room_name_valid("#bad room"));
    assert(!ws_room_name_valid("#bad,room"));
-   assert(ws_room_set_vfo_mask("#rplywv00-rig1.rx", 5));
-   assert(ws_room_vfo_mask("#rplywv00-rig1.rx") == 5);
+   assert(ws_room_set_vfo_mask("#testsite-rig1.rx", 5));
+   assert(ws_room_vfo_mask("#testsite-rig1.rx") == 5);
    ws_set_authoritative_vfo_mask(3);
-   assert(strcmp(ws_authoritative_room(), "#rplywv00-rig0") == 0);
+   assert(strcmp(ws_authoritative_room(), "#testsite-rig0") == 0);
    assert(!ws_room_has_vfos("&localrig"));
-   assert(ws_room_vfo_mask("#rplywv00-rig0") == 3);
+   assert(ws_room_vfo_mask("#testsite-rig0") == 3);
 
    configured_station_name = "w8abc";
    assert(strcmp(ws_authoritative_room(), "#w8abc-rig0") == 0);
