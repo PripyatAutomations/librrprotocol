@@ -222,8 +222,8 @@ int main(void) {
    dict_free(request);
    char description[512];
    snprintf(channel->name, sizeof(channel->name), "rig0.vfo_a.rx");
-   media_chan_description(channel, "rplywv00", description, sizeof(description));
-   assert(strstr(description, "rplywv00.rig0.vfo_a.rx") && strstr(description, "codec=") && strstr(description, channel->uuid));
+   media_chan_description(channel, "testsite", description, sizeof(description));
+   assert(strstr(description, "testsite.rig0.vfo_a.rx") && strstr(description, "codec=") && strstr(description, channel->uuid));
    event_init();
    event_on_binary(RR_MEDIA_ACCESS_EVENT, count_access, NULL);
    event_on_binary(RR_MEDIA_DEMAND_EVENT, count_demand, NULL);
