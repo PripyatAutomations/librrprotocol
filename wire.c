@@ -46,7 +46,8 @@ static const struct { const char *name; unsigned bit; } wire_features[] = {
    {"wire.json-v2", RR_WIRE_FEATURE_JSON_V2},
    {"binframe.v2", RR_WIRE_FEATURE_BINFRAME_V2},
    {"object.inventory-v2", RR_WIRE_FEATURE_INVENTORY_V2},
-   {RR_WIRE_OPTIONAL_FEATURE, RR_WIRE_FEATURE_OPTIONAL_META}
+   {RR_WIRE_OPTIONAL_FEATURE, RR_WIRE_FEATURE_OPTIONAL_META},
+   {RR_WIRE_INVENTORY_DELTA_FEATURE, RR_WIRE_FEATURE_INVENTORY_DELTA}
 };
 unsigned rr_wire_feature_mask(const char *features) {
    unsigned mask = 0;
