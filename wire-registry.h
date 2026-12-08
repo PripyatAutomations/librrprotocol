@@ -147,6 +147,18 @@ static const rr_wire_field_t wire_fields_1[] = {
    {
       "object.location", "location"
    },
+   {
+      "inventory.index", "inventory.index"
+   },
+   {
+      "inventory.base", "inventory.base"
+   },
+   {
+      "inventory.revision", "inventory.revision"
+   },
+   {
+      "inventory.count", "inventory.count"
+   },
 };
 
 static const rr_wire_field_t wire_fields_2[] = {
@@ -1169,6 +1181,15 @@ static const rr_wire_rule_t wire_rules[] = {
    },
    {
       "object.inventory-end", "object", "object.cmd", "inventory-end", wire_fields_1, sizeof(wire_fields_1) / sizeof(wire_fields_1[0])
+   },
+   {
+      "object.inventory-watch", "object", "object.cmd", "inventory-watch", wire_fields_1, sizeof(wire_fields_1) / sizeof(wire_fields_1[0])
+   },
+   {
+      "object.inventory-begin", "object", "object.cmd", "inventory-begin", wire_fields_1, sizeof(wire_fields_1) / sizeof(wire_fields_1[0])
+   },
+   {
+      "object.inventory-remove", "object", "object.cmd", "inventory-remove", wire_fields_1, sizeof(wire_fields_1) / sizeof(wire_fields_1[0])
    },
    {
       "property.set", "property", "property.cmd", "set", wire_fields_2, sizeof(wire_fields_2) / sizeof(wire_fields_2[0])
