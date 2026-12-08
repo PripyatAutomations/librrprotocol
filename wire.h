@@ -23,6 +23,8 @@ dict *rr_wire_decode(const char *json);
 #define RR_WIRE_FEATURE_JSON_V2 2u
 #define RR_WIRE_FEATURE_BINFRAME_V2 4u
 #define RR_WIRE_FEATURE_INVENTORY_V2 8u
+#define RR_WIRE_INVENTORY_DELTA_FEATURE "object.inventory-delta-v1"
+#define RR_WIRE_FEATURE_INVENTORY_DELTA 16u
 #define RR_WIRE_FEATURE_BASELINE (RR_WIRE_FEATURE_JSON_V2 | RR_WIRE_FEATURE_BINFRAME_V2 | RR_WIRE_FEATURE_INVENTORY_V2)
 /* Unknown advertised tokens are ignored when selecting an intersection.
  * A CAP REQ, by contrast, must be composed exclusively of supported tokens. */
