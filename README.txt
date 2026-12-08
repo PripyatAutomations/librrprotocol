@@ -1,3 +1,6 @@
+Current protocol reference: https://github.com/PripyatAutomations/rustyrig-doc/blob/main/reference/protocol/wire-v2.md
+Verification and interoperability limitations: https://github.com/PripyatAutomations/rustyrig-doc/blob/main/verification.md
+
 librrprotocol — RustyRig wire protocol and transport helpers
 ===========================================================
 

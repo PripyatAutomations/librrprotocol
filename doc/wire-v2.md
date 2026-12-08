@@ -1,3 +1,5 @@
+> **Documentation status:** The reviewed protocol v2 contract is maintained in [rustyrig-doc](https://github.com/PripyatAutomations/rustyrig-doc/blob/main/reference/protocol/wire-v2.md). This source-tree document retains the engineering checklist and integration work; it is not a certification of live interoperability or a handbook input.
+
 # RustyRig wire protocol v2 (pre-release)
 
 ## Compatibility boundaries
