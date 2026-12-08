@@ -843,6 +843,9 @@ static const rr_wire_field_t wire_fields_11[] = {
    {
       "error.vfo", "vfo"
    },
+   {
+      "request.id", "request.id"
+   },
 };
 
 static const rr_wire_field_t wire_fields_12[] = {

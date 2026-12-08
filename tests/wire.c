@@ -258,6 +258,32 @@ int main(void) {
    large[65536] = '\0';
    assert(!rr_wire_decode(large));
    free(large);
+   /* Unknown operations are never dispatched, but can be correlated. */
+   rr_wire_diagnostic_t diagnostic;
+   assert(!rr_wire_decode_ex("{\"op\":\"plugin.future\",\"request\":{\"id\":\"req-1\"}}", &diagnostic));
+   assert(diagnostic.status == RR_WIRE_UNSUPPORTED && !strcmp(diagnostic.request, "req-1"));
+   assert(!rr_wire_decode_ex("{\"op\":\"plugin.future\",\"msg\":{}}", &diagnostic));
+   assert(diagnostic.status == RR_WIRE_INVALID);
+   dict *meta = rr_wire_decode("{\"op\":\"object.descriptor\",\"name\":\"radio\",\"future\":true,\"ext\":{\"vendor\":{\"label\":\"test\"}}}");
+   assert(meta && !strcmp(dict_get(meta, "object.name", ""), "radio"));
+   assert(dict_get_type(meta, "future") == VAL_END && dict_get_type(meta, "ext.vendor.label") == VAL_END);
+   dict_add_bool(meta, "object.enabled", false);
+   dict_add(meta, "ext.vendor.label", "test");
+   int peer;
+   char *legacy = rr_wire_encode_peer(meta, &peer);
+   assert(legacy && !strstr(legacy, "enabled") && !strstr(legacy, "vendor"));
+   free(legacy);
+   rr_wire_peer_set(&peer, RR_WIRE_FEATURE_OPTIONAL_META);
+   char *modern = rr_wire_encode_peer(meta, &peer);
+   assert(modern && strstr(modern, "enabled") && strstr(modern, "vendor"));
+   free(modern);
+   rr_wire_peer_forget(&peer);
+   assert(!rr_wire_peer_features(&peer));
+   dict_free(meta);
+   assert(!rr_wire_decode("{\"op\":\"property.set\",\"ext\":{\"vendor\":{\"label\":\"test\"}}}"));
+   assert(!rr_wire_decode("{\"op\":\"object.descriptor\",\"request\":{\"unknown\":true}}"));
+   assert(rr_wire_feature_has("wire.json-v2 wire.optional-meta-v1", RR_WIRE_OPTIONAL_FEATURE));
+   assert(!rr_wire_feature_has("not-wire.optional-meta-v1", RR_WIRE_OPTIONAL_FEATURE));
    printf("PASS: %u shared compact wire vectors, legacy rejection and numeric/size limits\n", passed);
 
    return 0;

@@ -468,7 +468,8 @@
         "error.msg": "text",
         "error.target": "target",
         "error.ts": "ts",
-        "error.vfo": "vfo"
+        "error.vfo": "vfo",
+        "request.id": "request.id"
       }
     },
     {

@@ -14,6 +14,29 @@
  * input, unsupported operation, exceeded limits or allocation failure. PARITY: rustyrig-www/js/webui.wire.js */
 char *rr_wire_encode(dict *message);
 dict *rr_wire_decode(const char *json);
+
+/* Optional v2 capabilities never change the shared rrconn ABI. Store only
+ * negotiated bits, forget on transport teardown before the pointer is reused. */
+#define RR_WIRE_BASE_FEATURES "wire.json-v2 binframe.v2 object.inventory-v2"
+#define RR_WIRE_OPTIONAL_FEATURE "wire.optional-meta-v1"
+#define RR_WIRE_FEATURE_OPTIONAL_META 1u
+bool rr_wire_feature_has(const char *features, const char *name);
+void rr_wire_peer_set(const void *peer, unsigned features);
+unsigned rr_wire_peer_features(const void *peer);
+void rr_wire_peer_forget(const void *peer);
+/* Legacy peers receive baseline fields; optional fields are sent only after ACK. */
+char *rr_wire_encode_peer(dict *message, const void *peer);
+
+typedef enum {
+   RR_WIRE_INVALID = 0, RR_WIRE_OK, RR_WIRE_UNSUPPORTED
+} rr_wire_status_t;
+typedef struct {
+   rr_wire_status_t status;
+   char operation[72], request[65];
+} rr_wire_diagnostic_t;
+/* Unknown well-formed operations are classified but NEVER returned as
+ * application dictionaries. Diagnostics contain no payload or credentials. */
+dict *rr_wire_decode_ex(const char *json, rr_wire_diagnostic_t *diagnostic);
 /* Top incoming JSON operations, bytes/rejections/parser time; five-minute limit. Compiles to a no-op without USE_PROFILING. Does not include handler or binary
  * media time. */
 void rr_wire_profile_dump(void);

@@ -7,6 +7,7 @@
 // Licensed under MIT license, if built without mongoose or GPL if built with.
 
 #include <math.h>
+#include <glib.h>
 #include <stdio.h>
 #include <stdarg.h>
 #include <stdlib.h>
@@ -25,10 +26,43 @@ typedef struct {
 /* PARITY: rustyrig-www/js/webui.wire.registry.js */
 #include <librrprotocol/wire-registry.h>
 
+static GMutex wire_peers_lock;
+static GHashTable *wire_peers;
+
+bool rr_wire_feature_has(const char *features, const char *name) {
+   if (!features || !name || !*name) return false;
+   size_t n = strlen(name);
+   for (const char *p = features; *p;) {
+      while (*p == ' ' || *p == ',') p++;
+      const char *end = p + strcspn(p, " ,");
+      if ((size_t)(end - p) == n && !memcmp(p, name, n)) return true;
+      p = end;
+   }
+   return false;
+}
+void rr_wire_peer_set(const void *peer, unsigned features) {
+   if (!peer) return;
+   g_mutex_lock(&wire_peers_lock);
+   if (features) {
+      if (!wire_peers) wire_peers = g_hash_table_new(g_direct_hash, g_direct_equal);
+      g_hash_table_insert(wire_peers, (gpointer)peer, GUINT_TO_POINTER(features));
+   } else if (wire_peers) {
+      g_hash_table_remove(wire_peers, peer);
+   }
+   g_mutex_unlock(&wire_peers_lock);
+}
+unsigned rr_wire_peer_features(const void *peer) {
+   g_mutex_lock(&wire_peers_lock);
+   unsigned features = wire_peers ? GPOINTER_TO_UINT(g_hash_table_lookup(wire_peers, peer)) : 0;
+   g_mutex_unlock(&wire_peers_lock);
+   return features;
+}
+void rr_wire_peer_forget(const void *peer) { rr_wire_peer_set(peer, 0); }
+
 static const rr_wire_rule_t *rule_for(dict *in, bool encode) {
    const char *identity = dict_get(in, encode ? "msg.type" : "op", NULL);
 
-   if (!identity) {
+   if (!identity || dict_get_type(in, encode ? "msg.type" : "op") != VAL_STR) {
       return NULL;
    }
 
@@ -179,7 +213,37 @@ static const char *wire_safe_label(const char *src, char *dst, size_t size) {
    return dst;
 }
 
-static dict *transform(dict *in, bool encode, const rr_wire_rule_t **selected) {
+/* Only descriptive data is extensible. Never silently discard unknown
+ * command arguments, routing envelopes, property state or security fields. */
+static bool metadata_operation(const rr_wire_rule_t *rule) {
+   return !strcmp(rule->operation, "object.descriptor") ||
+          !strcmp(rule->operation, "object.added") ||
+          !strcmp(rule->operation, "object.inventory-entry") ||
+          !strcmp(rule->operation, "property.descriptor");
+}
+static bool extension_path(const char *key) {
+   if (strncmp(key, "ext.", 4)) return false;
+   const char *dot = strchr(key + 4, '.');
+   return dot && dot > key + 4 && dot[1] && !strchr(dot + 1, '.');
+}
+static bool scalar_valid(dict *in, const char *key, val_type_t type) {
+   switch (type) {
+      case VAL_NULL: case VAL_STR: case VAL_BOOL: case VAL_CHAR: return true;
+      case VAL_INT: case VAL_UINT: case VAL_LONG: case VAL_ULONG:
+      case VAL_LLONG: case VAL_ULLONG: case VAL_FLOAT: case VAL_FLOATP:
+      case VAL_DOUBLE: case VAL_DOUBLEP: {
+         double n = dict_get_double(in, key, NAN);
+         return isfinite(n) && (trunc(n) != n || fabs(n) <= 9007199254740991.0);
+      }
+      default: return false;
+   }
+}
+static bool optional_field(const rr_wire_rule_t *rule, const char *key) {
+   return (metadata_operation(rule) && (!strcmp(key, "object.enabled") || extension_path(key))) ||
+          (!strcmp(rule->operation, "error") && !strcmp(key, "request.id"));
+}
+static dict *transform(dict *in, bool encode, const rr_wire_rule_t **selected,
+                       unsigned features, rr_wire_diagnostic_t *diagnostic) {
    const rr_wire_rule_t *rule = rule_for(in, encode);
 
    if (selected) {
@@ -191,7 +255,27 @@ static dict *transform(dict *in, bool encode, const rr_wire_rule_t **selected) {
          Log(LOG_WARN, "wire", "Unsupported outgoing operation: %s", dict_get(in, "msg.type", "missing"));
       } else {
          char op[72];
-         Log(LOG_WARN, "wire", "Rejected incoming message: unsupported op=%s", wire_safe_label(dict_get(in, "op", NULL), op, sizeof(op)));
+         const char *name = dict_get(in, "op", NULL);
+         const char *safe = wire_safe_label(name, op, sizeof(op));
+         bool valid = name && dict_get_type(in, "op") == VAL_STR && safe == op;
+         int rank = 0;
+         const char *key;
+         dict_value_t value;
+         val_type_t type;
+         while (valid && (rank = dict_enumerate_typed(in, rank, &key, &value, &type)) >= 0)
+            valid = scalar_valid(in, key, type);
+         if (valid) {
+            if (diagnostic) {
+               diagnostic->status = RR_WIRE_UNSUPPORTED;
+               snprintf(diagnostic->operation, sizeof(diagnostic->operation), "%s", op);
+               const char *request = dict_get(in, "request.id", NULL);
+               char id[65];
+               if (dict_get_type(in, "request.id") == VAL_STR &&
+                   wire_safe_label(request, id, sizeof(id)) == id)
+                  snprintf(diagnostic->request, sizeof(diagnostic->request), "%s", id);
+            }
+            Log(LOG_DEBUG, "wire", "Unsupported incoming operation: %s", op);
+         } else Log(LOG_WARN, "wire", "Rejected incoming message: invalid operation identifier");
       }
 
       return NULL;
@@ -216,7 +300,25 @@ static dict *transform(dict *in, bool encode, const rr_wire_rule_t **selected) {
       }
       char path[128];
 
-      if (!field_path(rule, key, encode, path, sizeof(path)) || !copy_value(out, path, in, key, type, &value)) {
+      bool mapped = field_path(rule, key, encode, path, sizeof(path));
+      if (encode && optional_field(rule, key) && !(features & RR_WIRE_FEATURE_OPTIONAL_META)) {
+         if (!scalar_valid(in, key, type)) goto invalid;
+         continue;
+      }
+      if (!mapped && metadata_operation(rule) && extension_path(key)) {
+         /* Explicit vendor extension keys are optional and non-authoritative.
+          * Send them only to negotiated peers; never dispatch them as core fields. */
+         if (!scalar_valid(in, key, type)) goto invalid;
+         if (!encode) continue;
+         mapped = snprintf(path, sizeof(path), "%s", key) < (int)sizeof(path);
+      }
+      if (!mapped && !encode && metadata_operation(rule) && !strchr(key, '.') && scalar_valid(in, key, type)) {
+         /* Additive root metadata from a later v2 registry is safe to ignore.
+          * Nested request/stream/result fields remain strictly validated. */
+         Log(LOG_DEBUG, "wire", "Ignoring unrecognized optional metadata on %s", rule->operation);
+         continue;
+      }
+      if (!mapped || !copy_value(out, path, in, key, type, &value)) {
          if (encode) {
             Log(LOG_WARN, "wire", "Invalid outgoing field %s for %s", key, rule->operation);
          } else {
@@ -236,8 +338,8 @@ invalid:
 
 static bool literal_keys(const char *json);
 
-char *rr_wire_encode(dict *message) {
-   dict *wire = transform(message, true, NULL);
+static char *wire_encode_features(dict *message, unsigned features) {
+   dict *wire = transform(message, true, NULL, features, NULL);
 
    if (!wire) {
       return NULL;
@@ -251,6 +353,13 @@ char *rr_wire_encode(dict *message) {
    }
 
    return json;
+}
+
+char *rr_wire_encode(dict *message) {
+   return wire_encode_features(message, RR_WIRE_FEATURE_OPTIONAL_META);
+}
+char *rr_wire_encode_peer(dict *message, const void *peer) {
+   return wire_encode_features(message, rr_wire_peer_features(peer));
 }
 
 /* Field names are literal ASCII identifiers, never dotted/escaped aliases. Empty containers and arrays have no meaning in this scalar initial schema. JSON
@@ -315,7 +424,7 @@ static bool literal_keys(const char *json) {
    return true;
 }
 
-static dict *wire_decode(const char *json, size_t length, const rr_wire_rule_t **selected) {
+static dict *wire_decode(const char *json, size_t length, const rr_wire_rule_t **selected, rr_wire_diagnostic_t *diagnostic) {
    if (!json || length > HTTP_WS_MAX_MSG) {
       Log(LOG_WARN, "wire", "Rejected incoming message: %s (bytes=%zu, maximum=%u)", !json ? "null frame" : "frame too large", length,
           (unsigned)HTTP_WS_MAX_MSG);
@@ -343,7 +452,8 @@ static dict *wire_decode(const char *json, size_t length, const rr_wire_rule_t *
    if (!wire) {
       Log(LOG_WARN, "wire", "Rejected incoming message: malformed JSON or duplicate/invalid fields");
    }
-   dict *message = wire ? transform(wire, false, selected) : NULL;
+   dict *message = wire ? transform(wire, false, selected, 0, diagnostic) : NULL;
+   if (message && diagnostic) diagnostic->status = RR_WIRE_OK;
    dict_free(wire);
 
    return message;
@@ -535,12 +645,13 @@ void rr_wire_profile_binary(const void *data, size_t length, bool accepted, uint
 #endif
 }
 
-dict *rr_wire_decode(const char *json) {
+dict *rr_wire_decode_ex(const char *json, rr_wire_diagnostic_t *diagnostic) {
+   if (diagnostic) memset(diagnostic, 0, sizeof(*diagnostic));
 #ifdef USE_PROFILING
    uint64_t start = mono_us();
    const rr_wire_rule_t *rule = NULL;
    size_t length = json ? strlen(json) : 0;
-   dict *message = wire_decode(json, length, &rule);
+   dict *message = wire_decode(json, length, &rule, diagnostic);
    uint64_t elapsed = mono_us() - start;
    size_t row = rule ? (size_t)(rule - wire_rules) : WIRE_PROFILE_INVALID;
    pthread_mutex_lock(&wire_profile_lock);
@@ -559,6 +670,9 @@ dict *rr_wire_decode(const char *json) {
    return message;
 #else
 
-   return wire_decode(json, json ? strlen(json) : 0, NULL);
+   return wire_decode(json, json ? strlen(json) : 0, NULL, diagnostic);
 #endif
+}
+dict *rr_wire_decode(const char *json) {
+   return rr_wire_decode_ex(json, NULL);
 }

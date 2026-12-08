@@ -55,3 +55,20 @@ Do not interpret WebUI failure to connect to v2 rrserver as a CAT, GTK or server
 - [ ] Confirm binary version `0x02` on both directions for audio, serial, media and logging, and reject version `0x01` cleanly.
 - [ ] Test GTK Explorer inventory, Yaesu rig controls and room ownership with real linked servers.
 - [ ] Implement persistent negotiated per-connection capabilities and gate optional operations on them before release.
+
+## Rolling v2 upgrades
+
+The baseline CAP tokens remain unchanged. Peers discover optional
+`wire.optional-meta-v1` through CAP LS and explicitly request it; legacy
+peers receive baseline descriptors without the additive `enabled` field.
+The per-connection capability mask is cleared at transport teardown.
+
+Descriptive object/property descriptors and inventory rows may ignore
+unknown scalar root metadata. Vendor metadata may use `ext.<vendor>.<key>`
+only on these operations; it is optional, not an application command, and
+ignored by core receivers. Unknown nested envelope fields and all unknown
+control/authentication fields remain invalid. Senders must register new
+core fields; no arbitrary internal-envelope fallback is supported.
+Unknown structurally valid operations are classified separately from malformed
+frames; never dispatch them as internal commands. An upgraded server can
+reply with a baseline error code and negotiated request correlation.
