@@ -1,4 +1,10 @@
-# librrprotocol C API guide (v1.0 draft)
+# librrprotocol C API guide (draft; independent of wire version)
+
+> The **C library API** version/ABI and the **on-wire protocol major
+> version** are independent. The current [wire schema](wire-schema.json)
+> declares protocol **v2** (`rustyrig.v2`); see
+> [wire-v2 compatibility and CAP negotiation](doc/wire-v2.md).
+> This document covers the library's C interface, not a v1 network endpoint.
 
 librrprotocol supplies the RustyRig client/server wire protocol, media
 negotiation, transport integration, room control, and SDR bridge interfaces.
