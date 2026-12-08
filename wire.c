@@ -40,6 +40,39 @@ bool rr_wire_feature_has(const char *features, const char *name) {
    }
    return false;
 }
+/* Single authority for feature identities and version minimums.
+ * Future optional features should receive their own bit and gate. */
+static const struct { const char *name; unsigned bit; } wire_features[] = {
+   {"wire.json-v2", RR_WIRE_FEATURE_JSON_V2},
+   {"binframe.v2", RR_WIRE_FEATURE_BINFRAME_V2},
+   {"object.inventory-v2", RR_WIRE_FEATURE_INVENTORY_V2},
+   {RR_WIRE_OPTIONAL_FEATURE, RR_WIRE_FEATURE_OPTIONAL_META}
+};
+unsigned rr_wire_feature_mask(const char *features) {
+   unsigned mask = 0;
+   for (unsigned i = 0; i < G_N_ELEMENTS(wire_features); i++)
+      if (rr_wire_feature_has(features, wire_features[i].name)) mask |= wire_features[i].bit;
+   return mask;
+}
+unsigned rr_wire_required_features(unsigned version) {
+   return version == 2 ? RR_WIRE_FEATURE_BASELINE : 0;
+}
+bool rr_wire_feature_request_valid(unsigned version, const char *features, unsigned supported) {
+   unsigned required = rr_wire_required_features(version);
+   if (!required || !features || (rr_wire_feature_mask(features) & required) != required) return false;
+   for (const char *p = features; *p;) {
+      while (*p == ' ') p++;
+      if (!*p) break;
+      const char *end = p + strcspn(p, " ");
+      bool known = false;
+      for (unsigned i = 0; i < G_N_ELEMENTS(wire_features); i++)
+         if ((supported & wire_features[i].bit) && strlen(wire_features[i].name) == (size_t)(end - p) &&
+             !memcmp(p, wire_features[i].name, (size_t)(end - p))) known = true;
+      if (!known) return false;
+      p = end;
+   }
+   return true;
+}
 void rr_wire_peer_set(const void *peer, unsigned features) {
    if (!peer) return;
    g_mutex_lock(&wire_peers_lock);

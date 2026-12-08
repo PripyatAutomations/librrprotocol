@@ -284,6 +284,17 @@ int main(void) {
    assert(!rr_wire_decode("{\"op\":\"object.descriptor\",\"request\":{\"unknown\":true}}"));
    assert(rr_wire_feature_has("wire.json-v2 wire.optional-meta-v1", RR_WIRE_OPTIONAL_FEATURE));
    assert(!rr_wire_feature_has("not-wire.optional-meta-v1", RR_WIRE_OPTIONAL_FEATURE));
+   unsigned all = RR_WIRE_FEATURE_BASELINE | RR_WIRE_FEATURE_OPTIONAL_META;
+   assert(rr_wire_required_features(2) == RR_WIRE_FEATURE_BASELINE);
+   assert(!rr_wire_required_features(1) && !rr_wire_required_features(3));
+   assert(rr_wire_feature_mask(RR_WIRE_BASE_FEATURES " future.video-v9") == RR_WIRE_FEATURE_BASELINE);
+   assert(rr_wire_feature_request_valid(2, RR_WIRE_BASE_FEATURES, all));
+   assert(rr_wire_feature_request_valid(2, RR_WIRE_BASE_FEATURES " " RR_WIRE_OPTIONAL_FEATURE, all));
+   assert(!rr_wire_feature_request_valid(2, RR_WIRE_BASE_FEATURES " " RR_WIRE_OPTIONAL_FEATURE, RR_WIRE_FEATURE_BASELINE));
+   assert(!rr_wire_feature_request_valid(2, RR_WIRE_BASE_FEATURES " future.video-v9", all));
+   assert(!rr_wire_feature_request_valid(2, "wire.json-v2 binframe.v2", all));
+   assert(!rr_wire_feature_request_valid(1, RR_WIRE_BASE_FEATURES, all));
+   assert(!rr_wire_feature_request_valid(2, "wire.json-v2,binframe.v2 object.inventory-v2", all));
    printf("PASS: %u shared compact wire vectors, legacy rejection and numeric/size limits\n", passed);
 
    return 0;

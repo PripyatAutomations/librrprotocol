@@ -72,3 +72,12 @@ core fields; no arbitrary internal-envelope fallback is supported.
 Unknown structurally valid operations are classified separately from malformed
 frames; never dispatch them as internal commands. An upgraded server can
 reply with a baseline error code and negotiated request correlation.
+
+The version-to-required-feature mapping lives in `rr_wire_required_features()`.
+The v2 baseline includes JSON v2, binary framing v2, and inventory v2. These
+are wire-format support obligations, not a requirement to implement every
+codec, physical device, renderer, or radio mode. New optional features must
+be independently named/versioned and gated at their send/receive sites.
+A peer's capability mask records the negotiated baseline as well as optional
+features; no entry means negotiation has not completed. Unknown offered
+capabilities are not requested; unknown requested capabilities receive NAK.

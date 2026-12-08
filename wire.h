@@ -20,6 +20,15 @@ dict *rr_wire_decode(const char *json);
 #define RR_WIRE_BASE_FEATURES "wire.json-v2 binframe.v2 object.inventory-v2"
 #define RR_WIRE_OPTIONAL_FEATURE "wire.optional-meta-v1"
 #define RR_WIRE_FEATURE_OPTIONAL_META 1u
+#define RR_WIRE_FEATURE_JSON_V2 2u
+#define RR_WIRE_FEATURE_BINFRAME_V2 4u
+#define RR_WIRE_FEATURE_INVENTORY_V2 8u
+#define RR_WIRE_FEATURE_BASELINE (RR_WIRE_FEATURE_JSON_V2 | RR_WIRE_FEATURE_BINFRAME_V2 | RR_WIRE_FEATURE_INVENTORY_V2)
+/* Unknown advertised tokens are ignored when selecting an intersection.
+ * A CAP REQ, by contrast, must be composed exclusively of supported tokens. */
+unsigned rr_wire_feature_mask(const char *features);
+unsigned rr_wire_required_features(unsigned version);
+bool rr_wire_feature_request_valid(unsigned version, const char *features, unsigned supported);
 bool rr_wire_feature_has(const char *features, const char *name);
 void rr_wire_peer_set(const void *peer, unsigned features);
 unsigned rr_wire_peer_features(const void *peer);
