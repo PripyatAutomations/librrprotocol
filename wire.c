@@ -272,7 +272,7 @@ static bool scalar_valid(dict *in, const char *key, val_type_t type) {
    }
 }
 static bool optional_field(const rr_wire_rule_t *rule, const char *key) {
-   return (metadata_operation(rule) && (!strcmp(key, "object.enabled") || extension_path(key))) ||
+   return (metadata_operation(rule) && (!strcmp(key, "object.enabled") || !strcmp(key, "object.capabilities") || extension_path(key))) ||
           (!strcmp(rule->operation, "error") && !strcmp(key, "request.id"));
 }
 static dict *transform(dict *in, bool encode, const rr_wire_rule_t **selected,

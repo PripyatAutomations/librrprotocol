@@ -81,3 +81,9 @@ be independently named/versioned and gated at their send/receive sites.
 A peer's capability mask records the negotiated baseline as well as optional
 features; no entry means negotiation has not completed. Unknown offered
 capabilities are not requested; unknown requested capabilities receive NAK.
+
+Node object descriptors may include the optional `capabilities` scalar, a
+space-separated list of versioned end-to-end node services. This is distinct
+from the client connection CAP mask and from immediate link capabilities.
+The originating server signs the underlying catalog descriptor; relays do
+not modify it. Client-facing projections omit it for baseline peers.

@@ -64,6 +64,7 @@
         "object.alias": "alias",
         "object.backend": "backend",
         "object.enabled": "enabled",
+        "object.capabilities": "capabilities",
         "object.lifecycle": "lifecycle",
         "object.name": "name",
         "object.model": "model",
