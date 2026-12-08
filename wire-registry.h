@@ -159,6 +159,18 @@ static const rr_wire_field_t wire_fields_1[] = {
    {
       "inventory.count", "inventory.count"
    },
+   {
+      "inventory.profile", "inventory.profile"
+   },
+   {
+      "inventory.serial", "inventory.serial"
+   },
+   {
+      "inventory.uri", "inventory.uri"
+   },
+   {
+      "inventory.owner", "inventory.owner"
+   },
 };
 
 static const rr_wire_field_t wire_fields_2[] = {
