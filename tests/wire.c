@@ -294,6 +294,10 @@ int main(void) {
    assert(rr_wire_feature_mask(RR_WIRE_BASE_FEATURES " future.video-v9") == RR_WIRE_FEATURE_BASELINE);
    assert(rr_wire_feature_request_valid(2, RR_WIRE_BASE_FEATURES, all));
    assert(rr_wire_feature_request_valid(2, RR_WIRE_BASE_FEATURES " " RR_WIRE_OPTIONAL_FEATURE, all));
+   assert(rr_wire_feature_mask(RR_WIRE_INVENTORY_DELTA_FEATURE) == RR_WIRE_FEATURE_INVENTORY_DELTA);
+   assert(rr_wire_feature_request_valid(2, RR_WIRE_BASE_FEATURES " " RR_WIRE_INVENTORY_DELTA_FEATURE,
+                                        all | RR_WIRE_FEATURE_INVENTORY_DELTA));
+   assert(!rr_wire_feature_request_valid(2, RR_WIRE_BASE_FEATURES " " RR_WIRE_INVENTORY_DELTA_FEATURE, all));
    assert(!rr_wire_feature_request_valid(2, RR_WIRE_BASE_FEATURES " " RR_WIRE_OPTIONAL_FEATURE, RR_WIRE_FEATURE_BASELINE));
    assert(!rr_wire_feature_request_valid(2, RR_WIRE_BASE_FEATURES " future.video-v9", all));
    assert(!rr_wire_feature_request_valid(2, "wire.json-v2 binframe.v2", all));
