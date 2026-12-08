@@ -29,7 +29,7 @@ The compact JSON operation registry already maps logical commands to single `op`
 
 Optimize envelope size and repeating inventory metadata only after collecting per-command byte counts and profiling the browser/native decoders; new encodings (CBOR, string tables, schema IDs, etc.) should be independently negotiated capabilities and must include test vectors for cross-language parity.
 
-**Next work before release:** persistent per-connection negotiated capabilities, enforcing capability gates for optional operations and peer link features, browser parity/regeneration, negative tests for v1/v2 handshakes, and connection teardown on CAP timeout.
+**Next work before release (December 8 audit):** the compact wire registry now defines the v2 required-feature mask, optional metadata feature bit, and node capability descriptors. These schema and helper changes do **not** establish live end-to-end negotiation coverage. Verify that rrclient, rrserver, links, and rrbridge consistently store and clear negotiated masks, gate every optional send/receive operation, handle CAP timeout/NAK/reconnect, and reject incompatible majors. Browser parity/regeneration, negative tests and live mixed-v2-node verification remain release gates..
 
 ## Deferred WebUI v2 migration checklist
 
@@ -54,7 +54,7 @@ Do not interpret WebUI failure to connect to v2 rrserver as a CAT, GTK or server
 - [ ] Confirm the server refuses incompatible major subprotocols; validate server-link `rustyrig-link.v2` across two upgraded servers.
 - [ ] Confirm binary version `0x02` on both directions for audio, serial, media and logging, and reject version `0x01` cleanly.
 - [ ] Test GTK Explorer inventory, Yaesu rig controls and room ownership with real linked servers.
-- [ ] Implement persistent negotiated per-connection capabilities and gate optional operations on them before release.
+- [ ] Audit persistent negotiated per-connection capability state **in every native transport**, including teardown and mandatory/optional send/receive gates. The registry/feature-mask primitives exist; completeness of live enforcement remains unverified.
 
 ## Rolling v2 upgrades
 
