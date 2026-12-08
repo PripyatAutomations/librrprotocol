@@ -63,6 +63,7 @@
         "inventory.subsystem": "inventory.subsystem",
         "object.alias": "alias",
         "object.backend": "backend",
+        "object.enabled": "enabled",
         "object.lifecycle": "lifecycle",
         "object.name": "name",
         "object.model": "model",

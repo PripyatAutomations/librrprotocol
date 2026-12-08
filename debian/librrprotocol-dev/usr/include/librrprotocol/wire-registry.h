@@ -103,6 +103,9 @@ static const rr_wire_field_t wire_fields_1[] = {
       "object.backend", "backend"
    },
    {
+      "object.enabled", "enabled"
+   },
+   {
       "object.lifecycle", "lifecycle"
    },
    {
