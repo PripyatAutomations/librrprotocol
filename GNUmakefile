@@ -108,13 +108,15 @@ uninstall:
 clean:
 	rm -rf "$(BUILD_DIR)"
 
-distclean: clean
-	@if command -v dh_clean >/dev/null 2>&1; then dh_clean; fi
-	rm -rf debian/tmp debian/.debhelper debian/files debian/debhelper-build-stamp
-	rm -rf debian/librrprotocol1 debian/librrprotocol-dev
+distclean: clean debclean
+
+.PHONY: debclean
+debclean:
+	sh debian/clean-generated.sh
 
 deb:
 	dpkg-buildpackage -b -us -uc
+	sh debian/clean-generated.sh
 
 src-deb source-deb:
 	@git rev-parse --is-inside-work-tree >/dev/null 2>&1 && git diff --quiet && git diff --cached --quiet || { echo "Commit tracked changes before source packaging" >&2; exit 1; }
