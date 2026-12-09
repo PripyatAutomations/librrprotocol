@@ -463,7 +463,7 @@
       "type": "supervision",
       "command_key": "supervision.cmd",
       "operations": {
-        "supervision.request": "request",
+        "supervision.ticket": "ticket",
         "supervision.result": "result"
       },
       "fields": {
@@ -474,7 +474,7 @@
         "supervision.data": "data",
         "supervision.server": "server",
         "supervision.user": "user",
-        "supervision.request": "request"
+        "supervision.ticket": "ticket"
       }
     },
     {
