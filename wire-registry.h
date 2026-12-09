@@ -792,6 +792,12 @@ static const rr_wire_field_t wire_fields_7[] = {
    {
       "talk.ttl", "ttl"
    },
+   {
+      "talk.action", "action"
+   },
+   {
+      "talk.args.reason", "args.reason"
+   },
 };
 
 static const rr_wire_field_t wire_fields_8[] = {
