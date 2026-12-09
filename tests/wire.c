@@ -98,6 +98,24 @@ int main(void) {
    free(modem_wire);
    dict_free(modem);
 
+   /* A SrvRouting command names the authenticated target node UUID.
+    * The compact encoder must preserve the selector so the relay can
+    * dispatch to the intended server rather than fail before transmission. */
+   dict *admin = dict_new();
+   assert(admin);
+   dict_add(admin, "msg.type", "talk");
+   dict_add(admin, "talk.cmd", "admin");
+   dict_add(admin, "talk.action", "audio-routing-get");
+   dict_add(admin, "talk.server", "12345678-1234-1234-1234-123456789abc");
+   dict_add(admin, "talk.data", "");
+   char *admin_wire = rr_wire_encode(admin);
+   assert(admin_wire && strstr(admin_wire, "\"server\""));
+   dict *admin_roundtrip = rr_wire_decode(admin_wire);
+   equivalent(admin, admin_roundtrip);
+   dict_free(admin_roundtrip);
+   free(admin_wire);
+   dict_free(admin);
+
    /* The receiver directory's upstream freshness and failure diagnostics are
     * real wire fields, not local-only metadata; reject missing schema entries. */
    dict *directory = dict_new();
