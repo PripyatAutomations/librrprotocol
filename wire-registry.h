@@ -589,9 +589,6 @@ static const rr_wire_field_t wire_fields_7[] = {
       "msg.ts", "time"
    },
    {
-      "talk.args.reason", "args.reason"
-   },
-   {
       "talk.chunk_index", "chunk_index"
    },
    {
@@ -802,6 +799,54 @@ static const rr_wire_field_t wire_fields_8[] = {
       "msg.ts", "time"
    },
    {
+      "server.reason", "reason"
+   },
+   {
+      "server.target", "target"
+   },
+   {
+      "request.id", "request.id"
+   },
+};
+
+static const rr_wire_field_t wire_fields_9[] = {
+   {
+      "quota.target", "target"
+   },
+   {
+      "quota.data", "data"
+   },
+   {
+      "request.id", "request.id"
+   },
+};
+
+static const rr_wire_field_t wire_fields_10[] = {
+   {
+      "user.data", "data"
+   },
+   {
+      "user.email", "email"
+   },
+   {
+      "user.real_name", "real_name"
+   },
+   {
+      "user.phone", "phone"
+   },
+   {
+      "user.maxsessions", "maxsessions"
+   },
+   {
+      "request.id", "request.id"
+   },
+};
+
+static const rr_wire_field_t wire_fields_11[] = {
+   {
+      "msg.ts", "time"
+   },
+   {
       "request.id", "request.id"
    },
    {
@@ -830,7 +875,7 @@ static const rr_wire_field_t wire_fields_8[] = {
    },
 };
 
-static const rr_wire_field_t wire_fields_9[] = {
+static const rr_wire_field_t wire_fields_12[] = {
    {
       "msg.ts", "time"
    },
@@ -851,7 +896,7 @@ static const rr_wire_field_t wire_fields_9[] = {
    },
 };
 
-static const rr_wire_field_t wire_fields_10[] = {
+static const rr_wire_field_t wire_fields_13[] = {
    {
       "msg.ts", "time"
    },
@@ -874,11 +919,11 @@ static const rr_wire_field_t wire_fields_10[] = {
       "supervision.user", "user"
    },
    {
-      "supervision.request", "request"
+      "supervision.ticket", "ticket"
    },
 };
 
-static const rr_wire_field_t wire_fields_11[] = {
+static const rr_wire_field_t wire_fields_14[] = {
    {
       "msg.ts", "time"
    },
@@ -896,7 +941,7 @@ static const rr_wire_field_t wire_fields_11[] = {
    },
 };
 
-static const rr_wire_field_t wire_fields_12[] = {
+static const rr_wire_field_t wire_fields_15[] = {
    {
       "msg.ts", "time"
    },
@@ -905,7 +950,7 @@ static const rr_wire_field_t wire_fields_12[] = {
    },
 };
 
-static const rr_wire_field_t wire_fields_13[] = {
+static const rr_wire_field_t wire_fields_16[] = {
    {
       "msg.ts", "time"
    },
@@ -914,7 +959,7 @@ static const rr_wire_field_t wire_fields_13[] = {
    },
 };
 
-static const rr_wire_field_t wire_fields_14[] = {
+static const rr_wire_field_t wire_fields_17[] = {
    {
       "msg.ts", "time"
    },
@@ -941,7 +986,7 @@ static const rr_wire_field_t wire_fields_14[] = {
    },
 };
 
-static const rr_wire_field_t wire_fields_15[] = {
+static const rr_wire_field_t wire_fields_18[] = {
    {
       "msg.ts", "time"
    },
@@ -953,7 +998,7 @@ static const rr_wire_field_t wire_fields_15[] = {
    },
 };
 
-static const rr_wire_field_t wire_fields_16[] = {
+static const rr_wire_field_t wire_fields_19[] = {
    {
       "msg.ts", "time"
    },
@@ -974,7 +1019,7 @@ static const rr_wire_field_t wire_fields_16[] = {
    },
 };
 
-static const rr_wire_field_t wire_fields_17[] = {
+static const rr_wire_field_t wire_fields_20[] = {
    {
       "msg.ts", "time"
    },
@@ -989,13 +1034,13 @@ static const rr_wire_field_t wire_fields_17[] = {
    },
 };
 
-static const rr_wire_field_t wire_fields_18[] = {
+static const rr_wire_field_t wire_fields_21[] = {
    {
       "msg.ts", "time"
    },
 };
 
-static const rr_wire_field_t wire_fields_19[] = {
+static const rr_wire_field_t wire_fields_22[] = {
    {
       "msg.ts", "time"
    },
@@ -1010,7 +1055,7 @@ static const rr_wire_field_t wire_fields_19[] = {
    },
 };
 
-static const rr_wire_field_t wire_fields_20[] = {
+static const rr_wire_field_t wire_fields_23[] = {
    {
       "msg.ts", "time"
    },
@@ -1034,7 +1079,7 @@ static const rr_wire_field_t wire_fields_20[] = {
    },
 };
 
-static const rr_wire_field_t wire_fields_21[] = {
+static const rr_wire_field_t wire_fields_24[] = {
    {
       "request.id", "request.id"
    },
@@ -1082,7 +1127,7 @@ static const rr_wire_field_t wire_fields_21[] = {
    },
 };
 
-static const rr_wire_field_t wire_fields_22[] = {
+static const rr_wire_field_t wire_fields_25[] = {
    {
       "directory.provider", "provider"
    },
@@ -1142,7 +1187,7 @@ static const rr_wire_field_t wire_fields_22[] = {
    },
 };
 
-static const rr_wire_field_t wire_fields_23[] = {
+static const rr_wire_field_t wire_fields_26[] = {
    {
       "domain.name", "name"
    },
@@ -1154,7 +1199,7 @@ static const rr_wire_field_t wire_fields_23[] = {
    },
 };
 
-static const rr_wire_field_t wire_fields_24[] = {
+static const rr_wire_field_t wire_fields_27[] = {
    {
       "sdr.target", "target"
    },
@@ -1175,7 +1220,7 @@ static const rr_wire_field_t wire_fields_24[] = {
    },
 };
 
-static const rr_wire_field_t wire_fields_25[] = {
+static const rr_wire_field_t wire_fields_28[] = {
    {
       "bridge.data", "data"
    },
@@ -1184,7 +1229,7 @@ static const rr_wire_field_t wire_fields_25[] = {
    },
 };
 
-static const rr_wire_field_t wire_fields_26[] = {
+static const rr_wire_field_t wire_fields_29[] = {
    {
       "modem.port", "port"
    },
@@ -1420,9 +1465,6 @@ static const rr_wire_rule_t wire_rules[] = {
       "serial.written", "serial", "serial.cmd", "written", wire_fields_6, sizeof(wire_fields_6) / sizeof(wire_fields_6[0])
    },
    {
-      "talk.die", "talk", "talk.cmd", "die", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
-   },
-   {
       "talk.grid", "talk", "talk.cmd", "grid", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
    },
    {
@@ -1459,16 +1501,10 @@ static const rr_wire_rule_t wire_rules[] = {
       "talk.quit", "talk", "talk.cmd", "quit", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
    },
    {
-      "talk.quota", "talk", "talk.cmd", "quota", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
-   },
-   {
       "talk.replay-complete", "talk", "talk.cmd", "replay-complete", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
    },
    {
       "talk.replay-start", "talk", "talk.cmd", "replay-start", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
-   },
-   {
-      "talk.restart", "talk", "talk.cmd", "restart", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
    },
    {
       "talk.room", "talk", "talk.cmd", "room", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
@@ -1489,16 +1525,10 @@ static const rr_wire_rule_t wire_rules[] = {
       "talk.room-vfo-list", "talk", "talk.cmd", "room-vfo-list", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
    },
    {
-      "talk.syslog", "talk", "talk.cmd", "syslog", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
-   },
-   {
       "talk.topic", "talk", "talk.cmd", "topic", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
    },
    {
       "talk.unmute", "talk", "talk.cmd", "unmute", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
-   },
-   {
-      "talk.user", "talk", "talk.cmd", "user", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
    },
    {
       "talk.userinfo", "talk", "talk.cmd", "userinfo", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
@@ -1516,171 +1546,186 @@ static const rr_wire_rule_t wire_rules[] = {
       "talk.typing", "talk", "talk.cmd", "typing", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
    },
    {
-      "admin.request", "admin", "admin.cmd", "request", wire_fields_8, sizeof(wire_fields_8) / sizeof(wire_fields_8[0])
+      "server.shutdown", "server", "server.cmd", "shutdown", wire_fields_8, sizeof(wire_fields_8) / sizeof(wire_fields_8[0])
    },
    {
-      "admin.result", "admin", "admin.cmd", "result", wire_fields_8, sizeof(wire_fields_8) / sizeof(wire_fields_8[0])
+      "server.restart", "server", "server.cmd", "restart", wire_fields_8, sizeof(wire_fields_8) / sizeof(wire_fields_8[0])
    },
    {
-      "link.request", "link", "link.cmd", "request", wire_fields_9, sizeof(wire_fields_9) / sizeof(wire_fields_9[0])
+      "server.syslog", "server", "server.cmd", "syslog", wire_fields_8, sizeof(wire_fields_8) / sizeof(wire_fields_8[0])
    },
    {
-      "link.result", "link", "link.cmd", "result", wire_fields_9, sizeof(wire_fields_9) / sizeof(wire_fields_9[0])
+      "quota.request", "quota", "quota.cmd", "request", wire_fields_9, sizeof(wire_fields_9) / sizeof(wire_fields_9[0])
    },
    {
-      "supervision.request", "supervision", "supervision.cmd", "request", wire_fields_10, sizeof(wire_fields_10) / sizeof(wire_fields_10[0])
+      "user.request", "user", "user.cmd", "request", wire_fields_10, sizeof(wire_fields_10) / sizeof(wire_fields_10[0])
    },
    {
-      "supervision.result", "supervision", "supervision.cmd", "result", wire_fields_10, sizeof(wire_fields_10) / sizeof(wire_fields_10[0])
+      "admin.request", "admin", "admin.cmd", "request", wire_fields_11, sizeof(wire_fields_11) / sizeof(wire_fields_11[0])
    },
    {
-      "hello", "hello", NULL, NULL, wire_fields_11, sizeof(wire_fields_11) / sizeof(wire_fields_11[0])
+      "admin.result", "admin", "admin.cmd", "result", wire_fields_11, sizeof(wire_fields_11) / sizeof(wire_fields_11[0])
    },
    {
-      "ping", "ping", NULL, NULL, wire_fields_12, sizeof(wire_fields_12) / sizeof(wire_fields_12[0])
+      "link.request", "link", "link.cmd", "request", wire_fields_12, sizeof(wire_fields_12) / sizeof(wire_fields_12[0])
    },
    {
-      "pong", "pong", NULL, NULL, wire_fields_13, sizeof(wire_fields_13) / sizeof(wire_fields_13[0])
+      "link.result", "link", "link.cmd", "result", wire_fields_12, sizeof(wire_fields_12) / sizeof(wire_fields_12[0])
    },
    {
-      "error", "error", NULL, NULL, wire_fields_14, sizeof(wire_fields_14) / sizeof(wire_fields_14[0])
+      "supervision.ticket", "supervision", "supervision.cmd", "ticket", wire_fields_13, sizeof(wire_fields_13) / sizeof(wire_fields_13[0])
    },
    {
-      "notice", "notice", NULL, NULL, wire_fields_15, sizeof(wire_fields_15) / sizeof(wire_fields_15[0])
+      "supervision.result", "supervision", "supervision.cmd", "result", wire_fields_13, sizeof(wire_fields_13) / sizeof(wire_fields_13[0])
    },
    {
-      "alert", "alert", NULL, NULL, wire_fields_16, sizeof(wire_fields_16) / sizeof(wire_fields_16[0])
+      "hello", "hello", NULL, NULL, wire_fields_14, sizeof(wire_fields_14) / sizeof(wire_fields_14[0])
    },
    {
-      "quit", "quit", NULL, NULL, wire_fields_17, sizeof(wire_fields_17) / sizeof(wire_fields_17[0])
+      "ping", "ping", NULL, NULL, wire_fields_15, sizeof(wire_fields_15) / sizeof(wire_fields_15[0])
    },
    {
-      "rehash", "rehash", NULL, NULL, wire_fields_18, sizeof(wire_fields_18) / sizeof(wire_fields_18[0])
+      "pong", "pong", NULL, NULL, wire_fields_16, sizeof(wire_fields_16) / sizeof(wire_fields_16[0])
    },
    {
-      "callsign", "callsign", NULL, NULL, wire_fields_19, sizeof(wire_fields_19) / sizeof(wire_fields_19[0])
+      "error", "error", NULL, NULL, wire_fields_17, sizeof(wire_fields_17) / sizeof(wire_fields_17[0])
    },
    {
-      "ptt.tot-expired", "ptt.tot-expired", NULL, NULL, wire_fields_20, sizeof(wire_fields_20) / sizeof(wire_fields_20[0])
+      "notice", "notice", NULL, NULL, wire_fields_18, sizeof(wire_fields_18) / sizeof(wire_fields_18[0])
    },
    {
-      "file.list", "file", "file.cmd", "list", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+      "alert", "alert", NULL, NULL, wire_fields_19, sizeof(wire_fields_19) / sizeof(wire_fields_19[0])
    },
    {
-      "file.entry", "file", "file.cmd", "entry", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+      "quit", "quit", NULL, NULL, wire_fields_20, sizeof(wire_fields_20) / sizeof(wire_fields_20[0])
    },
    {
-      "file.end", "file", "file.cmd", "end", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+      "rehash", "rehash", NULL, NULL, wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
    },
    {
-      "file.read", "file", "file.cmd", "read", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+      "callsign", "callsign", NULL, NULL, wire_fields_22, sizeof(wire_fields_22) / sizeof(wire_fields_22[0])
    },
    {
-      "file.data", "file", "file.cmd", "data", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+      "ptt.tot-expired", "ptt.tot-expired", NULL, NULL, wire_fields_23, sizeof(wire_fields_23) / sizeof(wire_fields_23[0])
    },
    {
-      "file.begin", "file", "file.cmd", "begin", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+      "file.list", "file", "file.cmd", "list", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
    },
    {
-      "file.chunk", "file", "file.cmd", "chunk", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+      "file.entry", "file", "file.cmd", "entry", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
    },
    {
-      "file.commit", "file", "file.cmd", "commit", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+      "file.end", "file", "file.cmd", "end", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
    },
    {
-      "file.cancel", "file", "file.cmd", "cancel", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+      "file.read", "file", "file.cmd", "read", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
    },
    {
-      "file.rename", "file", "file.cmd", "rename", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+      "file.data", "file", "file.cmd", "data", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
    },
    {
-      "file.delete", "file", "file.cmd", "delete", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+      "file.begin", "file", "file.cmd", "begin", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
    },
    {
-      "file.mkdir", "file", "file.cmd", "mkdir", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+      "file.chunk", "file", "file.cmd", "chunk", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
    },
    {
-      "file.result", "file", "file.cmd", "result", wire_fields_21, sizeof(wire_fields_21) / sizeof(wire_fields_21[0])
+      "file.commit", "file", "file.cmd", "commit", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
    },
    {
-      "receiver-directory.status", "receiver-directory", "directory.cmd", "status", wire_fields_22, sizeof(wire_fields_22) / sizeof(wire_fields_22[0])
+      "file.cancel", "file", "file.cmd", "cancel", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
    },
    {
-      "receiver-directory.list", "receiver-directory", "directory.cmd", "list", wire_fields_22, sizeof(wire_fields_22) / sizeof(wire_fields_22[0])
+      "file.rename", "file", "file.cmd", "rename", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
    },
    {
-      "receiver-directory.refresh", "receiver-directory", "directory.cmd", "refresh", wire_fields_22, sizeof(wire_fields_22) / sizeof(wire_fields_22[0])
+      "file.delete", "file", "file.cmd", "delete", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
    },
    {
-      "receiver-directory.chunk", "receiver-directory", "directory.cmd", "chunk", wire_fields_22, sizeof(wire_fields_22) / sizeof(wire_fields_22[0])
+      "file.mkdir", "file", "file.cmd", "mkdir", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
    },
    {
-      "domain", "domain", NULL, "domain", wire_fields_23, sizeof(wire_fields_23) / sizeof(wire_fields_23[0])
+      "file.result", "file", "file.cmd", "result", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
    },
    {
-      "sdr.devices-list", "sdr", "sdr.cmd", "devices-list", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
+      "receiver-directory.status", "receiver-directory", "directory.cmd", "status", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
    },
    {
-      "sdr.devices-rescan", "sdr", "sdr.cmd", "devices-rescan", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
+      "receiver-directory.list", "receiver-directory", "directory.cmd", "list", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
    },
    {
-      "sdr.config-list", "sdr", "sdr.cmd", "config-list", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
+      "receiver-directory.refresh", "receiver-directory", "directory.cmd", "refresh", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
    },
    {
-      "sdr.configure", "sdr", "sdr.cmd", "configure", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
+      "receiver-directory.chunk", "receiver-directory", "directory.cmd", "chunk", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
    },
    {
-      "sdr.tune", "sdr", "sdr.cmd", "tune", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
+      "domain", "domain", NULL, "domain", wire_fields_26, sizeof(wire_fields_26) / sizeof(wire_fields_26[0])
    },
    {
-      "sdr.remove", "sdr", "sdr.cmd", "remove", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
+      "sdr.devices-list", "sdr", "sdr.cmd", "devices-list", wire_fields_27, sizeof(wire_fields_27) / sizeof(wire_fields_27[0])
    },
    {
-      "sdr.slices-list", "sdr", "sdr.cmd", "slices-list", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
+      "sdr.devices-rescan", "sdr", "sdr.cmd", "devices-rescan", wire_fields_27, sizeof(wire_fields_27) / sizeof(wire_fields_27[0])
    },
    {
-      "sdr.request-slice", "sdr", "sdr.cmd", "request-slice", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
+      "sdr.config-list", "sdr", "sdr.cmd", "config-list", wire_fields_27, sizeof(wire_fields_27) / sizeof(wire_fields_27[0])
    },
    {
-      "sdr.result", "sdr", "sdr.cmd", "result", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
+      "sdr.configure", "sdr", "sdr.cmd", "configure", wire_fields_27, sizeof(wire_fields_27) / sizeof(wire_fields_27[0])
    },
    {
-      "bridge.connect", "bridge", "bridge.cmd", "connect", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
+      "sdr.tune", "sdr", "sdr.cmd", "tune", wire_fields_27, sizeof(wire_fields_27) / sizeof(wire_fields_27[0])
    },
    {
-      "bridge.add", "bridge", "bridge.cmd", "add", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
+      "sdr.remove", "sdr", "sdr.cmd", "remove", wire_fields_27, sizeof(wire_fields_27) / sizeof(wire_fields_27[0])
    },
    {
-      "bridge.disconnect", "bridge", "bridge.cmd", "disconnect", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
+      "sdr.slices-list", "sdr", "sdr.cmd", "slices-list", wire_fields_27, sizeof(wire_fields_27) / sizeof(wire_fields_27[0])
    },
    {
-      "bridge.result", "bridge", "bridge.cmd", "result", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
+      "sdr.request-slice", "sdr", "sdr.cmd", "request-slice", wire_fields_27, sizeof(wire_fields_27) / sizeof(wire_fields_27[0])
    },
    {
-      "modem.list", "modem", "modem.cmd", "list", wire_fields_26, sizeof(wire_fields_26) / sizeof(wire_fields_26[0])
+      "sdr.result", "sdr", "sdr.cmd", "result", wire_fields_27, sizeof(wire_fields_27) / sizeof(wire_fields_27[0])
    },
    {
-      "modem.available", "modem", "modem.cmd", "available", wire_fields_26, sizeof(wire_fields_26) / sizeof(wire_fields_26[0])
+      "bridge.connect", "bridge", "bridge.cmd", "connect", wire_fields_28, sizeof(wire_fields_28) / sizeof(wire_fields_28[0])
    },
    {
-      "modem.list-end", "modem", "modem.cmd", "list-end", wire_fields_26, sizeof(wire_fields_26) / sizeof(wire_fields_26[0])
+      "bridge.add", "bridge", "bridge.cmd", "add", wire_fields_28, sizeof(wire_fields_28) / sizeof(wire_fields_28[0])
    },
    {
-      "modem.subscribe", "modem", "modem.cmd", "subscribe", wire_fields_26, sizeof(wire_fields_26) / sizeof(wire_fields_26[0])
+      "bridge.disconnect", "bridge", "bridge.cmd", "disconnect", wire_fields_28, sizeof(wire_fields_28) / sizeof(wire_fields_28[0])
    },
    {
-      "modem.unsubscribe", "modem", "modem.cmd", "unsubscribe", wire_fields_26, sizeof(wire_fields_26) / sizeof(wire_fields_26[0])
+      "bridge.result", "bridge", "bridge.cmd", "result", wire_fields_28, sizeof(wire_fields_28) / sizeof(wire_fields_28[0])
    },
    {
-      "modem.subscribed", "modem", "modem.cmd", "subscribed", wire_fields_26, sizeof(wire_fields_26) / sizeof(wire_fields_26[0])
+      "modem.list", "modem", "modem.cmd", "list", wire_fields_29, sizeof(wire_fields_29) / sizeof(wire_fields_29[0])
    },
    {
-      "modem.unsubscribed", "modem", "modem.cmd", "unsubscribed", wire_fields_26, sizeof(wire_fields_26) / sizeof(wire_fields_26[0])
+      "modem.available", "modem", "modem.cmd", "available", wire_fields_29, sizeof(wire_fields_29) / sizeof(wire_fields_29[0])
    },
    {
-      "modem.event", "modem", "modem.cmd", "event", wire_fields_26, sizeof(wire_fields_26) / sizeof(wire_fields_26[0])
+      "modem.list-end", "modem", "modem.cmd", "list-end", wire_fields_29, sizeof(wire_fields_29) / sizeof(wire_fields_29[0])
    },
    {
-      "modem.error", "modem", "modem.cmd", "error", wire_fields_26, sizeof(wire_fields_26) / sizeof(wire_fields_26[0])
+      "modem.subscribe", "modem", "modem.cmd", "subscribe", wire_fields_29, sizeof(wire_fields_29) / sizeof(wire_fields_29[0])
+   },
+   {
+      "modem.unsubscribe", "modem", "modem.cmd", "unsubscribe", wire_fields_29, sizeof(wire_fields_29) / sizeof(wire_fields_29[0])
+   },
+   {
+      "modem.subscribed", "modem", "modem.cmd", "subscribed", wire_fields_29, sizeof(wire_fields_29) / sizeof(wire_fields_29[0])
+   },
+   {
+      "modem.unsubscribed", "modem", "modem.cmd", "unsubscribed", wire_fields_29, sizeof(wire_fields_29) / sizeof(wire_fields_29[0])
+   },
+   {
+      "modem.event", "modem", "modem.cmd", "event", wire_fields_29, sizeof(wire_fields_29) / sizeof(wire_fields_29[0])
+   },
+   {
+      "modem.error", "modem", "modem.cmd", "error", wire_fields_29, sizeof(wire_fields_29) / sizeof(wire_fields_29[0])
    },
 };
