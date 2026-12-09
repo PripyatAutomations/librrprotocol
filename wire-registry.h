@@ -661,6 +661,9 @@ static const rr_wire_field_t wire_fields_7[] = {
       "talk.rooms", "rooms"
    },
    {
+      "talk.server", "server"
+   },
+   {
       "talk.session", "session"
    },
    {
