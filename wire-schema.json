@@ -317,7 +317,6 @@
       "type": "talk",
       "command_key": "talk.cmd",
       "operations": {
-        "talk.die": "die",
         "talk.grid": "grid",
         "talk.help": "help",
         "talk.join": "join",
@@ -332,14 +331,12 @@
         "talk.quit": "quit",
         "talk.replay-complete": "replay-complete",
         "talk.replay-start": "replay-start",
-        "talk.restart": "restart",
         "talk.room": "room",
         "talk.room-added": "room-added",
         "talk.room-list": "room-list",
         "talk.room-removed": "room-removed",
         "talk.room-vfo": "room-vfo",
         "talk.room-vfo-list": "room-vfo-list",
-        "talk.syslog": "syslog",
         "talk.topic": "topic",
         "talk.unmute": "unmute",
         "talk.userinfo": "userinfo",
@@ -350,7 +347,6 @@
       },
       "fields": {
         "msg.ts": "time",
-        "talk.args.reason": "args.reason",
         "talk.chunk_index": "chunk_index",
         "talk.confirmation": "confirmation",
         "talk.connected": "connected",
@@ -419,6 +415,21 @@
         "talk.epoch": "epoch",
         "talk.seq": "seq",
         "talk.ttl": "ttl"
+      }
+    },
+    {
+      "type": "server",
+      "command_key": "server.cmd",
+      "operations": {
+        "server.shutdown": "shutdown",
+        "server.restart": "restart",
+        "server.syslog": "syslog"
+      },
+      "fields": {
+        "msg.ts": "time",
+        "server.reason": "reason",
+        "server.target": "target",
+        "request.id": "request.id"
       }
     },
     {
