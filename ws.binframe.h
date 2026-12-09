@@ -9,7 +9,7 @@
 // Licensed under MIT license, if built without mongoose or GPL if built with.
 
 //
-// Specification: doc/media-frames.md (binframe v2)
+// Specification: doc/media-frames.md (binframe v3)
 //
 // PARITY: rustyrig-www/js/webui.audio.framing.js
 // PARITY: rustyrig-www/js/webui.js (handle_binary_frame)
@@ -21,7 +21,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-#define RR_BINFRAME_VERSION 0x02
+#define RR_BINFRAME_VERSION 0x03
 
 // Subsystem byte (hdr.subsystem)
 #define RR_BINFRAME_SUBSYS_NONE 0x00
