@@ -870,6 +870,12 @@ static const rr_wire_field_t wire_fields_10[] = {
    {
       "supervision.server", "server"
    },
+   {
+      "supervision.user", "user"
+   },
+   {
+      "supervision.request", "request"
+   },
 };
 
 static const rr_wire_field_t wire_fields_11[] = {
