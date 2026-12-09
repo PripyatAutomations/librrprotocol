@@ -15,17 +15,17 @@
 char *rr_wire_encode(dict *message);
 dict *rr_wire_decode(const char *json);
 
-/* Optional v2 capabilities never change the shared rrconn ABI. Store only
+/* Optional v3 capabilities never change the shared rrconn ABI. Store only
  * negotiated bits, forget on transport teardown before the pointer is reused. */
-#define RR_WIRE_BASE_FEATURES "wire.json-v2 binframe.v2 object.inventory-v2"
+#define RR_WIRE_BASE_FEATURES "wire.json-v3 binframe.v3 object.inventory-v3"
 #define RR_WIRE_OPTIONAL_FEATURE "wire.optional-meta-v1"
 #define RR_WIRE_INVENTORY_DELTA_FEATURE "object.inventory-delta-v1"
 #define RR_WIRE_FEATURE_OPTIONAL_META 1u
-#define RR_WIRE_FEATURE_JSON_V2 2u
-#define RR_WIRE_FEATURE_BINFRAME_V2 4u
-#define RR_WIRE_FEATURE_INVENTORY_V2 8u
+#define RR_WIRE_FEATURE_JSON_V3 2u
+#define RR_WIRE_FEATURE_BINFRAME_V3 4u
+#define RR_WIRE_FEATURE_INVENTORY_V3 8u
 #define RR_WIRE_FEATURE_INVENTORY_DELTA 16u
-#define RR_WIRE_FEATURE_BASELINE (RR_WIRE_FEATURE_JSON_V2 | RR_WIRE_FEATURE_BINFRAME_V2 | RR_WIRE_FEATURE_INVENTORY_V2)
+#define RR_WIRE_FEATURE_BASELINE (RR_WIRE_FEATURE_JSON_V3 | RR_WIRE_FEATURE_BINFRAME_V3 | RR_WIRE_FEATURE_INVENTORY_V3)
 /* Unknown advertised tokens are ignored when selecting an intersection.
  * A CAP REQ, by contrast, must be composed exclusively of supported tokens. */
 unsigned rr_wire_feature_mask(const char *features);
@@ -35,7 +35,7 @@ bool rr_wire_feature_has(const char *features, const char *name);
 void rr_wire_peer_set(const void *peer, unsigned features);
 unsigned rr_wire_peer_features(const void *peer);
 void rr_wire_peer_forget(const void *peer);
-/* Legacy peers receive baseline fields; optional fields are sent only after ACK. */
+/* Every v3 peer requires the baseline; optional fields are sent only after ACK. */
 char *rr_wire_encode_peer(dict *message, const void *peer);
 
 typedef enum {
