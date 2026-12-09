@@ -302,6 +302,31 @@ int main(void) {
    rr_wire_peer_forget(&peer);
    assert(!rr_wire_peer_features(&peer));
    dict_free(meta);
+   /* A server's post-login LIST must survive even when the peer lacks
+    * the newly negotiated presentation tree field. */
+   dict *rooms = dict_new();
+   dict_add(rooms, "msg.type", "talk");
+   dict_add(rooms, "talk.cmd", "room-list");
+   dict_add(rooms, "talk.rooms", "#site #site-rig0");
+   dict_add(rooms, "talk.tree", "site\\n  #site-rig0");
+   rr_wire_peer_set(&peer, RR_WIRE_FEATURE_BASELINE | RR_WIRE_FEATURE_OPTIONAL_META | RR_WIRE_FEATURE_INVENTORY_DELTA);
+   legacy = rr_wire_encode_peer(rooms, &peer);
+   assert(legacy);
+   dict *flat = rr_wire_decode(legacy);
+   assert(flat && !strcmp(dict_get(flat, "talk.rooms", ""), "#site #site-rig0"));
+   assert(dict_get_type(flat, "talk.tree") == VAL_END);
+   dict_free(flat);
+   free(legacy);
+   rr_wire_peer_set(&peer, RR_WIRE_FEATURE_BASELINE | RR_WIRE_FEATURE_ROOM_TREE);
+   modern = rr_wire_encode_peer(rooms, &peer);
+   assert(modern);
+   dict *full = rr_wire_decode(modern);
+   equivalent(rooms, full);
+   dict_free(full);
+   free(modern);
+   rr_wire_peer_forget(&peer);
+   dict_free(rooms);
+   assert(rr_wire_feature_mask(RR_WIRE_ROOM_TREE_FEATURE) == RR_WIRE_FEATURE_ROOM_TREE);
    assert(!rr_wire_decode("{\"op\":\"property.set\",\"ext\":{\"vendor\":{\"label\":\"test\"}}}"));
    assert(!rr_wire_decode("{\"op\":\"object.descriptor\",\"request\":{\"unknown\":true}}"));
    assert(rr_wire_feature_has("wire.json-v2 wire.optional-meta-v1", RR_WIRE_OPTIONAL_FEATURE));

@@ -47,6 +47,7 @@ static const struct { const char *name; unsigned bit; } wire_features[] = {
    {"binframe.v2", RR_WIRE_FEATURE_BINFRAME_V2},
    {"object.inventory-v2", RR_WIRE_FEATURE_INVENTORY_V2},
    {RR_WIRE_INVENTORY_DELTA_FEATURE, RR_WIRE_FEATURE_INVENTORY_DELTA},
+   {RR_WIRE_ROOM_TREE_FEATURE, RR_WIRE_FEATURE_ROOM_TREE},
    {RR_WIRE_OPTIONAL_FEATURE, RR_WIRE_FEATURE_OPTIONAL_META}
 };
 unsigned rr_wire_feature_mask(const char *features) {
@@ -345,6 +346,13 @@ static dict *transform(dict *in, bool encode, const rr_wire_rule_t **selected,
          if (!scalar_valid(in, key, type)) goto invalid;
          continue;
       }
+      /* Room directory trees are presentation only; an older peer must
+       * still receive the authoritative flat room list. */
+      if (encode && !strcmp(rule->operation, "talk.room-list") &&
+          !strcmp(key, "talk.tree") && !(features & RR_WIRE_FEATURE_ROOM_TREE)) {
+         if (!scalar_valid(in, key, type)) goto invalid;
+         continue;
+      }
       if (encode && optional_field(rule, key) && !(features & RR_WIRE_FEATURE_OPTIONAL_META)) {
          if (!scalar_valid(in, key, type)) goto invalid;
          continue;
@@ -400,7 +408,7 @@ static char *wire_encode_features(dict *message, unsigned features) {
 }
 
 char *rr_wire_encode(dict *message) {
-   return wire_encode_features(message, RR_WIRE_FEATURE_OPTIONAL_META | RR_WIRE_FEATURE_INVENTORY_DELTA);
+   return wire_encode_features(message, RR_WIRE_FEATURE_OPTIONAL_META | RR_WIRE_FEATURE_INVENTORY_DELTA | RR_WIRE_FEATURE_ROOM_TREE);
 }
 char *rr_wire_encode_peer(dict *message, const void *peer) {
    return wire_encode_features(message, rr_wire_peer_features(peer));

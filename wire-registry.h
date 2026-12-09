@@ -784,6 +784,9 @@ static const rr_wire_field_t wire_fields_7[] = {
       "talk.servers", "servers"
    },
    {
+      "talk.tree", "tree"
+   },
+   {
       "talk.site-description", "talk.site-description"
    },
    {

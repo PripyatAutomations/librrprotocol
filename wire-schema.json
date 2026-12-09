@@ -420,6 +420,7 @@
         "talk.usage.bandwidth-status": "usage.bandwidth-status",
         "talk.remote-rooms": "remote-rooms",
         "talk.servers": "servers",
+        "talk.tree": "tree",
         "talk.site-description": "talk.site-description",
         "talk.site-location": "talk.site-location",
         "talk.typing": "typing",
