@@ -330,7 +330,6 @@
         "talk.part": "part",
         "talk.qrz": "qrz",
         "talk.quit": "quit",
-        "talk.quota": "quota",
         "talk.replay-complete": "replay-complete",
         "talk.replay-start": "replay-start",
         "talk.restart": "restart",
@@ -343,7 +342,6 @@
         "talk.syslog": "syslog",
         "talk.topic": "topic",
         "talk.unmute": "unmute",
-        "talk.user": "user",
         "talk.userinfo": "userinfo",
         "talk.whois": "whois",
         "talk.users": "users",
@@ -421,6 +419,33 @@
         "talk.epoch": "epoch",
         "talk.seq": "seq",
         "talk.ttl": "ttl"
+      }
+    },
+    {
+      "type": "quota",
+      "command_key": "quota.cmd",
+      "operations": {
+        "quota.request": "request"
+      },
+      "fields": {
+        "quota.target": "target",
+        "quota.data": "data",
+        "request.id": "request.id"
+      }
+    },
+    {
+      "type": "user",
+      "command_key": "user.cmd",
+      "operations": {
+        "user.request": "request"
+      },
+      "fields": {
+        "user.data": "data",
+        "user.email": "email",
+        "user.real_name": "real_name",
+        "user.phone": "phone",
+        "user.maxsessions": "maxsessions",
+        "request.id": "request.id"
       }
     },
     {
