@@ -65,12 +65,14 @@ $(BUILD_DIR)/include/librrprotocol $(BUILD_DIR)/generated/build_config.h &:
 	    '#ifndef RR_PROTOCOL_BUILD_CONFIG_H' '#define RR_PROTOCOL_BUILD_CONFIG_H' \
 	    '#define HOST_POSIX 1' '#endif' > $(BUILD_DIR)/generated/build_config.h
 
-$(BUILD_DIR)/objects/%.o: %.c $(wildcard *.h) GNUmakefile | $(BUILD_DIR)/include/librrprotocol $(BUILD_DIR)/generated/build_config.h
+$(BUILD_DIR)/objects/%.o: %.c GNUmakefile | $(BUILD_DIR)/include/librrprotocol $(BUILD_DIR)/generated/build_config.h
 	@mkdir -p $(dir $@)
-	$(CC) $(CPPFLAGS) $(RR_CFLAGS) $(CFLAGS) -fPIC -c -o $@ $<
+	$(CC) $(CPPFLAGS) $(RR_CFLAGS) $(CFLAGS) -fPIC -MMD -MP -c -o $@ $<
 
-$(REAL_LIB): $(OBJECTS)
-	$(CC) $(LDFLAGS) -shared -Wl,-soname,$(SONAME) -o $@ $^ $(RR_LIBS)
+-include $(OBJECTS:.o=.d)
+
+$(REAL_LIB): $(OBJECTS) sources.mk GNUmakefile
+	$(CC) $(LDFLAGS) -shared -Wl,-soname,$(SONAME) -o $@ $(OBJECTS) $(RR_LIBS)
 	ln -sfn $(notdir $@) $(BUILD_DIR)/$(SONAME)
 	ln -sfn $(SONAME) $(BUILD_DIR)/librrprotocol.so
 
@@ -89,6 +91,10 @@ test tests: all
 	@grep -Fqx 'Cflags: -I$${includedir}' $(PC_FILE)
 	@echo "Protocol shared library, SONAME and pkg-config metadata verified."
 	@bash tests/test_wire.sh
+	$(CC) $(CPPFLAGS) $(RR_CFLAGS) $(CFLAGS) -o $(BUILD_DIR)/test-file-transfer-wire tests/file_transfer_wire.c -L$(BUILD_DIR) -Wl,-rpath,$(abspath $(BUILD_DIR)) -lrrprotocol
+	$(BUILD_DIR)/test-file-transfer-wire
+	$(CC) $(CPPFLAGS) $(RR_CFLAGS) $(CFLAGS) -o $(BUILD_DIR)/test-spectrum-wire tests/spectrum_wire.c -L$(BUILD_DIR) -Wl,-rpath,$(abspath $(BUILD_DIR)) -lrrprotocol
+	$(BUILD_DIR)/test-spectrum-wire
 
 install: all
 	install -Dm755 $(REAL_LIB) "$(DESTDIR)$(LIBDIR)/$(notdir $(REAL_LIB))"
