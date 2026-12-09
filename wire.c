@@ -43,9 +43,9 @@ bool rr_wire_feature_has(const char *features, const char *name) {
 /* Single authority for feature identities and version minimums.
  * Future optional features should receive their own bit and gate. */
 static const struct { const char *name; unsigned bit; } wire_features[] = {
-   {"wire.json-v2", RR_WIRE_FEATURE_JSON_V2},
-   {"binframe.v2", RR_WIRE_FEATURE_BINFRAME_V2},
-   {"object.inventory-v2", RR_WIRE_FEATURE_INVENTORY_V2},
+   {"wire.json-v3", RR_WIRE_FEATURE_JSON_V3},
+   {"binframe.v3", RR_WIRE_FEATURE_BINFRAME_V3},
+   {"object.inventory-v3", RR_WIRE_FEATURE_INVENTORY_V3},
    {RR_WIRE_INVENTORY_DELTA_FEATURE, RR_WIRE_FEATURE_INVENTORY_DELTA},
    {RR_WIRE_OPTIONAL_FEATURE, RR_WIRE_FEATURE_OPTIONAL_META}
 };
@@ -56,7 +56,7 @@ unsigned rr_wire_feature_mask(const char *features) {
    return mask;
 }
 unsigned rr_wire_required_features(unsigned version) {
-   return version == 2 ? RR_WIRE_FEATURE_BASELINE : 0;
+   return version == 3 ? RR_WIRE_FEATURE_BASELINE : 0;
 }
 bool rr_wire_feature_request_valid(unsigned version, const char *features, unsigned supported) {
    unsigned required = rr_wire_required_features(version);
