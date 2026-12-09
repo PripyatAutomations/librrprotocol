@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "websocket_subprotocol": "rustyrig.v2",
+  "version": 3,
+  "websocket_subprotocol": "rustyrig.v3",
   "groups": [
     {
       "type": "cap",
@@ -347,15 +347,11 @@
         "talk.userinfo": "userinfo",
         "talk.whois": "whois",
         "talk.users": "users",
-        "talk.link": "link",
-        "talk.admin": "admin",
-        "talk.supervise": "supervise",
         "talk.room-state": "room-state",
         "talk.typing": "typing"
       },
       "fields": {
         "msg.ts": "time",
-        "talk.action": "action",
         "talk.args.reason": "args.reason",
         "talk.chunk_index": "chunk_index",
         "talk.confirmation": "confirmation",
@@ -424,11 +420,59 @@
         "talk.typing": "typing",
         "talk.epoch": "epoch",
         "talk.seq": "seq",
-        "talk.ttl": "ttl",
+        "talk.ttl": "ttl"
+      }
+    },
+    {
+      "type": "admin",
+      "command_key": "admin.cmd",
+      "operations": {
+        "admin.request": "request",
+        "admin.result": "result"
+      },
+      "fields": {
+        "msg.ts": "time",
+        "request.id": "request.id",
+        "admin.action": "action",
+        "admin.target": "target",
+        "admin.data": "data",
+        "admin.server": "server",
         "user.email": "user.email",
         "user.real_name": "user.real_name",
         "user.phone": "user.phone",
         "user.maxsessions": "user.maxsessions"
+      }
+    },
+    {
+      "type": "link",
+      "command_key": "link.cmd",
+      "operations": {
+        "link.request": "request",
+        "link.result": "result"
+      },
+      "fields": {
+        "msg.ts": "time",
+        "request.id": "request.id",
+        "link.action": "action",
+        "link.target": "target",
+        "link.data": "data",
+        "link.server": "server"
+      }
+    },
+    {
+      "type": "supervision",
+      "command_key": "supervision.cmd",
+      "operations": {
+        "supervision.request": "request",
+        "supervision.result": "result"
+      },
+      "fields": {
+        "msg.ts": "time",
+        "request.id": "request.id",
+        "supervision.action": "action",
+        "supervision.target": "target",
+        "supervision.data": "data",
+        "supervision.server": "server"
       }
     },
     {
