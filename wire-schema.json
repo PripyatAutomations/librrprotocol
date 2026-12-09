@@ -33,7 +33,10 @@
         "object.end": "end",
         "object.result": "result",
         "object.inventory-entry": "inventory-entry",
-        "object.inventory-end": "inventory-end"
+        "object.inventory-end": "inventory-end",
+        "object.inventory-watch": "inventory-watch",
+        "object.inventory-begin": "inventory-begin",
+        "object.inventory-remove": "inventory-remove"
       },
       "fields": {
         "msg.ts": "time",
@@ -77,7 +80,15 @@
         "inventory.description": "inventory.description",
         "inventory.location": "inventory.location",
         "object.description": "description",
-        "object.location": "location"
+        "object.location": "location",
+        "inventory.index": "inventory.index",
+        "inventory.base": "inventory.base",
+        "inventory.revision": "inventory.revision",
+        "inventory.count": "inventory.count",
+        "inventory.profile": "inventory.profile",
+        "inventory.serial": "inventory.serial",
+        "inventory.uri": "inventory.uri",
+        "inventory.owner": "inventory.owner"
       }
     },
     {
