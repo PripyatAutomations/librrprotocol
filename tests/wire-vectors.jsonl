@@ -91,7 +91,7 @@
 {"internal": "{\"msg\":{\"type\":\"serial\"},\"serial\":{\"cmd\":\"opened\"}}", "wire": "{\"op\":\"serial.opened\"}"}
 {"internal": "{\"msg\":{\"type\":\"serial\"},\"serial\":{\"cmd\":\"read\"}}", "wire": "{\"op\":\"serial.read\"}"}
 {"internal": "{\"msg\":{\"type\":\"serial\"},\"serial\":{\"cmd\":\"written\"}}", "wire": "{\"op\":\"serial.written\"}"}
-{"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"die\"}}", "wire": "{\"op\":\"talk.die\"}"}
+{"internal":"{\"msg\":{\"type\":\"server\"},\"server\":{\"cmd\":\"shutdown\"}}","wire":"{\"op\":\"server.shutdown\"}"}
 {"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"grid\"}}", "wire": "{\"op\":\"talk.grid\"}"}
 {"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"help\"}}", "wire": "{\"op\":\"talk.help\"}"}
 {"internal":"{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"typing\",\"target\":\"#rig0\",\"room\":\"#rig0\",\"from\":\"W8ABC\",\"typing\":\"active\",\"epoch\":\"00000000-0000-4000-8000-000000000001\",\"seq\":\"42\",\"ttl\":\"10\"}}","wire":"{\"op\":\"talk.typing\",\"target\":\"#rig0\",\"room\":\"#rig0\",\"from\":\"W8ABC\",\"typing\":\"active\",\"epoch\":\"00000000-0000-4000-8000-000000000001\",\"seq\":\"42\",\"ttl\":\"10\"}"}
@@ -105,20 +105,20 @@
 {"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"part\"}}", "wire": "{\"op\":\"talk.part\"}"}
 {"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"qrz\"}}", "wire": "{\"op\":\"talk.qrz\"}"}
 {"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"quit\"}}", "wire": "{\"op\":\"talk.quit\"}"}
-{"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"quota\"}}", "wire": "{\"op\":\"talk.quota\"}"}
+{"internal":"{\"msg\":{\"type\":\"quota\"},\"quota\":{\"cmd\":\"request\"}}","wire":"{\"op\":\"quota.request\"}"}
 {"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"replay-complete\"}}", "wire": "{\"op\":\"talk.replay-complete\"}"}
 {"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"replay-start\"}}", "wire": "{\"op\":\"talk.replay-start\"}"}
-{"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"restart\"}}", "wire": "{\"op\":\"talk.restart\"}"}
+{"internal":"{\"msg\":{\"type\":\"server\"},\"server\":{\"cmd\":\"restart\"}}","wire":"{\"op\":\"server.restart\"}"}
 {"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"room\"}}", "wire": "{\"op\":\"talk.room\"}"}
 {"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"room-added\"}}", "wire": "{\"op\":\"talk.room-added\"}"}
 {"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"room-list\"}}", "wire": "{\"op\":\"talk.room-list\"}"}
 {"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"room-removed\"}}", "wire": "{\"op\":\"talk.room-removed\"}"}
 {"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"room-vfo\"}}", "wire": "{\"op\":\"talk.room-vfo\"}"}
 {"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"room-vfo-list\"}}", "wire": "{\"op\":\"talk.room-vfo-list\"}"}
-{"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"syslog\"}}", "wire": "{\"op\":\"talk.syslog\"}"}
+{"internal":"{\"msg\":{\"type\":\"server\"},\"server\":{\"cmd\":\"syslog\"}}","wire":"{\"op\":\"server.syslog\"}"}
 {"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"topic\"}}", "wire": "{\"op\":\"talk.topic\"}"}
 {"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"unmute\"}}", "wire": "{\"op\":\"talk.unmute\"}"}
-{"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"user\"}}", "wire": "{\"op\":\"talk.user\"}"}
+{"internal":"{\"msg\":{\"type\":\"user\"},\"user\":{\"cmd\":\"request\"}}","wire":"{\"op\":\"user.request\"}"}
 {"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"userinfo\"}}", "wire": "{\"op\":\"talk.userinfo\"}"}
 {"internal": "{\"msg\":{\"type\":\"talk\"},\"talk\":{\"cmd\":\"whois\"}}", "wire": "{\"op\":\"talk.whois\"}"}
 {"internal": "{\"msg\":{\"type\":\"quit\"}}", "wire": "{\"op\":\"quit\"}"}
