@@ -54,3 +54,13 @@ debian/tmp/
 
 # Generated package staging trees (directory-only, never *.install or scripts)
 /debian/*-dbgsym/
+
+# Generated Debian and build output (keep source packaging metadata tracked).
+/debian/.debhelper/
+*.deb
+*.udeb
+*.ddeb
+*.buildinfo
+*.changes
+__pycache__/
+*.py[cod]
