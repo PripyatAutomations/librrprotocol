@@ -414,7 +414,9 @@
         "talk.typing": "typing",
         "talk.epoch": "epoch",
         "talk.seq": "seq",
-        "talk.ttl": "ttl"
+        "talk.ttl": "ttl",
+        "talk.action": "action",
+        "talk.args.reason": "args.reason"
       }
     },
     {
