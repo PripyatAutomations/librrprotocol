@@ -379,6 +379,7 @@
         "talk.reason": "reason",
         "talk.room": "room",
         "talk.rooms": "rooms",
+        "talk.server": "server",
         "talk.session": "session",
         "talk.sessions": "sessions",
         "talk.state.tx": "state.tx",
