@@ -472,7 +472,9 @@
         "supervision.action": "action",
         "supervision.target": "target",
         "supervision.data": "data",
-        "supervision.server": "server"
+        "supervision.server": "server",
+        "supervision.user": "user",
+        "supervision.request": "request"
       }
     },
     {
