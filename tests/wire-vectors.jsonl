@@ -146,7 +146,7 @@
 {"internal":"{\"msg\":{\"type\":\"admin\"},\"admin\":{\"cmd\":\"request\",\"action\":\"audio-routing-get\",\"server\":\"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee\"}}","wire":"{\"op\":\"admin.request\",\"action\":\"audio-routing-get\",\"server\":\"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee\"}"}
 {"internal":"{\"msg\":{\"type\":\"admin\"},\"admin\":{\"cmd\":\"result\",\"action\":\"snapshot\",\"target\":\"server-audio-routing\",\"data\":\"{\\\"revision\\\":\\\"19\\\"}\"}}","wire":"{\"op\":\"admin.result\",\"action\":\"snapshot\",\"target\":\"server-audio-routing\",\"data\":\"{\\\"revision\\\":\\\"19\\\"}\"}"}
 {"internal":"{\"msg\":{\"type\":\"link\"},\"link\":{\"cmd\":\"request\",\"data\":\"list\"}}","wire":"{\"op\":\"link.request\",\"data\":\"list\"}"}
-{"internal":"{\"msg\":{\"type\":\"supervision\"},\"supervision\":{\"cmd\":\"result\",\"action\":\"offered\",\"target\":\"#test\",\"request\":\"1234\",\"user\":\"tester\",\"data\":\"join\"}}","wire":"{\"op\":\"supervision.result\",\"action\":\"offered\",\"target\":\"#test\",\"request\":\"1234\",\"user\":\"tester\",\"data\":\"join\"}"}
+{"internal":"{\"msg\":{\"type\":\"supervision\"},\"supervision\":{\"cmd\":\"result\",\"action\":\"offered\",\"target\":\"#test\",\"ticket\":\"1234\",\"user\":\"tester\",\"data\":\"join\"}}","wire":"{\"op\":\"supervision.result\",\"action\":\"offered\",\"target\":\"#test\",\"ticket\":\"1234\",\"user\":\"tester\",\"data\":\"join\"}"}
 {"reject":"{\"op\":\"talk.admin\",\"action\":\"audio-routing-get\"}"}
 {"reject":"{\"op\":\"talk.link\",\"data\":\"list\"}"}
 {"reject":"{\"op\":\"talk.supervise\",\"data\":\"accept\"}"}
