@@ -335,6 +335,16 @@ static dict *transform(dict *in, bool encode, const rr_wire_rule_t **selected,
       char path[128];
 
       bool mapped = field_path(rule, key, encode, path, sizeof(path));
+      /* These inventory metadata fields were already produced by the
+       * relay catalog but absent from older v2 decoders. Do not send
+       * them to peers which have not negotiated the new registry. */
+      if (encode && !strcmp(rule->operation, "object.inventory-entry") &&
+          !(features & RR_WIRE_FEATURE_INVENTORY_DELTA) &&
+          (!strcmp(key, "inventory.profile") || !strcmp(key, "inventory.serial") ||
+           !strcmp(key, "inventory.uri") || !strcmp(key, "inventory.owner"))) {
+         if (!scalar_valid(in, key, type)) goto invalid;
+         continue;
+      }
       if (encode && optional_field(rule, key) && !(features & RR_WIRE_FEATURE_OPTIONAL_META)) {
          if (!scalar_valid(in, key, type)) goto invalid;
          continue;
@@ -390,7 +400,7 @@ static char *wire_encode_features(dict *message, unsigned features) {
 }
 
 char *rr_wire_encode(dict *message) {
-   return wire_encode_features(message, RR_WIRE_FEATURE_OPTIONAL_META);
+   return wire_encode_features(message, RR_WIRE_FEATURE_OPTIONAL_META | RR_WIRE_FEATURE_INVENTORY_DELTA);
 }
 char *rr_wire_encode_peer(dict *message, const void *peer) {
    return wire_encode_features(message, rr_wire_peer_features(peer));
