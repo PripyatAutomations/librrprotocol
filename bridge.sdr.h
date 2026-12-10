@@ -27,6 +27,14 @@ typedef struct rrp_sdr_host {
    void (*iq)(void *user, const void *samples, size_t complex_count, uint32_t sample_rate, uint64_t center_hz, unsigned format);
 } rrp_sdr_host_t;
 
+/* Additive extension of the v8 host ABI: a single isolated bridge may
+ * opt into native interleaved PCM16. Old modules retain their callback;
+ * new modules fall back to mono when the host has not opted in.
+ * Set/clear on the bridge host thread, before/after driver lifetime. */
+typedef void (*rrp_sdr_pcm16_format_fn)(void *user, const int16_t *samples, size_t frames, unsigned rate, unsigned channels);
+void rrp_sdr_host_set_pcm16_format(void *user, rrp_sdr_pcm16_format_fn callback);
+void rrp_sdr_host_emit_pcm16_format(const rrp_sdr_host_t *host, const int16_t *samples, size_t frames, unsigned rate, unsigned channels);
+
 /* Hardware capabilities, not authorization or instantaneous availability. RX/TX must be checked independently. A bridge may report TX even when rrserver policy
  * forbids it; neither implies permission to transmit.
  * mode strings use the same space-separated spelling as property.enum. The caller must not free strings; they remain owned by the driver.
