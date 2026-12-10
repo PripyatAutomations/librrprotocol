@@ -1,0 +1,30 @@
+name: Bridge IPC regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bridge-ipc.yml'
+      - 'bridge.ipc.*'
+      - 'bridge.media.*'
+      - 'tests/bridge_ipc.c'
+      - 'tests/test_bridge_ipc.sh'
+  pull_request:
+    paths:
+      - '.github/workflows/bridge-ipc.yml'
+      - 'bridge.ipc.*'
+      - 'bridge.media.*'
+      - 'tests/bridge_ipc.c'
+      - 'tests/test_bridge_ipc.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ipc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: librrprotocol
+      - name: Compile and run legacy mono and stereo bridge IPC regressions
+        run: |
+          bash librrprotocol/tests/test_bridge_ipc.sh
