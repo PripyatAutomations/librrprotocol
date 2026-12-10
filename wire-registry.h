@@ -1151,6 +1151,39 @@ static const rr_wire_field_t wire_fields_23[] = {
    },
 };
 
+static const rr_wire_field_t wire_fields_24[] = {
+   {
+      "voice.call-id", "call-id"
+   },
+   {
+      "voice.peer", "peer"
+   },
+   {
+      "voice.target", "target"
+   },
+   {
+      "voice.tx-stream", "tx-stream"
+   },
+   {
+      "voice.rx-stream", "rx-stream"
+   },
+   {
+      "voice.transport", "transport"
+   },
+};
+
+static const rr_wire_field_t wire_fields_25[] = {
+   {
+      "roomvoice.room", "room"
+   },
+   {
+      "roomvoice.stream", "stream"
+   },
+   {
+      "roomvoice.talk", "talk"
+   },
+};
+
 static const rr_wire_rule_t wire_rules[] = {
    {
       "cap.ls", "cap", "cap.cmd", "ls", wire_fields_0, sizeof(wire_fields_0) / sizeof(wire_fields_0[0])
@@ -1613,5 +1646,50 @@ static const rr_wire_rule_t wire_rules[] = {
    },
    {
       "modem.error", "modem", "modem.cmd", "error", wire_fields_23, sizeof(wire_fields_23) / sizeof(wire_fields_23[0])
+   },
+   {
+      "voice.offer", "voice", "voice.cmd", "offer", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
+   },
+   {
+      "voice.ringing", "voice", "voice.cmd", "ringing", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
+   },
+   {
+      "voice.accept", "voice", "voice.cmd", "accept", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
+   },
+   {
+      "voice.accepted", "voice", "voice.cmd", "accepted", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
+   },
+   {
+      "voice.decline", "voice", "voice.cmd", "decline", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
+   },
+   {
+      "voice.declined", "voice", "voice.cmd", "declined", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
+   },
+   {
+      "voice.hangup", "voice", "voice.cmd", "hangup", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
+   },
+   {
+      "voice.ended", "voice", "voice.cmd", "ended", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
+   },
+   {
+      "voice.state", "voice", "voice.cmd", "state", wire_fields_24, sizeof(wire_fields_24) / sizeof(wire_fields_24[0])
+   },
+   {
+      "roomvoice.join", "roomvoice", "roomvoice.cmd", "join", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
+   },
+   {
+      "roomvoice.joined", "roomvoice", "roomvoice.cmd", "joined", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
+   },
+   {
+      "roomvoice.leave", "roomvoice", "roomvoice.cmd", "leave", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
+   },
+   {
+      "roomvoice.left", "roomvoice", "roomvoice.cmd", "left", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
+   },
+   {
+      "roomvoice.talk", "roomvoice", "roomvoice.cmd", "talk", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
+   },
+   {
+      "roomvoice.status", "roomvoice", "roomvoice.cmd", "status", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
    },
 };
