@@ -737,12 +737,17 @@
         "roomvoice.leave": "leave",
         "roomvoice.left": "left",
         "roomvoice.talk": "talk",
-        "roomvoice.status": "status"
+        "roomvoice.status": "status",
+        "roomvoice.changed": "changed"
       },
       "fields": {
         "roomvoice.room": "room",
         "roomvoice.stream": "stream",
-        "roomvoice.talk": "talk"
+        "roomvoice.talk": "talk",
+        "roomvoice.codec": "codec",
+        "roomvoice.reason": "reason",
+        "roomvoice.codecs": "codecs",
+        "roomvoice.bandwidth-kbps": "bandwidth-kbps"
       }
     }
   ]
