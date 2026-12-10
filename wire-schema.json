@@ -704,6 +704,46 @@
         "modem.mode": "mode",
         "modem.frequency_hz": "frequency_hz"
       }
+    },
+    {
+      "type": "voice",
+      "command_key": "voice.cmd",
+      "operations": {
+        "voice.offer": "offer",
+        "voice.ringing": "ringing",
+        "voice.accept": "accept",
+        "voice.accepted": "accepted",
+        "voice.decline": "decline",
+        "voice.declined": "declined",
+        "voice.hangup": "hangup",
+        "voice.ended": "ended",
+        "voice.state": "state"
+      },
+      "fields": {
+        "voice.call-id": "call-id",
+        "voice.peer": "peer",
+        "voice.target": "target",
+        "voice.tx-stream": "tx-stream",
+        "voice.rx-stream": "rx-stream",
+        "voice.transport": "transport"
+      }
+    },
+    {
+      "type": "roomvoice",
+      "command_key": "roomvoice.cmd",
+      "operations": {
+        "roomvoice.join": "join",
+        "roomvoice.joined": "joined",
+        "roomvoice.leave": "leave",
+        "roomvoice.left": "left",
+        "roomvoice.talk": "talk",
+        "roomvoice.status": "status"
+      },
+      "fields": {
+        "roomvoice.room": "room",
+        "roomvoice.stream": "stream",
+        "roomvoice.talk": "talk"
+      }
     }
   ]
 }
