@@ -11,6 +11,7 @@
 #if !defined(__common_codecneg_h)
 #define __common_codecneg_h
 #include <stdint.h>
+#include <stddef.h>
 #include <librustyaxe/dict.h>
 #include <stdbool.h>
 #include <ctype.h>
@@ -56,5 +57,24 @@ extern char *codec_filter_test_mode(const char *codecs, bool test_mode);
 // Test variants are server-side RX sources. They must not be selected for a
 // radio TX channel, where the client supplies the audio.
 extern bool codec_is_test_variant(const char codec[4]);
+
+
+/* Room voice uses a single negotiated compressed codec for every participant.
+ * Bandwidth is the participant's usable voice allocation, in kbit/s. This
+ * policy is separate from rig RX/TX codec negotiation and never uses PCM16. */
+typedef struct rr_room_voice_peer {
+   const char *codecs;         /* Space-separated four-character codec IDs. */
+   unsigned bandwidth_kbps;
+} rr_room_voice_peer_t;
+
+typedef struct rr_room_voice_choice {
+   char codec[5];              /* Empty only when no viable common codec exists. */
+   unsigned bandwidth_kbps;   /* Lowest participant bandwidth. */
+   bool changed;              /* True only if active stream must change codec. */
+} rr_room_voice_choice_t;
+
+/* false means no safe mutually supported codec: do not enable room TX. */
+bool rr_room_voice_select(const rr_room_voice_peer_t *peers, size_t count,
+                          const char *active_codec, rr_room_voice_choice_t *out);
 
 #endif // !defined(__common_codecneg_h)
