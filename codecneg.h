@@ -77,4 +77,14 @@ typedef struct rr_room_voice_choice {
 bool rr_room_voice_select(const rr_room_voice_peer_t *peers, size_t count,
                           const char *active_codec, rr_room_voice_choice_t *out);
 
+/* Room voice transport v1: a speaker slot (1..128), followed by untouched
+ * compressed codec data. The receiver owns one decoder per active slot,
+ * allowing local mixing without a server-side decode/re-encode step. */
+#define RR_ROOM_VOICE_SPEAKER_MAX 128u
+bool rr_room_voice_payload_wrap(uint8_t *out, size_t capacity, unsigned speaker,
+                                const void *compressed, size_t bytes, size_t *written);
+bool rr_room_voice_payload_unwrap(const void *packet, size_t bytes,
+                                  unsigned *speaker, const uint8_t **compressed,
+                                  size_t *compressed_bytes);
+
 #endif // !defined(__common_codecneg_h)
