@@ -9,6 +9,7 @@
 #include <librustyaxe/core.h>
 #include <librrprotocol/rrprotocol.h>
 #include <openssl/evp.h>
+#include <openssl/rand.h>
 #include <argon2.h>
 
 int auth_generate_nonce(char *buffer, size_t length) {
@@ -20,8 +21,22 @@ int auth_generate_nonce(char *buffer, size_t length) {
    /* length is the complete buffer size, including its terminator. */
    size_t generated = length - 1;
 
-   for (size_t i = 0; i < generated; i++) {
-      buffer[i] = base64_chars[arc4random_uniform(64)];
+   /* OpenSSL RNG is available on both POSIX and native Windows. The
+    * 64-character alphabet lets every random byte map without bias. */
+   for (size_t i = 0; i < generated;) {
+      unsigned char entropy[128];
+      size_t count = generated - i;
+      if (count > sizeof(entropy)) {
+         count = sizeof(entropy);
+      }
+      if (RAND_bytes(entropy, (int)count) != 1) {
+         buffer[0] = '\0';
+         return -1;
+      }
+      for (size_t j = 0; j < count; j++) {
+         buffer[i + j] = base64_chars[entropy[j] & 63];
+      }
+      i += count;
    }
 
    buffer[generated] = '\0';
@@ -119,7 +134,9 @@ char *auth_password_hash_argon2id(const char *password) {
    }
    unsigned char salt[16];
    char encoded[256];
-   arc4random_buf(salt, sizeof(salt));
+   if (RAND_bytes(salt, (int)sizeof(salt)) != 1) {
+      return NULL;
+   }
    int rc = argon2id_hash_encoded(2, 19456, 1, password, strlen(password), salt, sizeof(salt), 32, encoded, sizeof(encoded));
    explicit_bzero(salt, sizeof(salt));
 
