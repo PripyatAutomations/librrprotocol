@@ -747,7 +747,8 @@
         "roomvoice.codec": "codec",
         "roomvoice.reason": "reason",
         "roomvoice.codecs": "codecs",
-        "roomvoice.bandwidth-kbps": "bandwidth-kbps"
+        "roomvoice.bandwidth-kbps": "bandwidth-kbps",
+        "roomvoice.speakers": "speakers"
       }
     }
   ]
