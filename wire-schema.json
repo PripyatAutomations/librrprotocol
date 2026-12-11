@@ -281,7 +281,9 @@
         "media.frame-seq": "frame-seq",
         "media.setup": "setup",
         "media.profile": "profile",
-        "media.profiles": "profiles"
+        "media.profiles": "profiles",
+        "media.hq-requested": "hq-requested",
+        "media.preferred-rates": "preferred-rates"
       }
     },
     {
@@ -431,7 +433,8 @@
         "user.email": "user.email",
         "user.real_name": "user.real_name",
         "user.phone": "user.phone",
-        "user.maxsessions": "user.maxsessions"
+        "user.maxsessions": "user.maxsessions",
+        "talk.snapshot": "snapshot"
       }
     },
     {
@@ -753,7 +756,10 @@
         "roomvoice.bandwidth-kbps": "bandwidth-kbps",
         "roomvoice.speakers": "speakers",
         "roomvoice.speaker": "speaker",
-        "roomvoice.data": "data"
+        "roomvoice.data": "data",
+        "roomvoice.hq-requested": "hq-requested",
+        "roomvoice.hq-capable": "hq-capable",
+        "roomvoice.sample-rate": "sample-rate"
       }
     }
   ]
