@@ -2,7 +2,22 @@
 #include "bridge.iq.h"
 #include <errno.h>
 #include <string.h>
+#ifdef _WIN32
+/* These framed bridge helpers operate on sockets, not CRT file handles.
+ * Native clients may use Windows datagram sockets; WinSock reports
+ * WSAEMSGSIZE on truncation even without POSIX MSG_TRUNC. */
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#include <librustyaxe/net.win32.h>
+#ifndef MSG_DONTWAIT
+#define MSG_DONTWAIT 0
+#endif
+#ifndef MSG_TRUNC
+#define MSG_TRUNC 0
+#endif
+#else
 #include <sys/socket.h>
+#endif
 /* RRIQ, version, sample format, zero flags, rate, center, sequence,
  * count, reserved. All integers big-endian; sample payload is as specified
  * by format. Untrusted messages are validated before graph publication. */
