@@ -24,6 +24,7 @@
 #if !defined(_ws_mediachan_h)
 #define _ws_mediachan_h
 #include <stdbool.h>
+#include <stdint.h>
 #include <stddef.h>
 #include <librustyaxe/core.h>
 
@@ -99,7 +100,7 @@ extern bool ws_media_broadcast_subscribed_except(struct rr_mediachan *cp, rrconn
 extern bool ws_media_send_setup_frame(struct rr_mediachan *cp, rrconn_t *cptr, const uint8_t *payload, size_t len, const char codec[4]);
 extern bool ws_media_send_frame(struct rr_mediachan *cp, rrconn_t *cptr, const uint8_t *payload, size_t len, const char codec[4]);
 // Is chan_id present in a rx_channels[]/tx_channels[] style array?
-extern bool chan_id_in_array(u_int32_t *arr, int max, u_int32_t chan_id);
+extern bool chan_id_in_array(uint32_t *arr, int max, uint32_t chan_id);
 
 // ---------- client side ----------
 // Client -> server: ask for the current channel list (media.cmd: list)
