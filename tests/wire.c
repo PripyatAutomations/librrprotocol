@@ -326,7 +326,23 @@ int main(void) {
    free(modern);
    rr_wire_peer_forget(&peer);
    dict_free(rooms);
-   assert(rr_wire_feature_mask(RR_WIRE_ROOM_TREE_FEATURE) == RR_WIRE_FEATURE_ROOM_TREE);
+   /* Room voice transitions must survive the strict wire registry. */
+    dict *roomvoice = dict_new();
+    dict_add(roomvoice, "msg.type", "roomvoice");
+    dict_add(roomvoice, "roomvoice.cmd", "changed");
+    dict_add(roomvoice, "roomvoice.room", "#lounge");
+    dict_add(roomvoice, "roomvoice.codec", "opus");
+    dict_add(roomvoice, "roomvoice.reason", "participant joined");
+    dict_add(roomvoice, "roomvoice.bandwidth-kbps", "96");
+    char *voice_encoded = rr_wire_encode(roomvoice);
+    assert(voice_encoded);
+    dict *voice_decoded = rr_wire_decode(voice_encoded);
+    assert(voice_decoded);
+    equivalent(roomvoice, voice_decoded);
+    dict_free(voice_decoded);
+    free(voice_encoded);
+    dict_free(roomvoice);
+    assert(rr_wire_feature_mask(RR_WIRE_ROOM_TREE_FEATURE) == RR_WIRE_FEATURE_ROOM_TREE);
    assert(!rr_wire_decode("{\"op\":\"property.set\",\"ext\":{\"vendor\":{\"label\":\"test\"}}}"));
    assert(!rr_wire_decode("{\"op\":\"object.descriptor\",\"request\":{\"unknown\":true}}"));
    assert(rr_wire_feature_has("wire.json-v2 wire.optional-meta-v1", RR_WIRE_OPTIONAL_FEATURE));
