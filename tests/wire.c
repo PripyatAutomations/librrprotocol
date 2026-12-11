@@ -334,6 +334,7 @@ int main(void) {
     dict_add(roomvoice, "roomvoice.codec", "opus");
     dict_add(roomvoice, "roomvoice.reason", "participant joined");
     dict_add(roomvoice, "roomvoice.bandwidth-kbps", "96");
+    dict_add(roomvoice, "roomvoice.speakers", "3");
     char *voice_encoded = rr_wire_encode(roomvoice);
     assert(voice_encoded);
     dict *voice_decoded = rr_wire_decode(voice_encoded);
