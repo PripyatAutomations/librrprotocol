@@ -1200,6 +1200,9 @@ static const rr_wire_field_t wire_fields_25[] = {
    {
       "roomvoice.speaker", "speaker"
    },
+   {
+      "roomvoice.data", "data"
+   },
 };
 
 static const rr_wire_rule_t wire_rules[] = {
@@ -1715,5 +1718,8 @@ static const rr_wire_rule_t wire_rules[] = {
    },
    {
       "roomvoice.speaker-left", "roomvoice", "roomvoice.cmd", "speaker-left", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
+   },
+   {
+      "roomvoice.frame", "roomvoice", "roomvoice.cmd", "frame", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
    },
 };
