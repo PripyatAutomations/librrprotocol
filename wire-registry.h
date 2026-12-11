@@ -1540,6 +1540,9 @@ static const rr_wire_rule_t wire_rules[] = {
       "talk.typing", "talk", "talk.cmd", "typing", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
    },
    {
+      "talk.invite", "talk", "talk.cmd", "invite", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
+   },
+   {
       "hello", "hello", NULL, NULL, wire_fields_8, sizeof(wire_fields_8) / sizeof(wire_fields_8[0])
    },
    {
