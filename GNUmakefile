@@ -95,6 +95,8 @@ test tests: all
 	$(BUILD_DIR)/test-file-transfer-wire
 	$(CC) $(CPPFLAGS) $(RR_CFLAGS) $(CFLAGS) -o $(BUILD_DIR)/test-spectrum-wire tests/spectrum_wire.c -L$(BUILD_DIR) -Wl,-rpath,$(abspath $(BUILD_DIR)) -lrrprotocol
 	$(BUILD_DIR)/test-spectrum-wire
+	$(CC) $(CPPFLAGS) $(RR_CFLAGS) $(CFLAGS) -o $(BUILD_DIR)/test-room-voice-codec tests/room_voice_codec.c -L$(BUILD_DIR) -Wl,-rpath,$(abspath $(BUILD_DIR)) -lrrprotocol
+	$(BUILD_DIR)/test-room-voice-codec
 
 install: all
 	install -Dm755 $(REAL_LIB) "$(DESTDIR)$(LIBDIR)/$(notdir $(REAL_LIB))"
