@@ -51,6 +51,9 @@ RR_HOST_DEFINE := -DHOST_WINDOWS=1
 endif
 RR_CFLAGS := $(shell $(PKG_CONFIG) --cflags $(PACKAGES)) -I$(BUILD_DIR)/include -I$(BUILD_DIR)/generated $(RR_HOST_DEFINE)
 RR_LIBS := $(shell $(PKG_CONFIG) --libs $(PACKAGES)) -largon2 -lm -pthread
+ifeq ($(MSYSTEM),UCRT64)
+RR_LIBS += -lws2_32
+endif
 ifeq ($(WITH_RTP),true)
 RR_CFLAGS += -DRR_HAVE_SRTP=1 $(shell $(PKG_CONFIG) --cflags libsrtp2)
 RR_LIBS += $(shell $(PKG_CONFIG) --libs libsrtp2)
