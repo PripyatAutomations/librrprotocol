@@ -324,6 +324,7 @@
         "talk.kick": "kick",
         "talk.list": "list",
         "talk.media": "media",
+        "talk.mode": "mode",
         "talk.msg": "msg",
         "talk.mute": "mute",
         "talk.names": "names",
