@@ -7,7 +7,22 @@
 #include <librrprotocol/bridge.media.h>
 #include <errno.h>
 #include <string.h>
+#ifdef _WIN32
+/* These framed bridge helpers operate on sockets, not CRT file handles.
+ * Native clients may use Windows datagram sockets; WinSock reports
+ * WSAEMSGSIZE on truncation even without POSIX MSG_TRUNC. */
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#include <librustyaxe/net.win32.h>
+#ifndef MSG_DONTWAIT
+#define MSG_DONTWAIT 0
+#endif
+#ifndef MSG_TRUNC
+#define MSG_TRUNC 0
+#endif
+#else
 #include <sys/socket.h>
+#endif
 
 int rrp_bridge_media_send_format(int fd, const int16_t *samples, size_t frames, unsigned rate, unsigned channels) {
    if (fd < 0 || !samples || !frames || (channels != 1 && channels != 2) ||
