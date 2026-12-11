@@ -1197,6 +1197,9 @@ static const rr_wire_field_t wire_fields_25[] = {
    {
       "roomvoice.speakers", "speakers"
    },
+   {
+      "roomvoice.speaker", "speaker"
+   },
 };
 
 static const rr_wire_rule_t wire_rules[] = {
