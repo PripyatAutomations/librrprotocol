@@ -13,6 +13,7 @@
 // and framing audio.
 //
 #include <stdint.h>
+#include <limits.h>
 #ifdef _WIN32
 #include <winsock2.h>
 #include <ws2tcpip.h>
@@ -258,4 +259,74 @@ char *codec_filter_test_mode(const char *codecs, bool test_mode) {
 
 bool codec_is_test_variant(const char codec[4]) {
    return codec && codec[0] && codec[1] && codec[2] && (codec[3] == 'T' || codec[3] == 'P');
+}
+
+/* Never fall back to pc16 or the pseudo-codecs used by test generators.
+ * Prefer lossless when the slowest peer can afford it; otherwise Opus
+ * provides the best default quality at modest voice bitrates. This lookup
+ * is intentionally explicit so newly installed codecs are not enabled
+ * before their transport framing and bandwidth behavior are reviewed. */
+static bool rr_room_voice_has_codec(const char *list, const char *codec) {
+   if (!list || !codec) {
+      return false;
+   }
+   while (*list) {
+      while (*list == ' ' || *list == '\t') {
+         list++;
+      }
+      const char *start = list;
+      while (*list && *list != ' ' && *list != '\t') {
+         list++;
+      }
+      if ((size_t)(list - start) == 4 && !memcmp(start, codec, 4)) {
+         return true;
+      }
+   }
+   return false;
+}
+
+bool rr_room_voice_select(const rr_room_voice_peer_t *peers, size_t count,
+                          const char *active_codec, rr_room_voice_choice_t *out) {
+   static const struct {
+      const char *codec;
+      unsigned min_kbps;
+   } priority[] = {
+      {"flac", 768}, {"opus", 24}, {"aacv", 96},
+      {"oggv", 80}, {"g722", 48}
+   };
+   if (!out) {
+      return false;
+   }
+   memset(out, 0, sizeof(*out));
+   if (!peers || !count) {
+      return false;
+   }
+   unsigned bandwidth = UINT_MAX;
+   for (size_t i = 0; i < count; ++i) {
+      if (!peers[i].codecs || !peers[i].bandwidth_kbps) {
+         return false;
+      }
+      if (peers[i].bandwidth_kbps < bandwidth) {
+         bandwidth = peers[i].bandwidth_kbps;
+      }
+   }
+   out->bandwidth_kbps = bandwidth;
+   for (size_t c = 0; c < sizeof(priority) / sizeof(priority[0]); ++c) {
+      if (bandwidth < priority[c].min_kbps) {
+         continue;
+      }
+      bool common = true;
+      for (size_t i = 0; i < count; ++i) {
+         if (!rr_room_voice_has_codec(peers[i].codecs, priority[c].codec)) {
+            common = false;
+            break;
+         }
+      }
+      if (common) {
+         memcpy(out->codec, priority[c].codec, 4);
+         out->changed = !active_codec || strncmp(active_codec, out->codec, 5);
+         return true;
+      }
+   }
+   return false;
 }
