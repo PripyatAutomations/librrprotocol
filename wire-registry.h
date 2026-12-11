@@ -171,6 +171,9 @@ static const rr_wire_field_t wire_fields_1[] = {
    {
       "inventory.owner", "inventory.owner"
    },
+   {
+      "inventory.key-required", "key-required"
+   },
 };
 
 static const rr_wire_field_t wire_fields_2[] = {
