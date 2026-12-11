@@ -88,7 +88,8 @@
         "inventory.profile": "inventory.profile",
         "inventory.serial": "inventory.serial",
         "inventory.uri": "inventory.uri",
-        "inventory.owner": "inventory.owner"
+        "inventory.owner": "inventory.owner",
+        "inventory.key-required": "key-required"
       }
     },
     {
