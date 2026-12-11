@@ -63,7 +63,7 @@ typedef struct ws_conn ws_conn_t;
 // input/error.
 extern bool ws_send_dict(rrconn_t *sender, rrconn_t *dest, dict *d, int data_type);
 extern void ws_broadcast_dict(rrconn_t *sender, dict *d, int data_type);
-extern void ws_broadcast_dict_with_flags(u_int32_t flags, rrconn_t *sender, dict *d, int data_type);
+extern void ws_broadcast_dict_with_flags(uint32_t flags, rrconn_t *sender, dict *d, int data_type);
 extern bool ws_kick_client(rrconn_t *cptr, const char *reason); // disconnect
 // a userextern
 // void
@@ -114,13 +114,13 @@ extern bool ws_handle_protocol(struct mg_ws_message *msg, rrconn_t *cptr);
 
 // ws.audio.c
 extern void au_send_to_ws(const void *data, size_t len, int channel);
-extern u_int32_t au_find_channel(const char codec[5], bool tx);
-extern u_int32_t au_create_channel(const char codec[5], bool tx);
-extern u_int32_t au_find_or_create_channel(const char codec[5], bool tx);
-extern bool au_send_subscribe(u_int32_t channel);
-extern bool au_send_unsubscribe(u_int32_t channel);
+extern uint32_t au_find_channel(const char codec[5], bool tx);
+extern uint32_t au_create_channel(const char codec[5], bool tx);
+extern uint32_t au_find_or_create_channel(const char codec[5], bool tx);
+extern bool au_send_subscribe(uint32_t channel);
+extern bool au_send_unsubscribe(uint32_t channel);
 
-extern void ws_broadcast_with_flags(u_int32_t flags, rrconn_t *sender, struct mg_str *msg_data, int data_type);
+extern void ws_broadcast_with_flags(uint32_t flags, rrconn_t *sender, struct mg_str *msg_data, int data_type);
 extern void ws_broadcast(rrconn_t *sender, struct mg_str *msg_data, int data_type);
 
 #endif // defined(USE_MONGOOSE)
