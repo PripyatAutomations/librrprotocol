@@ -1713,4 +1713,7 @@ static const rr_wire_rule_t wire_rules[] = {
    {
       "roomvoice.changed", "roomvoice", "roomvoice.cmd", "changed", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
    },
+   {
+      "roomvoice.speaker-left", "roomvoice", "roomvoice.cmd", "speaker-left", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
+   },
 };
