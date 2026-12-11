@@ -20,6 +20,7 @@
 #include <stdio.h>
 #include <limits.h>
 
+#ifndef _WIN32
 static bool safe_name(const char *s) {
    if (!s || !*s || strlen(s) > 253) {
       return false;
@@ -180,6 +181,18 @@ bool rr_crypto_tls_identity_ensure(const char *certpath, const char *keypath, co
 
    return ok;
 }
+
+#else
+/* This is server-side certificate creation. UCRT lacks the O_NOFOLLOW,
+ * O_CLOEXEC and mode-0600 semantics used to protect private keys. Do not
+ * silently create a weakly protected key while porting the Windows client.
+ * A native ACL-protected implementation can be added with the server port. */
+bool rr_crypto_tls_identity_ensure(const char *certpath, const char *keypath, const char *dns) {
+   (void)certpath; (void)keypath; (void)dns;
+   errno = ENOTSUP;
+   return false;
+}
+#endif
 
 char *rr_crypto_cert_spki_sha256(const char *path) {
    if (!path) {
