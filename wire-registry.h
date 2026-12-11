@@ -1194,6 +1194,9 @@ static const rr_wire_field_t wire_fields_25[] = {
    {
       "roomvoice.bandwidth-kbps", "bandwidth-kbps"
    },
+   {
+      "roomvoice.speakers", "speakers"
+   },
 };
 
 static const rr_wire_rule_t wire_rules[] = {
