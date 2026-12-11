@@ -1,5 +1,17 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include <librrprotocol/bridge.spectrum.row.h>
+#ifdef _WIN32
+#include <winsock2.h>
+#include <librustyaxe/net.win32.h>
+#ifndef MSG_DONTWAIT
+#define MSG_DONTWAIT 0
+#endif
+#ifndef MSG_TRUNC
+#define MSG_TRUNC 0
+#endif
+#else
+#include <sys/socket.h>
+#endif
 
 bool rr_bridge_spectrum_valid(const rr_bridge_spectrum_row *r) {
    return r && r->magic == RR_BRIDGE_SPECTRUM_MAGIC && r->version == 1 && r->bins == RR_BRIDGE_SPECTRUM_BINS && r->high_hz > r->low_hz &&
