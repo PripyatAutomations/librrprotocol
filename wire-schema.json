@@ -435,7 +435,8 @@
         "user.real_name": "user.real_name",
         "user.phone": "user.phone",
         "user.maxsessions": "user.maxsessions",
-        "talk.snapshot": "snapshot"
+        "talk.snapshot": "snapshot",
+        "talk.key": "key"
       }
     },
     {
