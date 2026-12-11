@@ -58,8 +58,10 @@ int rr_binframe_pack_hdr(uint8_t *out, size_t outlen, uint8_t subsystem, const c
    memcpy(out + 12, &nseq, sizeof(nseq));
    memcpy(out + 16, &nlen, sizeof(nlen));
 
-   uint64_t nts = htobe64(ts);
-   memcpy(out + 20, &nts, sizeof(nts));
+   /* Network byte order without libc-specific htobe64. */
+   for (size_t i = 0; i < 8; i++) {
+      out[20 + i] = (uint8_t)(ts >> ((7 - i) * 8));
+   }
 
    return RR_BINFRAME_HDR_LEN;
 }
@@ -94,9 +96,10 @@ int rr_binframe_parse(const uint8_t *buf, size_t len, struct rr_binframe *f) {
       return -1;
    }
 
-   uint64_t ts;
-   memcpy(&ts, buf + 20, sizeof(ts));
-   ts = be64toh(ts);
+   uint64_t ts = 0;
+   for (size_t i = 0; i < 8; i++) {
+      ts = (ts << 8) | buf[20 + i];
+   }
 
    memset(&f->hdr, 0, sizeof(f->hdr));
    memcpy(f->hdr.magic, buf, sizeof(f->hdr.magic));
