@@ -330,3 +330,35 @@ bool rr_room_voice_select(const rr_room_voice_peer_t *peers, size_t count,
    }
    return false;
 }
+
+bool rr_room_voice_payload_wrap(uint8_t *out, size_t capacity, unsigned speaker,
+                                const void *compressed, size_t bytes, size_t *written) {
+   if (written) {
+      *written = 0;
+   }
+   if (!out || !compressed || !bytes || !written ||
+       !speaker || speaker > RR_ROOM_VOICE_SPEAKER_MAX ||
+       bytes >= SIZE_MAX || capacity < bytes + 1) {
+      return false;
+   }
+   out[0] = (uint8_t)speaker;
+   memcpy(out + 1, compressed, bytes);
+   *written = bytes + 1;
+   return true;
+}
+
+bool rr_room_voice_payload_unwrap(const void *packet, size_t bytes,
+                                  unsigned *speaker, const uint8_t **compressed,
+                                  size_t *compressed_bytes) {
+   if (!packet || bytes < 2 || !speaker || !compressed || !compressed_bytes) {
+      return false;
+   }
+   const uint8_t *data = packet;
+   if (!data[0] || data[0] > RR_ROOM_VOICE_SPEAKER_MAX) {
+      return false;
+   }
+   *speaker = data[0];
+   *compressed = data + 1;
+   *compressed_bytes = bytes - 1;
+   return true;
+}
