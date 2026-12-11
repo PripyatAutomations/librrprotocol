@@ -9,7 +9,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <errno.h>
-#include <sys/socket.h>
+/* Protocol layout has no dependency on the host socket implementation. */
 #define RR_BRIDGE_SPECTRUM_FD 5
 #define RR_BRIDGE_SPECTRUM_BINS 1024
 typedef struct {
