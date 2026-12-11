@@ -11,7 +11,12 @@
 #include <string.h>
 #include <strings.h>
 #include <ctype.h>
+#ifdef _WIN32
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#else
 #include <arpa/inet.h>
+#endif
 #include <librrprotocol/server.url.h>
 
 /* Decode URL userinfo without treating '+' as a form-encoded space. */
