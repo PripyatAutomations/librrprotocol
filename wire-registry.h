@@ -552,6 +552,12 @@ static const rr_wire_field_t wire_fields_5[] = {
    {
       "media.profiles", "profiles"
    },
+   {
+      "media.hq-requested", "hq-requested"
+   },
+   {
+      "media.preferred-rates", "preferred-rates"
+   },
 };
 
 static const rr_wire_field_t wire_fields_6[] = {
@@ -815,6 +821,9 @@ static const rr_wire_field_t wire_fields_7[] = {
    },
    {
       "user.maxsessions", "user.maxsessions"
+   },
+   {
+      "talk.snapshot", "snapshot"
    },
 };
 
@@ -1202,6 +1211,15 @@ static const rr_wire_field_t wire_fields_25[] = {
    },
    {
       "roomvoice.data", "data"
+   },
+   {
+      "roomvoice.hq-requested", "hq-requested"
+   },
+   {
+      "roomvoice.hq-capable", "hq-capable"
+   },
+   {
+      "roomvoice.sample-rate", "sample-rate"
    },
 };
 
