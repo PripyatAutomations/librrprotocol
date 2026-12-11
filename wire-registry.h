@@ -1435,6 +1435,9 @@ static const rr_wire_rule_t wire_rules[] = {
       "talk.media", "talk", "talk.cmd", "media", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
    },
    {
+      "talk.mode", "talk", "talk.cmd", "mode", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
+   },
+   {
       "talk.msg", "talk", "talk.cmd", "msg", wire_fields_7, sizeof(wire_fields_7) / sizeof(wire_fields_7[0])
    },
    {
