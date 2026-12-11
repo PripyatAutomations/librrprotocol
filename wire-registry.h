@@ -825,6 +825,9 @@ static const rr_wire_field_t wire_fields_7[] = {
    {
       "talk.snapshot", "snapshot"
    },
+   {
+      "talk.key", "key"
+   },
 };
 
 static const rr_wire_field_t wire_fields_8[] = {
