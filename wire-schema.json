@@ -738,7 +738,8 @@
         "roomvoice.left": "left",
         "roomvoice.talk": "talk",
         "roomvoice.status": "status",
-        "roomvoice.changed": "changed"
+        "roomvoice.changed": "changed",
+        "roomvoice.speaker-left": "speaker-left"
       },
       "fields": {
         "roomvoice.room": "room",
@@ -748,7 +749,8 @@
         "roomvoice.reason": "reason",
         "roomvoice.codecs": "codecs",
         "roomvoice.bandwidth-kbps": "bandwidth-kbps",
-        "roomvoice.speakers": "speakers"
+        "roomvoice.speakers": "speakers",
+        "roomvoice.speaker": "speaker"
       }
     }
   ]
