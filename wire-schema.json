@@ -354,7 +354,8 @@
         "talk.admin": "admin",
         "talk.supervise": "supervise",
         "talk.room-state": "room-state",
-        "talk.typing": "typing"
+        "talk.typing": "typing",
+        "talk.invite": "invite"
       },
       "fields": {
         "msg.ts": "time",
