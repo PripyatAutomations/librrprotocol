@@ -71,7 +71,9 @@ PC_FILE := $(BUILD_DIR)/librrprotocol.pc
 .PHONY: all test tests install uninstall clean distclean deb src-deb source-deb
 all: check-boundary $(REAL_LIB) $(PC_FILE)
 
-$(BUILD_DIR)/include/librrprotocol $(BUILD_DIR)/generated/build_config.h &:
+# Native Windows uses copies rather than symlinks; refresh them when a
+# public header changes so incremental builds cannot compile stale APIs.
+$(BUILD_DIR)/include/librrprotocol $(BUILD_DIR)/generated/build_config.h &: $(PUBLIC_HEADERS)
 	@mkdir -p $(BUILD_DIR)/include $(BUILD_DIR)/generated
 ifeq ($(MSYSTEM),UCRT64)
 	@mkdir -p $(BUILD_DIR)/include/librrprotocol
