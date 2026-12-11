@@ -9,6 +9,7 @@
 #include <librustyaxe/core.h>
 #include <librrprotocol/rrprotocol.h>
 #include <openssl/evp.h>
+#include <openssl/crypto.h>
 #include <openssl/rand.h>
 #include <argon2.h>
 
@@ -109,7 +110,7 @@ char *compute_wire_password(const char *password, const char *nonce) {
    EVP_MD_CTX_free(ctx);
 
    if (!ok) {
-      explicit_bzero(hash, sizeof(hash));
+      OPENSSL_cleanse(hash, sizeof(hash));
       free(hex_output);
 
       return NULL;
@@ -138,15 +139,15 @@ char *auth_password_hash_argon2id(const char *password) {
       return NULL;
    }
    int rc = argon2id_hash_encoded(2, 19456, 1, password, strlen(password), salt, sizeof(salt), 32, encoded, sizeof(encoded));
-   explicit_bzero(salt, sizeof(salt));
+   OPENSSL_cleanse(salt, sizeof(salt));
 
    if (rc != ARGON2_OK) {
-      explicit_bzero(encoded, sizeof(encoded));
+      OPENSSL_cleanse(encoded, sizeof(encoded));
 
       return NULL;
    }
    char *stored = strdup(encoded);
-   explicit_bzero(encoded, sizeof(encoded));
+   OPENSSL_cleanse(encoded, sizeof(encoded));
 
    return stored;
 }
