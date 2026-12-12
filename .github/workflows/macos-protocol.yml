@@ -1,0 +1,55 @@
+name: macOS protocol dylib build
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'GNUmakefile'
+      - '*.c'
+      - '*.h'
+      - 'sources.mk'
+      - '.github/workflows/macos-protocol.yml'
+  pull_request:
+    paths:
+      - 'GNUmakefile'
+      - '*.c'
+      - '*.h'
+      - 'sources.mk'
+      - '.github/workflows/macos-protocol.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  protocol:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install native protocol dependencies
+        run: brew install make pkgconf glib openssl@3 wslay argon2
+      - name: Build and stage shared RustyAxe dylib
+        run: |
+          set -eu
+          export PREFIX="$RUNNER_TEMP/rustyrig"
+          export PKG_CONFIG_PATH="$(brew --prefix openssl@3)/lib/pkgconfig:$(brew --prefix)/lib/pkgconfig"
+          git clone --depth 1 https://github.com/PripyatAutomations/librustyaxe.git ../librustyaxe
+          gmake -C ../librustyaxe build/librustyaxe.1.dylib build/librustyaxe.pc \
+            WITH_UI=false WITH_GTK=false WITH_PULSE=false WITH_ALSA=false WITH_HTTP_CURL=false \
+            PREFIX="$PREFIX" LIBDIR="$PREFIX/lib" INCLUDEDIR="$PREFIX/include" CC=clang
+          mkdir -p "$PREFIX/lib/pkgconfig" "$PREFIX/include/librustyaxe"
+          cp ../librustyaxe/build/librustyaxe.1.dylib "$PREFIX/lib/"
+          ln -sfn librustyaxe.1.dylib "$PREFIX/lib/librustyaxe.dylib"
+          cp ../librustyaxe/*.h "$PREFIX/include/librustyaxe/"
+          cp ../librustyaxe/build/generated/librustyaxe/build_config.h "$PREFIX/include/librustyaxe/"
+          cp ../librustyaxe/build/librustyaxe.pc "$PREFIX/lib/pkgconfig/"
+          otool -L "$PREFIX/lib/librustyaxe.1.dylib"
+      - name: Build native librrprotocol dylib
+        run: |
+          set -eu
+          export PREFIX="$RUNNER_TEMP/rustyrig"
+          export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig:$(brew --prefix openssl@3)/lib/pkgconfig:$(brew --prefix)/lib/pkgconfig"
+          export CPPFLAGS="-I$(brew --prefix argon2)/include"
+          export LDFLAGS="-L$(brew --prefix argon2)/lib -L$PREFIX/lib -Wl,-rpath,$PREFIX/lib"
+          gmake build/librrprotocol.1.dylib PREFIX="$PREFIX" LIBDIR="$PREFIX/lib" \
+            INCLUDEDIR="$PREFIX/include" WITH_RTP=false CC=clang
+          otool -L build/librrprotocol.1.dylib

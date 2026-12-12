@@ -21,6 +21,7 @@ BUILD_DIR ?= build
 DESTDIR ?=
 VERSION ?= $(strip $(shell cat .version))
 SOVERSION ?= 1
+DARWIN_HOST := $(filter Darwin,$(shell uname -s))
 WITH_RTP ?= $(shell $(PKG_CONFIG) --exists libsrtp2 && echo true || echo false)
 
 include sources.mk
@@ -62,6 +63,9 @@ ifeq ($(MSYSTEM),UCRT64)
 REAL_LIB := $(BUILD_DIR)/librrprotocol.dll
 SONAME := librrprotocol.dll
 IMPORT_LIB := $(BUILD_DIR)/librrprotocol.dll.a
+else ifeq ($(DARWIN_HOST),Darwin)
+REAL_LIB := $(BUILD_DIR)/librrprotocol.$(SOVERSION).dylib
+SONAME := librrprotocol.$(SOVERSION).dylib
 else
 REAL_LIB := $(BUILD_DIR)/librrprotocol.so.$(SOVERSION).$(VERSION)
 SONAME := librrprotocol.so.$(SOVERSION)
@@ -94,6 +98,9 @@ $(BUILD_DIR)/objects/%.o: %.c GNUmakefile | $(BUILD_DIR)/include/librrprotocol $
 $(REAL_LIB): $(OBJECTS) sources.mk GNUmakefile
 ifeq ($(MSYSTEM),UCRT64)
 	$(CC) $(LDFLAGS) -shared -Wl,--out-implib,$(IMPORT_LIB) -o $@ $(OBJECTS) $(RR_LIBS)
+else ifeq ($(DARWIN_HOST),Darwin)
+	$(CC) $(LDFLAGS) -dynamiclib -Wl,-install_name,@rpath/$(SONAME) -o $@ $(OBJECTS) $(RR_LIBS)
+	ln -sfn $(notdir $@) $(BUILD_DIR)/librrprotocol.dylib
 else
 	$(CC) $(LDFLAGS) -shared -Wl,-soname,$(SONAME) -o $@ $(OBJECTS) $(RR_LIBS)
 	ln -sfn $(notdir $@) $(BUILD_DIR)/$(SONAME)
@@ -108,8 +115,13 @@ $(PC_FILE): GNUmakefile
 	    'Libs: -L$${libdir} -lrrprotocol' 'Libs.private: -largon2' 'Cflags: -I$${includedir}' > $@
 
 test tests: all
+ifeq ($(DARWIN_HOST),Darwin)
+	@otool -D $(REAL_LIB) | grep -q "$(SONAME)"
+	@test -L $(BUILD_DIR)/librrprotocol.dylib
+else
 	@readelf -d $(REAL_LIB) | grep -q "SONAME.*$(SONAME)"
 	@test -L $(BUILD_DIR)/$(SONAME)
+endif
 	@test -f $(PC_FILE)
 	@grep -Fqx 'Libs: -L$${libdir} -lrrprotocol' $(PC_FILE)
 	@grep -Fqx 'Cflags: -I$${includedir}' $(PC_FILE)
@@ -126,6 +138,9 @@ install: all
 ifeq ($(MSYSTEM),UCRT64)
 	install -Dm755 $(REAL_LIB) "$(DESTDIR)$(PREFIX)/bin/$(SONAME)"
 	install -Dm644 $(IMPORT_LIB) "$(DESTDIR)$(LIBDIR)/$(notdir $(IMPORT_LIB))"
+else ifeq ($(DARWIN_HOST),Darwin)
+	install -Dm755 $(REAL_LIB) "$(DESTDIR)$(LIBDIR)/$(notdir $(REAL_LIB))"
+	ln -sfn $(notdir $(REAL_LIB)) "$(DESTDIR)$(LIBDIR)/librrprotocol.dylib"
 else
 	install -Dm755 $(REAL_LIB) "$(DESTDIR)$(LIBDIR)/$(notdir $(REAL_LIB))"
 	ln -sfn $(notdir $(REAL_LIB)) "$(DESTDIR)$(LIBDIR)/$(SONAME)"
@@ -139,6 +154,8 @@ endif
 uninstall:
 ifeq ($(MSYSTEM),UCRT64)
 	rm -f "$(DESTDIR)$(PREFIX)/bin/$(SONAME)" "$(DESTDIR)$(LIBDIR)/$(notdir $(IMPORT_LIB))" "$(DESTDIR)$(LIBDIR)/pkgconfig/librrprotocol.pc"
+else ifeq ($(DARWIN_HOST),Darwin)
+	rm -f "$(DESTDIR)$(LIBDIR)/$(notdir $(REAL_LIB))" "$(DESTDIR)$(LIBDIR)/librrprotocol.dylib" "$(DESTDIR)$(LIBDIR)/pkgconfig/librrprotocol.pc"
 else
 	rm -f "$(DESTDIR)$(LIBDIR)/$(notdir $(REAL_LIB))" "$(DESTDIR)$(LIBDIR)/$(SONAME)" "$(DESTDIR)$(LIBDIR)/librrprotocol.so" "$(DESTDIR)$(LIBDIR)/pkgconfig/librrprotocol.pc"
 endif
