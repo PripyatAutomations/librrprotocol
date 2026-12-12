@@ -48,7 +48,8 @@ jobs:
           set -eu
           export PREFIX="$RUNNER_TEMP/rustyrig"
           export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig:$(brew --prefix openssl@3)/lib/pkgconfig:$(brew --prefix)/lib/pkgconfig"
-          export LDFLAGS="-L$PREFIX/lib -Wl,-rpath,$PREFIX/lib"
+          export CPPFLAGS="-I$(brew --prefix argon2)/include"
+          export LDFLAGS="-L$(brew --prefix argon2)/lib -L$PREFIX/lib -Wl,-rpath,$PREFIX/lib"
           gmake build/librrprotocol.1.dylib PREFIX="$PREFIX" LIBDIR="$PREFIX/lib" \
             INCLUDEDIR="$PREFIX/include" WITH_RTP=false CC=clang
           otool -L build/librrprotocol.1.dylib
