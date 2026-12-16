@@ -207,6 +207,56 @@ int main(void) {
       dict_free(auth);
    }
 
+   /* Real device-key auth commands must survive the strict v2 codec.
+    * Never place private keys on the wire; only public key and signed proof. */
+   const char *key_commands[] = {
+      "key-login", "key-proof", "enroll-key", "confirm-key",
+      "key-enrolled", "key-enrollment-failed", "key-confirmed",
+      "key-confirmation-failed"
+   };
+   for (size_t i = 0; i < sizeof(key_commands) / sizeof(key_commands[0]); ++i) {
+      dict *key = dict_new();
+      assert(key);
+      dict_add(key, "msg.type", "auth");
+      dict_add(key, "auth.cmd", key_commands[i]);
+      dict_add(key, "auth.user", "operator");
+      if (i == 1 || i == 2 || i == 3) {
+         dict_add(key, "auth.token", "challenge-token");
+         dict_add(key, "auth.key-id", "key-123");
+         dict_add(key, "auth.signature", "signed-proof");
+      }
+      if (i == 1) dict_add(key, "auth.method", "ed25519-v1");
+      if (i == 2) dict_add(key, "auth.public-key", "public-key-bytes");
+      if (i == 4) dict_add(key, "auth.key-id", "key-123");
+      char *encoded = rr_wire_encode(key);
+      assert(encoded);
+      dict *decoded = rr_wire_decode(encoded);
+      equivalent(key, decoded);
+      dict_free(decoded);
+      free(encoded);
+      dict_free(key);
+   }
+
+   /* Directory error results are terminal protocol messages, not silently
+    * dropped unknown operations that leave the client retrying. */
+   const char *directory_errors[] = {"unavailable", "denied"};
+   for (size_t i = 0; i < sizeof(directory_errors) / sizeof(directory_errors[0]); ++i) {
+      dict *dir = dict_new();
+      assert(dir);
+      dict_add(dir, "msg.type", "receiver-directory");
+      dict_add(dir, "directory.cmd", directory_errors[i]);
+      dict_add(dir, "directory.provider", "kiwi");
+      dict_add(dir, "directory.request", "request-123");
+      dict_add(dir, "directory.error", "provider unavailable");
+      char *encoded = rr_wire_encode(dir);
+      assert(encoded);
+      dict *decoded = rr_wire_decode(encoded);
+      equivalent(dir, decoded);
+      dict_free(decoded);
+      free(encoded);
+      dict_free(dir);
+   }
+
    /* An upgraded native client may request FILE binary frame delivery,
     * but the transfer itself remains independently authorized. */
    dict *file = dict_new();
