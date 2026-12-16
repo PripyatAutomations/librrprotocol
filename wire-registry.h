@@ -345,6 +345,15 @@ static const rr_wire_field_t wire_fields_3[] = {
    {
       "auth.reason", "reason"
    },
+   {
+      "auth.key-id", "key-id"
+   },
+   {
+      "auth.public-key", "public-key"
+   },
+   {
+      "auth.signature", "signature"
+   },
 };
 
 static const rr_wire_field_t wire_fields_4[] = {
@@ -1336,6 +1345,30 @@ static const rr_wire_rule_t wire_rules[] = {
       "auth.password-change-failed", "auth", "auth.cmd", "password-change-failed", wire_fields_3, sizeof(wire_fields_3) / sizeof(wire_fields_3[0])
    },
    {
+      "auth.key-login", "auth", "auth.cmd", "key-login", wire_fields_3, sizeof(wire_fields_3) / sizeof(wire_fields_3[0])
+   },
+   {
+      "auth.key-proof", "auth", "auth.cmd", "key-proof", wire_fields_3, sizeof(wire_fields_3) / sizeof(wire_fields_3[0])
+   },
+   {
+      "auth.enroll-key", "auth", "auth.cmd", "enroll-key", wire_fields_3, sizeof(wire_fields_3) / sizeof(wire_fields_3[0])
+   },
+   {
+      "auth.confirm-key", "auth", "auth.cmd", "confirm-key", wire_fields_3, sizeof(wire_fields_3) / sizeof(wire_fields_3[0])
+   },
+   {
+      "auth.key-enrolled", "auth", "auth.cmd", "key-enrolled", wire_fields_3, sizeof(wire_fields_3) / sizeof(wire_fields_3[0])
+   },
+   {
+      "auth.key-enrollment-failed", "auth", "auth.cmd", "key-enrollment-failed", wire_fields_3, sizeof(wire_fields_3) / sizeof(wire_fields_3[0])
+   },
+   {
+      "auth.key-confirmed", "auth", "auth.cmd", "key-confirmed", wire_fields_3, sizeof(wire_fields_3) / sizeof(wire_fields_3[0])
+   },
+   {
+      "auth.key-confirmation-failed", "auth", "auth.cmd", "key-confirmation-failed", wire_fields_3, sizeof(wire_fields_3) / sizeof(wire_fields_3[0])
+   },
+   {
       "cat.freq", "cat", "cat.cmd", "freq", wire_fields_4, sizeof(wire_fields_4) / sizeof(wire_fields_4[0])
    },
    {
@@ -1628,6 +1661,12 @@ static const rr_wire_rule_t wire_rules[] = {
    },
    {
       "receiver-directory.chunk", "receiver-directory", "directory.cmd", "chunk", wire_fields_19, sizeof(wire_fields_19) / sizeof(wire_fields_19[0])
+   },
+   {
+      "receiver-directory.unavailable", "receiver-directory", "directory.cmd", "unavailable", wire_fields_19, sizeof(wire_fields_19) / sizeof(wire_fields_19[0])
+   },
+   {
+      "receiver-directory.denied", "receiver-directory", "directory.cmd", "denied", wire_fields_19, sizeof(wire_fields_19) / sizeof(wire_fields_19[0])
    },
    {
       "domain", "domain", NULL, "domain", wire_fields_20, sizeof(wire_fields_20) / sizeof(wire_fields_20[0])
