@@ -237,6 +237,27 @@ int main(void) {
       dict_free(key);
    }
 
+   /* Administrative access approvals carry typed review fields, including a
+    * Boolean remote-admin flag. Dropping or stringifying it is not acceptable. */
+   dict *approval = dict_new();
+   assert(approval);
+   dict_add(approval, "msg.type", "talk");
+   dict_add(approval, "talk.cmd", "admin");
+   dict_add(approval, "talk.action", "access-request-review");
+   dict_add(approval, "request.id", "access-123");
+   dict_add(approval, "request.decision", "approve");
+   dict_add(approval, "request.grants", "rx,remote-admin");
+   dict_add_bool(approval, "request.remote", true);
+   char *approval_encoded = rr_wire_encode(approval);
+   assert(approval_encoded);
+   dict *approval_decoded = rr_wire_decode(approval_encoded);
+   equivalent(approval, approval_decoded);
+   assert(dict_get_type(approval_decoded, "request.remote") == VAL_BOOL);
+   assert(dict_get_bool(approval_decoded, "request.remote", false));
+   dict_free(approval_decoded);
+   free(approval_encoded);
+   dict_free(approval);
+
    /* Directory error results are terminal protocol messages, not silently
     * dropped unknown operations that leave the client retrying. */
    const char *directory_errors[] = {"unavailable", "denied"};
