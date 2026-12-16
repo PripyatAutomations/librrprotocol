@@ -448,7 +448,11 @@
         "user.phone": "user.phone",
         "user.maxsessions": "user.maxsessions",
         "talk.snapshot": "snapshot",
-        "talk.key": "key"
+        "talk.key": "key",
+        "request.id": "request.id",
+        "request.decision": "request.decision",
+        "request.grants": "request.grants",
+        "request.remote": "request.remote"
       }
     },
     {
