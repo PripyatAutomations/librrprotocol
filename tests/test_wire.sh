@@ -2,6 +2,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 tests/generate_wire.py --check
+# The codec tests link against build/librrprotocol.so; it must reflect the
+# current generated registry, not an older local build.
+make --no-print-directory -s -f GNUmakefile all
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 : "${CC:=cc}"
