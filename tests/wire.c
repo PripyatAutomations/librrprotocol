@@ -237,6 +237,25 @@ int main(void) {
       dict_free(key);
    }
 
+   /* Native CAT frontends send these commands, and the server handles both.
+    * Split must retain the Boolean type through the compact-wire codec. */
+   for (unsigned which = 0; which < 2; ++which) {
+      dict *cat = dict_new();
+      assert(cat);
+      dict_add(cat, "msg.type", "cat");
+      dict_add(cat, "cat.cmd", which ? "swap" : "split");
+      dict_add(cat, "cat.room", "#rig0");
+      dict_add(cat, "cat.vfo", "A");
+      if (!which) dict_add_bool(cat, "cat.split", true);
+      char *encoded = rr_wire_encode(cat);
+      assert(encoded);
+      dict *decoded = rr_wire_decode(encoded);
+      equivalent(cat, decoded);
+      dict_free(decoded);
+      free(encoded);
+      dict_free(cat);
+   }
+
    /* Administrative access approvals carry typed review fields, including a
     * Boolean remote-admin flag. Dropping or stringifying it is not acceptable. */
    dict *approval = dict_new();
