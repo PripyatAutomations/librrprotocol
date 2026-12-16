@@ -59,10 +59,14 @@ def main():
     dispatch = ROOT.parent / "rustyrig-client/rrclient/events.c"
     admin_known = set()
     admin_prefixes = []
+    generic_admin = False
     if dispatch.exists():
         text = dispatch.read_text(errors="replace")
         admin_known = set(ADMIN_LIST.findall(text))
         admin_prefixes = ADMIN_PREFIX.findall(text)
+        # A single typed admin operation replaces the old action whitelist.
+        generic_admin = ('dict_add(message, "talk.cmd", "admin")' in text
+                         and 'dict_add(message, "talk.action", command)' in text)
 
     for base in roots:
         for file in sources(base):
@@ -83,7 +87,7 @@ def main():
                 for value in literals:
                     if value not in OPS[key]:
                         failures.append(f"{rel}:{line}: unknown {key}={value}")
-            if base.name == "rustyrig-client" and admin_known and "/gtk/" in "/" + rel:
+            if base.name == "rustyrig-client" and admin_known and not generic_admin and "/gtk/" in "/" + rel:
                 for match in ADMIN_CALL.finditer(text):
                     command = match.group(1)
                     if (command not in admin_known
