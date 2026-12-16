@@ -200,7 +200,9 @@
         "cat.power-unit": "power-unit",
         "cat.ptt": "ptt",
         "cat.width": "width",
-        "cat.state": null
+        "cat.state": null,
+        "cat.split": "split",
+        "cat.swap": "swap"
       },
       "fields": {
         "msg.ts": "time",
@@ -226,7 +228,8 @@
         "cat.width": "width",
         "cat.state.freq-available": "state.freq-available",
         "cat.state.mode-available": "state.mode-available",
-        "cat.state.width-available": "state.width-available"
+        "cat.state.width-available": "state.width-available",
+        "cat.split": "split"
       }
     },
     {
