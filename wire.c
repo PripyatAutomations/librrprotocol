@@ -287,7 +287,17 @@ static dict *transform(dict *in, bool encode, const rr_wire_rule_t **selected,
 
    if (!rule) {
       if (encode) {
-         Log(LOG_WARN, "wire", "Unsupported outgoing operation: %s", dict_get(in, "msg.type", "missing"));
+         /* Include the subcommand: msg.type alone is not enough to identify
+          * a missing generated registry rule or a misrouted admin request. */
+         const char *type = dict_get(in, "msg.type", "missing");
+         const char *command_key = !strcmp(type, "talk") ? "talk.cmd" :
+                                   !strcmp(type, "sdr") ? "sdr.cmd" :
+                                   !strcmp(type, "cat") ? "cat.cmd" :
+                                   !strcmp(type, "media") ? "media.cmd" :
+                                   !strcmp(type, "serial") ? "serial.cmd" : NULL;
+         const char *command = command_key ? dict_get(in, command_key, "(missing)") : "";
+         Log(LOG_WARN, "wire", "Unsupported outgoing operation: %.48s%s%.64s",
+             type, command_key ? "/" : "", command);
       } else {
          char op[72];
          const char *name = dict_get(in, "op", NULL);
