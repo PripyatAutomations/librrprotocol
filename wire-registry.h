@@ -840,6 +840,18 @@ static const rr_wire_field_t wire_fields_7[] = {
    {
       "talk.key", "key"
    },
+   {
+      "request.id", "request.id"
+   },
+   {
+      "request.decision", "request.decision"
+   },
+   {
+      "request.grants", "request.grants"
+   },
+   {
+      "request.remote", "request.remote"
+   },
 };
 
 static const rr_wire_field_t wire_fields_8[] = {
