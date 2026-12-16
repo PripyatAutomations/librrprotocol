@@ -429,6 +429,9 @@ static const rr_wire_field_t wire_fields_4[] = {
    {
       "cat.state.width-available", "state.width-available"
    },
+   {
+      "cat.split", "split"
+   },
 };
 
 static const rr_wire_field_t wire_fields_5[] = {
@@ -1400,6 +1403,12 @@ static const rr_wire_rule_t wire_rules[] = {
    },
    {
       "cat.state", "cat", "cat.cmd", NULL, wire_fields_4, sizeof(wire_fields_4) / sizeof(wire_fields_4[0])
+   },
+   {
+      "cat.split", "cat", "cat.cmd", "split", wire_fields_4, sizeof(wire_fields_4) / sizeof(wire_fields_4[0])
+   },
+   {
+      "cat.swap", "cat", "cat.cmd", "swap", wire_fields_4, sizeof(wire_fields_4) / sizeof(wire_fields_4[0])
    },
    {
       "media.available", "media", "media.cmd", "available", wire_fields_5, sizeof(wire_fields_5) / sizeof(wire_fields_5[0])
