@@ -158,7 +158,15 @@
         "auth.error": null,
         "auth.change-password": "change-password",
         "auth.password-changed": "password-changed",
-        "auth.password-change-failed": "password-change-failed"
+        "auth.password-change-failed": "password-change-failed",
+        "auth.key-login": "key-login",
+        "auth.key-proof": "key-proof",
+        "auth.enroll-key": "enroll-key",
+        "auth.confirm-key": "confirm-key",
+        "auth.key-enrolled": "key-enrolled",
+        "auth.key-enrollment-failed": "key-enrollment-failed",
+        "auth.key-confirmed": "key-confirmed",
+        "auth.key-confirmation-failed": "key-confirmation-failed"
       },
       "fields": {
         "msg.ts": "time",
@@ -176,7 +184,10 @@
         "auth.user": "user",
         "auth.method": "method",
         "auth.new-password": "new-password",
-        "auth.reason": "reason"
+        "auth.reason": "reason",
+        "auth.key-id": "key-id",
+        "auth.public-key": "public-key",
+        "auth.signature": "signature"
       }
     },
     {
@@ -615,7 +626,9 @@
         "receiver-directory.status": "status",
         "receiver-directory.list": "list",
         "receiver-directory.refresh": "refresh",
-        "receiver-directory.chunk": "chunk"
+        "receiver-directory.chunk": "chunk",
+        "receiver-directory.unavailable": "unavailable",
+        "receiver-directory.denied": "denied"
       },
       "fields": {
         "directory.provider": "provider",
