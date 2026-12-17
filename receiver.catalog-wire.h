@@ -18,6 +18,7 @@
 #include <librrprotocol/ws.binframe.h>
 
 #define RR_CATALOG_CODEC "sdir"
+#define RR_CATALOG_FRAME_EVENT "receiver.catalog.chunk"
 #define RR_CATALOG_CHUNK_MAX 12000u
 #define RR_CATALOG_PREFIX_LEN (16u + 65u + 65u + 8u + 4u)
 typedef struct {
