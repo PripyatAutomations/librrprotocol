@@ -131,6 +131,8 @@ endif
 	$(BUILD_DIR)/test-file-transfer-wire
 	$(CC) $(CPPFLAGS) $(RR_CFLAGS) $(CFLAGS) -o $(BUILD_DIR)/test-spectrum-wire tests/spectrum_wire.c -L$(BUILD_DIR) -Wl,-rpath,$(abspath $(BUILD_DIR)) -lrrprotocol
 	$(BUILD_DIR)/test-spectrum-wire
+	$(CC) $(CPPFLAGS) $(RR_CFLAGS) $(CFLAGS) -o $(BUILD_DIR)/test-catalog-wire tests/catalog_wire.c -L$(BUILD_DIR) -Wl,-rpath,$(abspath $(BUILD_DIR)) -lrrprotocol
+	$(BUILD_DIR)/test-catalog-wire
 	$(CC) $(CPPFLAGS) $(RR_CFLAGS) $(CFLAGS) -o $(BUILD_DIR)/test-room-voice-codec tests/room_voice_codec.c -L$(BUILD_DIR) -Wl,-rpath,$(abspath $(BUILD_DIR)) -lrrprotocol
 	$(BUILD_DIR)/test-room-voice-codec
 
