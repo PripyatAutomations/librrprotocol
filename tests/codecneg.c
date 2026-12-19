@@ -41,6 +41,9 @@ int main(void) {
    assert(rr_audio_codec_is_hq("ops2"));
    assert(!rr_audio_codec_is_hq("opus"));
    assert(!rr_audio_codec_format("zzzz", &fmt));
+   assert(!rr_audio_codec_format("", &fmt));
+   assert(!rr_audio_codec_format("op4", &fmt));
+   assert(!rr_audio_codec_is_hq("op4"));
    puts("PASS: test-mode codec filtering");
 
    return 0;
