@@ -263,6 +263,8 @@
         "media.dir": "dir",
         "media.joined": "joined",
         "media.name": "name",
+        "media.pcm-rate": "pcm-rate",
+        "media.pcm-channels": "pcm-channels",
         "media.old-codec": "old-codec",
         "media.preferred": "preferred",
         "media.rate": "rate",
