@@ -50,7 +50,7 @@ bool rr_audio_codec_format(const char codec[4], rr_audio_codec_format_t *out) {
       {"pc16", {16000, 1, 256000}},
       {"g722", {16000, 1, 64000}},
       {"mu16", {16000, 1, 128000}},
-      {"mu08", {8000, 1, 64000}},
+      {"mu08", {16000, 1, 64000}},
       {"aacv", {16000, 1, 32000}}
    };
    for (size_t i = 0; i < sizeof(profiles) / sizeof(profiles[0]); i++) {
