@@ -35,6 +35,35 @@
 #include <librustyaxe/core.h>
 #include <librrprotocol/rrprotocol.h>
 
+/* A codec name identifies its decoded PCM shape as well as its
+ * compression format. Never silently turn a stereo profile into mono. */
+bool rr_audio_codec_format(const char codec[4], rr_audio_codec_format_t *out) {
+   if (!codec || !out) return false;
+   static const struct {
+      char id[5];
+      rr_audio_codec_format_t format;
+   } profiles[] = {
+      {"opus", {16000, 1, 24000}},
+      {"op48", {48000, 1, 64000}},
+      {"ops2", {48000, 2, 128000}},
+      {"pc16", {16000, 1, 256000}},
+      {"g722", {16000, 1, 64000}},
+      {"mu16", {16000, 1, 128000}},
+      {"mu08", {8000, 1, 64000}},
+      {"aacv", {16000, 1, 32000}}
+   };
+   for (size_t i = 0; i < sizeof(profiles) / sizeof(profiles[0]); i++) {
+      if (!memcmp(codec, profiles[i].id, 4)) {
+         *out = profiles[i].format;
+         return true;
+      }
+   }
+   return false;
+}
+bool rr_audio_codec_is_hq(const char codec[4]) {
+   return codec && (!memcmp(codec, "op48", 4) || !memcmp(codec, "ops2", 4));
+}
+
 // if passed NULL for codecs, use all available codecs
 dict *media_capab_prepare(const char *codecs) {
    if (!codecs) {
