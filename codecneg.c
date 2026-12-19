@@ -39,7 +39,7 @@
 /* A codec name identifies its decoded PCM shape as well as its
  * compression format. Never silently turn a stereo profile into mono. */
 bool rr_audio_codec_format(const char codec[4], rr_audio_codec_format_t *out) {
-   if (!codec || !out) return false;
+   if (!codec || !out || strlen(codec) != 4) return false;
    static const struct {
       char id[5];
       rr_audio_codec_format_t format;
@@ -62,7 +62,8 @@ bool rr_audio_codec_format(const char codec[4], rr_audio_codec_format_t *out) {
    return false;
 }
 bool rr_audio_codec_is_hq(const char codec[4]) {
-   return codec && (!memcmp(codec, "op48", 4) || !memcmp(codec, "ops2", 4));
+   return codec && strlen(codec) == 4 &&
+          (!memcmp(codec, "op48", 4) || !memcmp(codec, "ops2", 4));
 }
 
 // if passed NULL for codecs, use all available codecs
