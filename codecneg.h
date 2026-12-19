@@ -40,6 +40,21 @@ typedef struct audio_frame {
    struct audio_frame *next; // next frame
 } au_frame_t;
 
+/* Audio wire codec profiles are defined once for both sides of a stream.
+ * Names are four bytes to fit the unchanged binary media frame.
+ * "opus" is the existing low-bandwidth SSB profile. HQ profiles
+ * deliberately use separate IDs to prevent mono decoders misclocking PCM.
+ * Codec support does not imply that an endpoint can execute the profile. */
+typedef struct rr_audio_codec_format {
+   uint32_t pcm_rate_hz;
+   uint8_t pcm_channels;
+   uint32_t target_bitrate_bps;
+} rr_audio_codec_format_t;
+/* Returns false for non-audio, unknown or custom codec IDs. Callers must
+ * validate their actual pipeline contract independently for custom codecs. */
+bool rr_audio_codec_format(const char codec[4], rr_audio_codec_format_t *out);
+bool rr_audio_codec_is_hq(const char codec[4]);
+
 // ws_send_media_capab: Send our media.capab message. If codecs is not NULL,
 // send overlapping codecs, else send all preferred codecs.
 extern dict *media_capab_prepare(const char *codecs);
