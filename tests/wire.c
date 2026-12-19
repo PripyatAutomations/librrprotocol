@@ -114,6 +114,15 @@ int main(void) {
    equivalent(available,available_decoded);
    dict_free(available_decoded);
    free(available_wire);
+   dict_add(available,"media.codec","ops2");
+   dict_add_uint(available,"media.pcm-rate",48000);
+   dict_add_uint(available,"media.pcm-channels",2);
+   available_wire=rr_wire_encode(available);
+   assert(available_wire);
+   available_decoded=rr_wire_decode(available_wire);
+   equivalent(available,available_decoded);
+   dict_free(available_decoded);
+   free(available_wire);
    dict_free(available);
 
    /* A SrvRouting command names the authenticated target node UUID.
