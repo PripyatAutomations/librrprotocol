@@ -98,6 +98,24 @@ int main(void) {
    free(modem_wire);
    dict_free(modem);
 
+   /* The server advertises negotiated PCM format before any audio frames.
+    * A rejected media.available silently prevents RX subscriptions. */
+   dict *available = dict_new();
+   assert(available);
+   dict_add(available,"msg.type","media");
+   dict_add(available,"media.cmd","available");
+   dict_add(available,"media.codec","opus");
+   dict_add_uint(available,"media.pcm-rate",16000);
+   dict_add_uint(available,"media.pcm-channels",1);
+   char *available_wire=rr_wire_encode(available);
+   assert(available_wire && strstr(available_wire,"pcm-rate") &&
+          strstr(available_wire,"pcm-channels"));
+   dict *available_decoded=rr_wire_decode(available_wire);
+   equivalent(available,available_decoded);
+   dict_free(available_decoded);
+   free(available_wire);
+   dict_free(available);
+
    /* A SrvRouting command names the authenticated target node UUID.
     * The compact encoder must preserve the selector so the relay can
     * dispatch to the intended server rather than fail before transmission. */
