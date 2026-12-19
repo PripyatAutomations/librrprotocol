@@ -27,6 +27,20 @@ int main(void) {
    assert(strcmp(pink, "opus opuT opuP") == 0);
    free(pink);
 
+   rr_audio_codec_format_t fmt = {0};
+   assert(rr_audio_codec_format("opus", &fmt));
+   assert(fmt.pcm_rate_hz == 16000 && fmt.pcm_channels == 1 &&
+          fmt.target_bitrate_bps == 24000);
+   assert(rr_audio_codec_format("op48", &fmt));
+   assert(fmt.pcm_rate_hz == 48000 && fmt.pcm_channels == 1 &&
+          fmt.target_bitrate_bps == 64000);
+   assert(rr_audio_codec_format("ops2", &fmt));
+   assert(fmt.pcm_rate_hz == 48000 && fmt.pcm_channels == 2 &&
+          fmt.target_bitrate_bps == 128000);
+   assert(rr_audio_codec_is_hq("op48"));
+   assert(rr_audio_codec_is_hq("ops2"));
+   assert(!rr_audio_codec_is_hq("opus"));
+   assert(!rr_audio_codec_format("zzzz", &fmt));
    puts("PASS: test-mode codec filtering");
 
    return 0;
