@@ -466,6 +466,12 @@ static const rr_wire_field_t wire_fields_5[] = {
       "media.name", "name"
    },
    {
+      "media.pcm-rate", "pcm-rate"
+   },
+   {
+      "media.pcm-channels", "pcm-channels"
+   },
+   {
       "media.old-codec", "old-codec"
    },
    {
