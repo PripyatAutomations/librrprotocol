@@ -34,6 +34,7 @@
 #include <stdbool.h>
 #include <librustyaxe/core.h>
 #include <librrprotocol/rrprotocol.h>
+#include <librrprotocol/codecneg.h>
 
 /* A codec name identifies its decoded PCM shape as well as its
  * compression format. Never silently turn a stereo profile into mono. */
