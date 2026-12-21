@@ -1,20 +1,7 @@
 name: macOS protocol dylib build
+# CI policy: central nightly RRPK at 01:00 America/New_York;
+# local validation is manual, never per-commit.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'GNUmakefile'
-      - '*.c'
-      - '*.h'
-      - 'sources.mk'
-      - '.github/workflows/macos-protocol.yml'
-  pull_request:
-    paths:
-      - 'GNUmakefile'
-      - '*.c'
-      - '*.h'
-      - 'sources.mk'
-      - '.github/workflows/macos-protocol.yml'
   workflow_dispatch:
 
 permissions:

@@ -1,21 +1,9 @@
 name: Bridge IPC regression
+# CI policy: central nightly RRPK at 01:00 America/New_York;
+# local validation is manual, never per-commit.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/bridge-ipc.yml'
-      - 'bridge.ipc.*'
-      - 'bridge.media.*'
-      - 'tests/bridge_ipc.c'
-      - 'tests/test_bridge_ipc.sh'
-  pull_request:
-    paths:
-      - '.github/workflows/bridge-ipc.yml'
-      - 'bridge.ipc.*'
-      - 'bridge.media.*'
-      - 'tests/bridge_ipc.c'
-      - 'tests/test_bridge_ipc.sh'
   workflow_dispatch:
+
 permissions:
   contents: read
 jobs:
