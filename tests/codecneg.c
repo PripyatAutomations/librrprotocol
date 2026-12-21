@@ -31,6 +31,14 @@ int main(void) {
    assert(rr_audio_codec_format("opus", &fmt));
    assert(fmt.pcm_rate_hz == 16000 && fmt.pcm_channels == 1 &&
           fmt.target_bitrate_bps == 24000);
+   assert(rr_audio_codec_format("oggv", &fmt));
+   assert(fmt.pcm_rate_hz == 16000 && fmt.pcm_channels == 1 &&
+          fmt.target_bitrate_bps == 80000);
+   assert(rr_audio_codec_format("flac", &fmt));
+   assert(fmt.pcm_rate_hz == 16000 && fmt.pcm_channels == 1 &&
+          fmt.target_bitrate_bps == 768000);
+   assert(!rr_audio_codec_is_hq("oggv"));
+   assert(!rr_audio_codec_is_hq("flac"));
    assert(rr_audio_codec_format("op48", &fmt));
    assert(fmt.pcm_rate_hz == 48000 && fmt.pcm_channels == 1 &&
           fmt.target_bitrate_bps == 64000);

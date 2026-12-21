@@ -45,6 +45,12 @@ bool rr_audio_codec_format(const char codec[4], rr_audio_codec_format_t *out) {
       rr_audio_codec_format_t format;
    } profiles[] = {
       {"opus", {16000, 1, 24000}},
+      /* Shipped GStreamer oggv/flac pipelines both accept and emit
+       * S16LE/16 kHz mono. They need explicit contracts on BOTH peers:
+       * silently substituting unknown codec PCM is never permitted.
+       * Lossless FLAC's nominal rate is a planning estimate, not a cap. */
+      {"oggv", {16000, 1, 80000}},
+      {"flac", {16000, 1, 768000}},
       {"op48", {48000, 1, 64000}},
       {"ops2", {48000, 2, 128000}},
       {"pc16", {16000, 1, 256000}},

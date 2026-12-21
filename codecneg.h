@@ -42,8 +42,10 @@ typedef struct audio_frame {
 
 /* Audio wire codec profiles are defined once for both sides of a stream.
  * Names are four bytes to fit the unchanged binary media frame.
- * "opus" is the existing low-bandwidth SSB profile. HQ profiles
- * deliberately use separate IDs to prevent mono decoders misclocking PCM.
+ * "opus", "oggv", and "flac" currently declare 16 kHz mono S16LE
+ * decoded PCM. HQ Opus profiles use separate IDs to prevent mono
+ * decoders misclocking PCM. The bitrate field is a planning estimate
+ * (especially for lossless FLAC), never a limit on encoded packets.
  * Codec support does not imply that an endpoint can execute the profile. */
 typedef struct rr_audio_codec_format {
    uint32_t pcm_rate_hz;
