@@ -400,6 +400,9 @@ static const rr_wire_field_t wire_fields_4[] = {
       "cat.state.ptt", "state.ptt"
    },
    {
+      "cat.state.ptt-fault", "state.ptt-fault"
+   },
+   {
       "cat.state.selected", "state.selected"
    },
    {
