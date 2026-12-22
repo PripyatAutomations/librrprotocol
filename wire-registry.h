@@ -579,6 +579,12 @@ static const rr_wire_field_t wire_fields_5[] = {
    {
       "media.preferred-rates", "preferred-rates"
    },
+   {
+      "media.paused", "paused"
+   },
+   {
+      "media.reason", "reason"
+   },
 };
 
 static const rr_wire_field_t wire_fields_6[] = {
@@ -1460,6 +1466,12 @@ static const rr_wire_rule_t wire_rules[] = {
    },
    {
       "media.profile", "media", "media.cmd", "profile", wire_fields_5, sizeof(wire_fields_5) / sizeof(wire_fields_5[0])
+   },
+   {
+      "media.pause", "media", "media.cmd", "pause", wire_fields_5, sizeof(wire_fields_5) / sizeof(wire_fields_5[0])
+   },
+   {
+      "media.resume", "media", "media.cmd", "resume", wire_fields_5, sizeof(wire_fields_5) / sizeof(wire_fields_5[0])
    },
    {
       "serial.available", "serial", "serial.cmd", "available", wire_fields_6, sizeof(wire_fields_6) / sizeof(wire_fields_6[0])

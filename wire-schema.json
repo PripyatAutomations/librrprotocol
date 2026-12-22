@@ -250,7 +250,9 @@
         "media.unsubscribed": "unsubscribed",
         "media.feedback": "feedback",
         "media.frame": "frame",
-        "media.profile": "profile"
+        "media.profile": "profile",
+        "media.pause": "pause",
+        "media.resume": "resume"
       },
       "fields": {
         "msg.ts": "time",
@@ -300,7 +302,9 @@
         "media.profile": "profile",
         "media.profiles": "profiles",
         "media.hq-requested": "hq-requested",
-        "media.preferred-rates": "preferred-rates"
+        "media.preferred-rates": "preferred-rates",
+        "media.paused": "paused",
+        "media.reason": "reason"
       }
     },
     {
