@@ -370,6 +370,9 @@ static const rr_wire_field_t wire_fields_4[] = {
       "cat.power", "power"
    },
    {
+      "cat.power-unit", "power-unit"
+   },
+   {
       "cat.ptt", "ptt"
    },
    {
@@ -1406,9 +1409,6 @@ static const rr_wire_rule_t wire_rules[] = {
    },
    {
       "cat.power", "cat", "cat.cmd", "power", wire_fields_4, sizeof(wire_fields_4) / sizeof(wire_fields_4[0])
-   },
-   {
-      "cat.power-unit", "cat", "cat.cmd", "power-unit", wire_fields_4, sizeof(wire_fields_4) / sizeof(wire_fields_4[0])
    },
    {
       "cat.ptt", "cat", "cat.cmd", "ptt", wire_fields_4, sizeof(wire_fields_4) / sizeof(wire_fields_4[0])

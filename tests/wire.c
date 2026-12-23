@@ -283,6 +283,24 @@ int main(void) {
       dict_free(cat);
    }
 
+   /* TX power sliders send percentages, not watts. The unit is payload
+    * metadata on cat.power, not an independent CAT command. */
+   dict *power = dict_new();
+   assert(power);
+   dict_add(power, "msg.type", "cat");
+   dict_add(power, "cat.cmd", "power");
+   dict_add(power, "cat.room", "#rig1");
+   dict_add(power, "cat.vfo", "A");
+   dict_add_int(power, "cat.power", 25);
+   dict_add(power, "cat.power-unit", "percent");
+   char *power_wire = rr_wire_encode(power);
+   assert(power_wire && strstr(power_wire, "\\"power-unit\\""));
+   dict *power_roundtrip = rr_wire_decode(power_wire);
+   equivalent(power, power_roundtrip);
+   dict_free(power_roundtrip);
+   free(power_wire);
+   dict_free(power);
+
    /* Administrative access approvals carry typed review fields, including a
     * Boolean remote-admin flag. Dropping or stringifying it is not acceptable. */
    dict *approval = dict_new();
