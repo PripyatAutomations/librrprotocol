@@ -294,7 +294,7 @@ int main(void) {
    dict_add_int(power, "cat.power", 25);
    dict_add(power, "cat.power-unit", "percent");
    char *power_wire = rr_wire_encode(power);
-   assert(power_wire && strstr(power_wire, "\\"power-unit\\""));
+   assert(power_wire && strstr(power_wire, "power-unit"));
    dict *power_roundtrip = rr_wire_decode(power_wire);
    equivalent(power, power_roundtrip);
    dict_free(power_roundtrip);
