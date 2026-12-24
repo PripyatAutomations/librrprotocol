@@ -65,14 +65,14 @@ int main(void) {
    assert(counts->count == 3 && counts->rejected == 1 && counts->parse_us == 3);
    assert(counts->bytes == 2 * strlen(list) + strlen("{\"op\":\"media.list\",\"unexpected\":1}"));
    assert(wire_profile_counts[WIRE_PROFILE_INVALID].count == 2);
-   test_clock += 299000000;
+   test_clock += 899000000;
    rr_wire_profile_dump();
    assert(dumps == 1);
    test_clock += 1000000;
    rr_wire_profile_dump();
    assert(dumps == 2);
    assert(strstr(media_row, "media.list: 3 messages") && strstr(media_row, "1 rejected"));
-   puts("PASS: bounded per-operation JSON parser counts, bytes, rejects, timing, ranking and reentrant five-minute dumps");
+   puts("PASS: bounded per-operation JSON parser counts, bytes, rejects, timing, ranking and reentrant fifteen-minute dumps");
 #else
    rr_wire_profile_dump();
    assert(!dumps);
