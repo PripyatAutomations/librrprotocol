@@ -50,7 +50,7 @@ typedef struct {
 /* Unknown well-formed operations are classified but NEVER returned as
  * application dictionaries. Diagnostics contain no payload or credentials. */
 dict *rr_wire_decode_ex(const char *json, rr_wire_diagnostic_t *diagnostic);
-/* Top incoming JSON operations, bytes/rejections/parser time; five-minute limit. Compiles to a no-op without USE_PROFILING. Does not include handler or binary
+/* Top incoming JSON operations, bytes/rejections/parser time; fifteen-minute limit. Compiles to a no-op without USE_PROFILING. Does not include handler or binary
  * media time. */
 void rr_wire_profile_dump(void);
 typedef struct rr_wire_profile_summary {
