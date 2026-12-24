@@ -603,7 +603,7 @@ void rr_wire_profile_dump(void) {
    uint64_t current = mono_us();
    pthread_mutex_lock(&wire_profile_lock);
 
-   if (!wire_profile_started || (wire_profile_has_dumped && current - wire_profile_last_dump < UINT64_C(300000000))) {
+   if (!wire_profile_started || (wire_profile_has_dumped && current - wire_profile_last_dump < UINT64_C(900000000))) {
       pthread_mutex_unlock(&wire_profile_lock);
 
       return;
