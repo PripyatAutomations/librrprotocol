@@ -643,7 +643,7 @@ void rr_wire_profile_dump(void) {
    }
 
    if (report_ok) {
-      Log(LOG_INFO, "profile", "%s", report ? report : "");
+      Log(LOG_DEBUG, "profile", "%s", report ? report : "");
    }
    free(report);
 
