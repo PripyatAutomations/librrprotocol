@@ -88,6 +88,19 @@ int main(void) {
       dict_free(copy);
    }
 
+   /* Node-scoped data-only events use the existing hop-limited
+    * envelope. App signatures are checked at higher protocol layers. */
+   dict_add(app, "kind", "node-event");
+   dict_add(app, "session", "");
+   dict_add(app, "payload",
+            "{\"node.topic\":\"user.test\",\"node.body\":\"hello\"}");
+   encoded=rr_link_wire_encode(app);
+   assert(encoded);
+   copy=rr_link_wire_decode(encoded,strlen(encoded));
+   assert(copy && !strcmp(dict_get(copy,"kind",""),"node-event"));
+   assert(!strcmp(dict_get(copy,"ttl",""),"1"));
+   free(encoded);
+   dict_free(copy);
    dict_add(app, "kind", "media");
    assert(!rr_link_wire_encode(app));
    dict_add(app, "kind", "request");
