@@ -60,7 +60,7 @@ static bool valid_ex(dict *d, char *reason, size_t cap) {
    } else if (!strcmp(op, "link.application")) {
       const char *kind = dict_get(d, "kind", "");
       const char *kinds[] = {"catalog", "catalog-remove", "catalog-begin", "catalog-end", "catalog-ack", "identity-revocation", "identity-revocation-ack",
-                             "users",   "request",        "reply",         "state",       "subscribe",   "unsubscribe",         "close"};
+                             "users",   "request",        "reply",         "state",       "subscribe",   "unsubscribe",         "close", "node-event"};
       bool known = false;
 
       for (size_t i = 0; i < sizeof(kinds) / sizeof(kinds[0]); i++) {
