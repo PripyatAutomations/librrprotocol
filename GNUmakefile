@@ -175,7 +175,7 @@ debclean:
 	sh debian/clean-generated.sh
 
 deb:
-	dpkg-buildpackage -b -us -uc
+	dpkg-buildpackage $(if $(filter 1,$(RRPK_INCREMENTAL_PACKAGE)),-nc,) -b -us -uc
 	sh debian/clean-generated.sh
 
 src-deb source-deb:
