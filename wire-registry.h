@@ -1271,6 +1271,90 @@ static const rr_wire_field_t wire_fields_25[] = {
    },
 };
 
+static const rr_wire_field_t wire_fields_26[] = {
+   {
+      "iono.request", "request"
+   },
+   {
+      "iono.provider", "provider"
+   },
+   {
+      "iono.url", "url"
+   },
+   {
+      "iono.digest", "digest"
+   },
+   {
+      "iono.generation", "generation"
+   },
+   {
+      "iono.fetched", "fetched"
+   },
+   {
+      "iono.next-refresh", "next-refresh"
+   },
+   {
+      "iono.fetching", "fetching"
+   },
+   {
+      "iono.bytes", "bytes"
+   },
+   {
+      "iono.page", "page"
+   },
+   {
+      "iono.sequence", "sequence"
+   },
+   {
+      "iono.total", "total"
+   },
+   {
+      "iono.encoding", "encoding"
+   },
+   {
+      "iono.data", "data"
+   },
+};
+
+static const rr_wire_field_t wire_fields_27[] = {
+   {
+      "resource.id", "id"
+   },
+   {
+      "resource.origin", "origin"
+   },
+   {
+      "resource.digest", "digest"
+   },
+   {
+      "resource.fetched", "fetched"
+   },
+   {
+      "resource.expires", "expires"
+   },
+   {
+      "resource.bytes", "bytes"
+   },
+   {
+      "resource.codec", "codec"
+   },
+   {
+      "resource.page", "page"
+   },
+   {
+      "resource.sequence", "sequence"
+   },
+   {
+      "resource.total", "total"
+   },
+   {
+      "resource.encoding", "encoding"
+   },
+   {
+      "resource.data", "data"
+   },
+};
+
 static const rr_wire_rule_t wire_rules[] = {
    {
       "cap.ls", "cap", "cap.cmd", "ls", wire_fields_0, sizeof(wire_fields_0) / sizeof(wire_fields_0[0])
@@ -1832,5 +1916,35 @@ static const rr_wire_rule_t wire_rules[] = {
    },
    {
       "roomvoice.frame", "roomvoice", "roomvoice.cmd", "frame", wire_fields_25, sizeof(wire_fields_25) / sizeof(wire_fields_25[0])
+   },
+   {
+      "ionosonde-cache.status", "ionosonde-cache", "iono.cmd", "status", wire_fields_26, sizeof(wire_fields_26) / sizeof(wire_fields_26[0])
+   },
+   {
+      "ionosonde-cache.list", "ionosonde-cache", "iono.cmd", "list", wire_fields_26, sizeof(wire_fields_26) / sizeof(wire_fields_26[0])
+   },
+   {
+      "ionosonde-cache.chunk", "ionosonde-cache", "iono.cmd", "chunk", wire_fields_26, sizeof(wire_fields_26) / sizeof(wire_fields_26[0])
+   },
+   {
+      "resource-snapshot.list", "resource-snapshot", "resource.cmd", "list", wire_fields_27, sizeof(wire_fields_27) / sizeof(wire_fields_27[0])
+   },
+   {
+      "resource-snapshot.status", "resource-snapshot", "resource.cmd", "status", wire_fields_27, sizeof(wire_fields_27) / sizeof(wire_fields_27[0])
+   },
+   {
+      "resource-snapshot.subscribe", "resource-snapshot", "resource.cmd", "subscribe", wire_fields_27, sizeof(wire_fields_27) / sizeof(wire_fields_27[0])
+   },
+   {
+      "resource-snapshot.unsubscribe", "resource-snapshot", "resource.cmd", "unsubscribe", wire_fields_27, sizeof(wire_fields_27) / sizeof(wire_fields_27[0])
+   },
+   {
+      "resource-snapshot.get", "resource-snapshot", "resource.cmd", "get", wire_fields_27, sizeof(wire_fields_27) / sizeof(wire_fields_27[0])
+   },
+   {
+      "resource-snapshot.updated", "resource-snapshot", "resource.cmd", "updated", wire_fields_27, sizeof(wire_fields_27) / sizeof(wire_fields_27[0])
+   },
+   {
+      "resource-snapshot.chunk", "resource-snapshot", "resource.cmd", "chunk", wire_fields_27, sizeof(wire_fields_27) / sizeof(wire_fields_27[0])
    },
 };
