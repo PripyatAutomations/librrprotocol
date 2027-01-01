@@ -89,7 +89,13 @@
         "inventory.serial": "inventory.serial",
         "inventory.uri": "inventory.uri",
         "inventory.owner": "inventory.owner",
-        "inventory.key-required": "key-required"
+        "inventory.key-required": "key-required",
+        "resource.id": "resource.id",
+        "resource.origin": "resource.origin",
+        "resource.digest": "resource.digest",
+        "resource.fetched": "resource.fetched",
+        "resource.expires": "resource.expires",
+        "resource.bytes": "resource.bytes"
       }
     },
     {
@@ -790,6 +796,58 @@
         "roomvoice.hq-requested": "hq-requested",
         "roomvoice.hq-capable": "hq-capable",
         "roomvoice.sample-rate": "sample-rate"
+      }
+    },
+    {
+      "type": "ionosonde-cache",
+      "command_key": "iono.cmd",
+      "operations": {
+        "ionosonde-cache.status": "status",
+        "ionosonde-cache.list": "list",
+        "ionosonde-cache.chunk": "chunk"
+      },
+      "fields": {
+        "iono.request": "request",
+        "iono.provider": "provider",
+        "iono.url": "url",
+        "iono.digest": "digest",
+        "iono.generation": "generation",
+        "iono.fetched": "fetched",
+        "iono.next-refresh": "next-refresh",
+        "iono.fetching": "fetching",
+        "iono.bytes": "bytes",
+        "iono.page": "page",
+        "iono.sequence": "sequence",
+        "iono.total": "total",
+        "iono.encoding": "encoding",
+        "iono.data": "data"
+      }
+    },
+    {
+      "type": "resource-snapshot",
+      "command_key": "resource.cmd",
+      "operations": {
+        "resource-snapshot.list": "list",
+        "resource-snapshot.status": "status",
+        "resource-snapshot.subscribe": "subscribe",
+        "resource-snapshot.unsubscribe": "unsubscribe",
+        "resource-snapshot.get": "get",
+        "resource-snapshot.updated": "updated",
+        "resource-snapshot.chunk": "chunk"
+      },
+      "fields": {
+        "resource.id": "id",
+        "resource.origin": "origin",
+        "resource.digest": "digest",
+        "resource.fetched": "fetched",
+        "resource.expires": "expires",
+        "resource.bytes": "bytes",
+        "resource.codec": "codec",
+        "resource.page": "page",
+        "resource.sequence": "sequence",
+        "resource.total": "total",
+        "resource.encoding": "encoding",
+        "resource.data": "data"
       }
     }
   ]

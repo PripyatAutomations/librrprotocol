@@ -525,6 +525,63 @@ int main(void) {
    assert(!rr_wire_feature_request_valid(2, "wire.json-v2 binframe.v2", all));
    assert(!rr_wire_feature_request_valid(1, RR_WIRE_BASE_FEATURES, all));
    assert(!rr_wire_feature_request_valid(2, "wire.json-v2,binframe.v2 object.inventory-v2", all));
+   /* External cache distribution must survive compact serialization.
+    * A successful upstream fetch is useless if status/chunk frames are
+    * dropped by the wire registry. Metadata must survive unchanged. */
+   const char *snapshot_types[]={"ionosonde-cache","resource-snapshot"};
+   const char *snapshot_keys[]={"iono","resource"};
+   for(unsigned i=0;i<2;i++) {
+      dict *message=dict_new();
+      assert(message);
+      dict_add(message,"msg.type",snapshot_types[i]);
+      char cmd[48],field[48];
+      snprintf(cmd,sizeof(cmd),"%s.cmd",snapshot_keys[i]);
+      dict_add(message,cmd,"chunk");
+      snprintf(field,sizeof(field),"%s.digest",snapshot_keys[i]);
+      dict_add(message,field,
+          "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef");
+      snprintf(field,sizeof(field),"%s.sequence",snapshot_keys[i]);
+      dict_add_uint(message,field,0);
+      snprintf(field,sizeof(field),"%s.total",snapshot_keys[i]);
+      dict_add_uint(message,field,1);
+      snprintf(field,sizeof(field),"%s.encoding",snapshot_keys[i]);
+      dict_add(message,field,"base64");
+      snprintf(field,sizeof(field),"%s.data",snapshot_keys[i]);
+      dict_add(message,field,"e30=");
+      if(i==0) {
+         dict_add(message,"iono.provider","kc2g-giro");
+         dict_add(message,"iono.request","nonce-1");
+      } else {
+         dict_add(message,"resource.id","ionosphere.kc2g.stations");
+         dict_add(message,"resource.origin","11111111-1111-4111-8111-111111111111");
+         dict_add(message,"resource.codec","none");
+         dict_add_llong(message,"resource.expires",1780000000);
+      }
+      char *wire=rr_wire_encode(message);
+      assert(wire);
+      dict *decoded=rr_wire_decode(wire);
+      equivalent(message,decoded);
+      dict_free(decoded);free(wire);dict_free(message);
+   }
+   dict *resource_desc=dict_new();
+   assert(resource_desc);
+   dict_add(resource_desc,"msg.type","object");
+   dict_add(resource_desc,"object.cmd","descriptor");
+   dict_add(resource_desc,"object.type","service");
+   dict_add(resource_desc,"object.uuid","service:cache");
+   dict_add(resource_desc,"resource.id","sdr.kiwi.directory");
+   dict_add(resource_desc,"resource.origin","11111111-1111-4111-8111-111111111111");
+   dict_add(resource_desc,"resource.digest",
+       "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef");
+   dict_add_llong(resource_desc,"resource.fetched",1779999000);
+   dict_add_llong(resource_desc,"resource.expires",1780000000);
+   dict_add_ullong(resource_desc,"resource.bytes",24680);
+   char *descriptor_wire=rr_wire_encode(resource_desc);
+   assert(descriptor_wire);
+   dict *descriptor_decoded=rr_wire_decode(descriptor_wire);
+   equivalent(resource_desc,descriptor_decoded);
+   dict_free(descriptor_decoded);free(descriptor_wire);dict_free(resource_desc);
+
    printf("PASS: %u shared compact wire vectors, legacy rejection and numeric/size limits\n", passed);
 
    return 0;
