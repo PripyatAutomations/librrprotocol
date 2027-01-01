@@ -174,6 +174,24 @@ static const rr_wire_field_t wire_fields_1[] = {
    {
       "inventory.key-required", "key-required"
    },
+   {
+      "resource.id", "resource.id"
+   },
+   {
+      "resource.origin", "resource.origin"
+   },
+   {
+      "resource.digest", "resource.digest"
+   },
+   {
+      "resource.fetched", "resource.fetched"
+   },
+   {
+      "resource.expires", "resource.expires"
+   },
+   {
+      "resource.bytes", "resource.bytes"
+   },
 };
 
 static const rr_wire_field_t wire_fields_2[] = {

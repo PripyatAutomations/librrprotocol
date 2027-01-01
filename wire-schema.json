@@ -89,7 +89,13 @@
         "inventory.serial": "inventory.serial",
         "inventory.uri": "inventory.uri",
         "inventory.owner": "inventory.owner",
-        "inventory.key-required": "key-required"
+        "inventory.key-required": "key-required",
+        "resource.id": "resource.id",
+        "resource.origin": "resource.origin",
+        "resource.digest": "resource.digest",
+        "resource.fetched": "resource.fetched",
+        "resource.expires": "resource.expires",
+        "resource.bytes": "resource.bytes"
       }
     },
     {
